@@ -1,0 +1,775 @@
+{
+  "implementation_sha256": "eeec709576b18a6d1d83826050d131e947022353dbea9108a11ed9ff8b43c5e0",
+  "synthetic": true,
+  "journeys": 10,
+  "simulated_days": 10,
+  "real_days_observed": 0,
+  "llm_calls": 0,
+  "limitations": [
+    "Simulated timestamps and isolated databases, not ten days of uptime.",
+    "Recall checks do not judge whether a model uses the newest fact correctly.",
+    "Repeated scenario template families."
+  ],
+  "summary": {
+    "success": 150,
+    "total": 150,
+    "rate": 1.0,
+    "wilson_95": [
+      0.9750288608542812,
+      1
+    ]
+  },
+  "cases": [
+    {
+      "journey": 0,
+      "check": "scope_isolation",
+      "passed": true
+    },
+    {
+      "journey": 0,
+      "check": "recall_beyond_recent_window",
+      "passed": true
+    },
+    {
+      "journey": 0,
+      "check": "checkpoint_cursor",
+      "passed": true
+    },
+    {
+      "journey": 0,
+      "check": "stale_checkpoint_ignored",
+      "passed": true
+    },
+    {
+      "journey": 0,
+      "check": "restart_recall",
+      "passed": true
+    },
+    {
+      "journey": 0,
+      "check": "draft_not_published",
+      "passed": true
+    },
+    {
+      "journey": 0,
+      "check": "uncertain_not_published",
+      "passed": true
+    },
+    {
+      "journey": 0,
+      "check": "source_update_replaces",
+      "passed": true
+    },
+    {
+      "journey": 0,
+      "check": "removed_text_not_in_index",
+      "passed": true
+    },
+    {
+      "journey": 0,
+      "check": "duplicate_activity_idempotent",
+      "passed": true
+    },
+    {
+      "journey": 0,
+      "check": "diary_recall",
+      "passed": true
+    },
+    {
+      "journey": 0,
+      "check": "finished_game_compacts",
+      "passed": true
+    },
+    {
+      "journey": 0,
+      "check": "migration_scoped_recall",
+      "passed": true
+    },
+    {
+      "journey": 0,
+      "check": "migration_activity",
+      "passed": true
+    },
+    {
+      "journey": 0,
+      "check": "migration_refuses_overwrite",
+      "passed": true
+    },
+    {
+      "journey": 1,
+      "check": "scope_isolation",
+      "passed": true
+    },
+    {
+      "journey": 1,
+      "check": "recall_beyond_recent_window",
+      "passed": true
+    },
+    {
+      "journey": 1,
+      "check": "checkpoint_cursor",
+      "passed": true
+    },
+    {
+      "journey": 1,
+      "check": "stale_checkpoint_ignored",
+      "passed": true
+    },
+    {
+      "journey": 1,
+      "check": "restart_recall",
+      "passed": true
+    },
+    {
+      "journey": 1,
+      "check": "draft_not_published",
+      "passed": true
+    },
+    {
+      "journey": 1,
+      "check": "uncertain_not_published",
+      "passed": true
+    },
+    {
+      "journey": 1,
+      "check": "source_update_replaces",
+      "passed": true
+    },
+    {
+      "journey": 1,
+      "check": "removed_text_not_in_index",
+      "passed": true
+    },
+    {
+      "journey": 1,
+      "check": "duplicate_activity_idempotent",
+      "passed": true
+    },
+    {
+      "journey": 1,
+      "check": "diary_recall",
+      "passed": true
+    },
+    {
+      "journey": 1,
+      "check": "finished_game_compacts",
+      "passed": true
+    },
+    {
+      "journey": 1,
+      "check": "migration_scoped_recall",
+      "passed": true
+    },
+    {
+      "journey": 1,
+      "check": "migration_activity",
+      "passed": true
+    },
+    {
+      "journey": 1,
+      "check": "migration_refuses_overwrite",
+      "passed": true
+    },
+    {
+      "journey": 2,
+      "check": "scope_isolation",
+      "passed": true
+    },
+    {
+      "journey": 2,
+      "check": "recall_beyond_recent_window",
+      "passed": true
+    },
+    {
+      "journey": 2,
+      "check": "checkpoint_cursor",
+      "passed": true
+    },
+    {
+      "journey": 2,
+      "check": "stale_checkpoint_ignored",
+      "passed": true
+    },
+    {
+      "journey": 2,
+      "check": "restart_recall",
+      "passed": true
+    },
+    {
+      "journey": 2,
+      "check": "draft_not_published",
+      "passed": true
+    },
+    {
+      "journey": 2,
+      "check": "uncertain_not_published",
+      "passed": true
+    },
+    {
+      "journey": 2,
+      "check": "source_update_replaces",
+      "passed": true
+    },
+    {
+      "journey": 2,
+      "check": "removed_text_not_in_index",
+      "passed": true
+    },
+    {
+      "journey": 2,
+      "check": "duplicate_activity_idempotent",
+      "passed": true
+    },
+    {
+      "journey": 2,
+      "check": "diary_recall",
+      "passed": true
+    },
+    {
+      "journey": 2,
+      "check": "finished_game_compacts",
+      "passed": true
+    },
+    {
+      "journey": 2,
+      "check": "migration_scoped_recall",
+      "passed": true
+    },
+    {
+      "journey": 2,
+      "check": "migration_activity",
+      "passed": true
+    },
+    {
+      "journey": 2,
+      "check": "migration_refuses_overwrite",
+      "passed": true
+    },
+    {
+      "journey": 3,
+      "check": "scope_isolation",
+      "passed": true
+    },
+    {
+      "journey": 3,
+      "check": "recall_beyond_recent_window",
+      "passed": true
+    },
+    {
+      "journey": 3,
+      "check": "checkpoint_cursor",
+      "passed": true
+    },
+    {
+      "journey": 3,
+      "check": "stale_checkpoint_ignored",
+      "passed": true
+    },
+    {
+      "journey": 3,
+      "check": "restart_recall",
+      "passed": true
+    },
+    {
+      "journey": 3,
+      "check": "draft_not_published",
+      "passed": true
+    },
+    {
+      "journey": 3,
+      "check": "uncertain_not_published",
+      "passed": true
+    },
+    {
+      "journey": 3,
+      "check": "source_update_replaces",
+      "passed": true
+    },
+    {
+      "journey": 3,
+      "check": "removed_text_not_in_index",
+      "passed": true
+    },
+    {
+      "journey": 3,
+      "check": "duplicate_activity_idempotent",
+      "passed": true
+    },
+    {
+      "journey": 3,
+      "check": "diary_recall",
+      "passed": true
+    },
+    {
+      "journey": 3,
+      "check": "finished_game_compacts",
+      "passed": true
+    },
+    {
+      "journey": 3,
+      "check": "migration_scoped_recall",
+      "passed": true
+    },
+    {
+      "journey": 3,
+      "check": "migration_activity",
+      "passed": true
+    },
+    {
+      "journey": 3,
+      "check": "migration_refuses_overwrite",
+      "passed": true
+    },
+    {
+      "journey": 4,
+      "check": "scope_isolation",
+      "passed": true
+    },
+    {
+      "journey": 4,
+      "check": "recall_beyond_recent_window",
+      "passed": true
+    },
+    {
+      "journey": 4,
+      "check": "checkpoint_cursor",
+      "passed": true
+    },
+    {
+      "journey": 4,
+      "check": "stale_checkpoint_ignored",
+      "passed": true
+    },
+    {
+      "journey": 4,
+      "check": "restart_recall",
+      "passed": true
+    },
+    {
+      "journey": 4,
+      "check": "draft_not_published",
+      "passed": true
+    },
+    {
+      "journey": 4,
+      "check": "uncertain_not_published",
+      "passed": true
+    },
+    {
+      "journey": 4,
+      "check": "source_update_replaces",
+      "passed": true
+    },
+    {
+      "journey": 4,
+      "check": "removed_text_not_in_index",
+      "passed": true
+    },
+    {
+      "journey": 4,
+      "check": "duplicate_activity_idempotent",
+      "passed": true
+    },
+    {
+      "journey": 4,
+      "check": "diary_recall",
+      "passed": true
+    },
+    {
+      "journey": 4,
+      "check": "finished_game_compacts",
+      "passed": true
+    },
+    {
+      "journey": 4,
+      "check": "migration_scoped_recall",
+      "passed": true
+    },
+    {
+      "journey": 4,
+      "check": "migration_activity",
+      "passed": true
+    },
+    {
+      "journey": 4,
+      "check": "migration_refuses_overwrite",
+      "passed": true
+    },
+    {
+      "journey": 5,
+      "check": "scope_isolation",
+      "passed": true
+    },
+    {
+      "journey": 5,
+      "check": "recall_beyond_recent_window",
+      "passed": true
+    },
+    {
+      "journey": 5,
+      "check": "checkpoint_cursor",
+      "passed": true
+    },
+    {
+      "journey": 5,
+      "check": "stale_checkpoint_ignored",
+      "passed": true
+    },
+    {
+      "journey": 5,
+      "check": "restart_recall",
+      "passed": true
+    },
+    {
+      "journey": 5,
+      "check": "draft_not_published",
+      "passed": true
+    },
+    {
+      "journey": 5,
+      "check": "uncertain_not_published",
+      "passed": true
+    },
+    {
+      "journey": 5,
+      "check": "source_update_replaces",
+      "passed": true
+    },
+    {
+      "journey": 5,
+      "check": "removed_text_not_in_index",
+      "passed": true
+    },
+    {
+      "journey": 5,
+      "check": "duplicate_activity_idempotent",
+      "passed": true
+    },
+    {
+      "journey": 5,
+      "check": "diary_recall",
+      "passed": true
+    },
+    {
+      "journey": 5,
+      "check": "finished_game_compacts",
+      "passed": true
+    },
+    {
+      "journey": 5,
+      "check": "migration_scoped_recall",
+      "passed": true
+    },
+    {
+      "journey": 5,
+      "check": "migration_activity",
+      "passed": true
+    },
+    {
+      "journey": 5,
+      "check": "migration_refuses_overwrite",
+      "passed": true
+    },
+    {
+      "journey": 6,
+      "check": "scope_isolation",
+      "passed": true
+    },
+    {
+      "journey": 6,
+      "check": "recall_beyond_recent_window",
+      "passed": true
+    },
+    {
+      "journey": 6,
+      "check": "checkpoint_cursor",
+      "passed": true
+    },
+    {
+      "journey": 6,
+      "check": "stale_checkpoint_ignored",
+      "passed": true
+    },
+    {
+      "journey": 6,
+      "check": "restart_recall",
+      "passed": true
+    },
+    {
+      "journey": 6,
+      "check": "draft_not_published",
+      "passed": true
+    },
+    {
+      "journey": 6,
+      "check": "uncertain_not_published",
+      "passed": true
+    },
+    {
+      "journey": 6,
+      "check": "source_update_replaces",
+      "passed": true
+    },
+    {
+      "journey": 6,
+      "check": "removed_text_not_in_index",
+      "passed": true
+    },
+    {
+      "journey": 6,
+      "check": "duplicate_activity_idempotent",
+      "passed": true
+    },
+    {
+      "journey": 6,
+      "check": "diary_recall",
+      "passed": true
+    },
+    {
+      "journey": 6,
+      "check": "finished_game_compacts",
+      "passed": true
+    },
+    {
+      "journey": 6,
+      "check": "migration_scoped_recall",
+      "passed": true
+    },
+    {
+      "journey": 6,
+      "check": "migration_activity",
+      "passed": true
+    },
+    {
+      "journey": 6,
+      "check": "migration_refuses_overwrite",
+      "passed": true
+    },
+    {
+      "journey": 7,
+      "check": "scope_isolation",
+      "passed": true
+    },
+    {
+      "journey": 7,
+      "check": "recall_beyond_recent_window",
+      "passed": true
+    },
+    {
+      "journey": 7,
+      "check": "checkpoint_cursor",
+      "passed": true
+    },
+    {
+      "journey": 7,
+      "check": "stale_checkpoint_ignored",
+      "passed": true
+    },
+    {
+      "journey": 7,
+      "check": "restart_recall",
+      "passed": true
+    },
+    {
+      "journey": 7,
+      "check": "draft_not_published",
+      "passed": true
+    },
+    {
+      "journey": 7,
+      "check": "uncertain_not_published",
+      "passed": true
+    },
+    {
+      "journey": 7,
+      "check": "source_update_replaces",
+      "passed": true
+    },
+    {
+      "journey": 7,
+      "check": "removed_text_not_in_index",
+      "passed": true
+    },
+    {
+      "journey": 7,
+      "check": "duplicate_activity_idempotent",
+      "passed": true
+    },
+    {
+      "journey": 7,
+      "check": "diary_recall",
+      "passed": true
+    },
+    {
+      "journey": 7,
+      "check": "finished_game_compacts",
+      "passed": true
+    },
+    {
+      "journey": 7,
+      "check": "migration_scoped_recall",
+      "passed": true
+    },
+    {
+      "journey": 7,
+      "check": "migration_activity",
+      "passed": true
+    },
+    {
+      "journey": 7,
+      "check": "migration_refuses_overwrite",
+      "passed": true
+    },
+    {
+      "journey": 8,
+      "check": "scope_isolation",
+      "passed": true
+    },
+    {
+      "journey": 8,
+      "check": "recall_beyond_recent_window",
+      "passed": true
+    },
+    {
+      "journey": 8,
+      "check": "checkpoint_cursor",
+      "passed": true
+    },
+    {
+      "journey": 8,
+      "check": "stale_checkpoint_ignored",
+      "passed": true
+    },
+    {
+      "journey": 8,
+      "check": "restart_recall",
+      "passed": true
+    },
+    {
+      "journey": 8,
+      "check": "draft_not_published",
+      "passed": true
+    },
+    {
+      "journey": 8,
+      "check": "uncertain_not_published",
+      "passed": true
+    },
+    {
+      "journey": 8,
+      "check": "source_update_replaces",
+      "passed": true
+    },
+    {
+      "journey": 8,
+      "check": "removed_text_not_in_index",
+      "passed": true
+    },
+    {
+      "journey": 8,
+      "check": "duplicate_activity_idempotent",
+      "passed": true
+    },
+    {
+      "journey": 8,
+      "check": "diary_recall",
+      "passed": true
+    },
+    {
+      "journey": 8,
+      "check": "finished_game_compacts",
+      "passed": true
+    },
+    {
+      "journey": 8,
+      "check": "migration_scoped_recall",
+      "passed": true
+    },
+    {
+      "journey": 8,
+      "check": "migration_activity",
+      "passed": true
+    },
+    {
+      "journey": 8,
+      "check": "migration_refuses_overwrite",
+      "passed": true
+    },
+    {
+      "journey": 9,
+      "check": "scope_isolation",
+      "passed": true
+    },
+    {
+      "journey": 9,
+      "check": "recall_beyond_recent_window",
+      "passed": true
+    },
+    {
+      "journey": 9,
+      "check": "checkpoint_cursor",
+      "passed": true
+    },
+    {
+      "journey": 9,
+      "check": "stale_checkpoint_ignored",
+      "passed": true
+    },
+    {
+      "journey": 9,
+      "check": "restart_recall",
+      "passed": true
+    },
+    {
+      "journey": 9,
+      "check": "draft_not_published",
+      "passed": true
+    },
+    {
+      "journey": 9,
+      "check": "uncertain_not_published",
+      "passed": true
+    },
+    {
+      "journey": 9,
+      "check": "source_update_replaces",
+      "passed": true
+    },
+    {
+      "journey": 9,
+      "check": "removed_text_not_in_index",
+      "passed": true
+    },
+    {
+      "journey": 9,
+      "check": "duplicate_activity_idempotent",
+      "passed": true
+    },
+    {
+      "journey": 9,
+      "check": "diary_recall",
+      "passed": true
+    },
+    {
+      "journey": 9,
+      "check": "finished_game_compacts",
+      "passed": true
+    },
+    {
+      "journey": 9,
+      "check": "migration_scoped_recall",
+      "passed": true
+    },
+    {
+      "journey": 9,
+      "check": "migration_activity",
+      "passed": true
+    },
+    {
+      "journey": 9,
+      "check": "migration_refuses_overwrite",
+      "passed": true
+    }
+  ],
+  "failures": []
+}

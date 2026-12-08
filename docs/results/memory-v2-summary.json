@@ -1,0 +1,259 @@
+{
+  "dataset_sha256": "46420868ebf24f3df34fe18ca244e69242e9ccfaed2ff3214f2920036837714a",
+  "synthetic": true,
+  "documents": 350,
+  "questions": 500,
+  "embedding": "BAAI/bge-small-zh-v1.5",
+  "threshold": 0.42,
+  "llm_calls": 0,
+  "usage_tokens": null,
+  "limitations": [
+    "Synthetic template families, not independent user traffic.",
+    "Character count is not token usage.",
+    "Warm model latency, sequential samples.",
+    "Confidence intervals assume independent trials; correlated templates weaken that assumption."
+  ],
+  "minimum_similarity": 0.65,
+  "summary": {
+    "dev/lexical": {
+      "questions": 100,
+      "answerable_hit_at_5": {
+        "success": 70.0,
+        "total": 70,
+        "rate": 1.0,
+        "wilson_95": [
+          0.9479751251327163,
+          0.9999999999999999
+        ]
+      },
+      "mrr": 1.0,
+      "no_answer_correct_abstention": {
+        "success": 0,
+        "total": 30,
+        "rate": 0.0,
+        "wilson_95": [
+          0,
+          0.113517091390478
+        ]
+      },
+      "cross_scope_leaks": 0,
+      "latency": {
+        "samples": 100,
+        "p50_ms": 0.20879998919554055,
+        "p95_ms": 0.29165000887587667
+      },
+      "mean_retrieved_context_chars": 256,
+      "context_char_reduction_vs_all_docs": 0.9133084998306806
+    },
+    "dev/vector": {
+      "questions": 100,
+      "answerable_hit_at_5": {
+        "success": 70.0,
+        "total": 70,
+        "rate": 1.0,
+        "wilson_95": [
+          0.9479751251327163,
+          0.9999999999999999
+        ]
+      },
+      "mrr": 1.0,
+      "no_answer_correct_abstention": {
+        "success": 0,
+        "total": 30,
+        "rate": 0.0,
+        "wilson_95": [
+          0,
+          0.113517091390478
+        ]
+      },
+      "cross_scope_leaks": 0,
+      "latency": {
+        "samples": 100,
+        "p50_ms": 4.186199977993965,
+        "p95_ms": 4.994450049707666
+      },
+      "mean_retrieved_context_chars": 257.4,
+      "context_char_reduction_vs_all_docs": 0.9128344056891297
+    },
+    "dev/hybrid": {
+      "questions": 100,
+      "answerable_hit_at_5": {
+        "success": 70.0,
+        "total": 70,
+        "rate": 1.0,
+        "wilson_95": [
+          0.9479751251327163,
+          0.9999999999999999
+        ]
+      },
+      "mrr": 1.0,
+      "no_answer_correct_abstention": {
+        "success": 0,
+        "total": 30,
+        "rate": 0.0,
+        "wilson_95": [
+          0,
+          0.113517091390478
+        ]
+      },
+      "cross_scope_leaks": 0,
+      "latency": {
+        "samples": 100,
+        "p50_ms": 4.457299975911155,
+        "p95_ms": 5.259035085327923
+      },
+      "mean_retrieved_context_chars": 257.53,
+      "context_char_reduction_vs_all_docs": 0.9127903826617
+    },
+    "dev/hybrid_gated": {
+      "questions": 100,
+      "answerable_hit_at_5": {
+        "success": 67.0,
+        "total": 70,
+        "rate": 0.9571428571428572,
+        "wilson_95": [
+          0.8814013892581987,
+          0.9853187251488564
+        ]
+      },
+      "mrr": 0.9571428571428572,
+      "no_answer_correct_abstention": {
+        "success": 13,
+        "total": 30,
+        "rate": 0.43333333333333335,
+        "wilson_95": [
+          0.2737723743061511,
+          0.6080299045459127
+        ]
+      },
+      "cross_scope_leaks": 0,
+      "latency": {
+        "samples": 100,
+        "p50_ms": 4.463799996301532,
+        "p95_ms": 5.267060032929294
+      },
+      "mean_retrieved_context_chars": 188.73,
+      "context_char_reduction_vs_all_docs": 0.9360887233322045
+    },
+    "test/lexical": {
+      "questions": 400,
+      "answerable_hit_at_5": {
+        "success": 280.0,
+        "total": 280,
+        "rate": 1.0,
+        "wilson_95": [
+          0.9864656907232768,
+          1
+        ]
+      },
+      "mrr": 0.9642857142857143,
+      "no_answer_correct_abstention": {
+        "success": 0,
+        "total": 120,
+        "rate": 0.0,
+        "wilson_95": [
+          0,
+          0.031020271055929513
+        ]
+      },
+      "cross_scope_leaks": 0,
+      "latency": {
+        "samples": 400,
+        "p50_ms": 0.225800002226606,
+        "p95_ms": 0.3374450054252517
+      },
+      "mean_retrieved_context_chars": 256.95,
+      "context_char_reduction_vs_all_docs": 0.9129867930917711
+    },
+    "test/vector": {
+      "questions": 400,
+      "answerable_hit_at_5": {
+        "success": 280.0,
+        "total": 280,
+        "rate": 1.0,
+        "wilson_95": [
+          0.9864656907232768,
+          1
+        ]
+      },
+      "mrr": 0.9857142857142858,
+      "no_answer_correct_abstention": {
+        "success": 0,
+        "total": 120,
+        "rate": 0.0,
+        "wilson_95": [
+          0,
+          0.031020271055929513
+        ]
+      },
+      "cross_scope_leaks": 0,
+      "latency": {
+        "samples": 400,
+        "p50_ms": 4.383250023238361,
+        "p95_ms": 5.460240016691387
+      },
+      "mean_retrieved_context_chars": 257.6925,
+      "context_char_reduction_vs_all_docs": 0.9127353538774128
+    },
+    "test/hybrid": {
+      "questions": 400,
+      "answerable_hit_at_5": {
+        "success": 280.0,
+        "total": 280,
+        "rate": 1.0,
+        "wilson_95": [
+          0.9864656907232768,
+          1
+        ]
+      },
+      "mrr": 1.0,
+      "no_answer_correct_abstention": {
+        "success": 0,
+        "total": 120,
+        "rate": 0.0,
+        "wilson_95": [
+          0,
+          0.031020271055929513
+        ]
+      },
+      "cross_scope_leaks": 0,
+      "latency": {
+        "samples": 400,
+        "p50_ms": 4.662400024244562,
+        "p95_ms": 5.757905010250396
+      },
+      "mean_retrieved_context_chars": 259.14,
+      "context_char_reduction_vs_all_docs": 0.9122451743989164
+    },
+    "test/hybrid_gated": {
+      "questions": 400,
+      "answerable_hit_at_5": {
+        "success": 263.0,
+        "total": 280,
+        "rate": 0.9392857142857143,
+        "wilson_95": [
+          0.9049293098592976,
+          0.9617512612761525
+        ]
+      },
+      "mrr": 0.9392857142857143,
+      "no_answer_correct_abstention": {
+        "success": 51,
+        "total": 120,
+        "rate": 0.425,
+        "wilson_95": [
+          0.34022892313997877,
+          0.5144241175184108
+        ]
+      },
+      "cross_scope_leaks": 0,
+      "latency": {
+        "samples": 400,
+        "p50_ms": 4.67675001709722,
+        "p95_ms": 5.76590001292061
+      },
+      "mean_retrieved_context_chars": 186.78,
+      "context_char_reduction_vs_all_docs": 0.9367490687436505
+    }
+  }
+}

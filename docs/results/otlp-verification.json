@@ -1,0 +1,7 @@
+{
+  "actual_otlp_http_protobuf_export": "passed",
+  "collector": "local capture server, not a deployed Jaeger/Grafana service",
+  "received_spans": 1,
+  "private_sentinel_exported": false,
+  "external_network_requests": 0
+}

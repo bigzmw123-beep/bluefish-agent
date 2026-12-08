@@ -1,0 +1,61 @@
+{
+  "mode": "actual host and adapter, read-only, inbound chats blocked",
+  "writes_sent": 0,
+  "initial_status": {
+    "processes": 0,
+    "ports": []
+  },
+  "gateway_http": 200,
+  "profile_read_success": false,
+  "host_review_http": 200,
+  "host_review_state": "done",
+  "host_review_success": true,
+  "host_review_task_id": "fdc5d88ad5c54aa8a2294cc6a03aea8a",
+  "host_review_steps": [
+    {
+      "name": "retrieve",
+      "state": "done",
+      "attempts": 1
+    },
+    {
+      "name": "summarize",
+      "state": "done",
+      "attempts": 1
+    },
+    {
+      "name": "save",
+      "state": "done",
+      "attempts": 1
+    },
+    {
+      "name": "verify",
+      "state": "done",
+      "attempts": 1
+    },
+    {
+      "name": "remember",
+      "state": "done",
+      "attempts": 1
+    }
+  ],
+  "host_review_error_type": null,
+  "local_review_artifact_and_memory_write": true,
+  "startup_elapsed_seconds": 12.21,
+  "qq_logged_in": false,
+  "backend_status": {
+    "processes": 11,
+    "ports": [
+      6099,
+      8001,
+      8766,
+      8767
+    ]
+  },
+  "final_status": {
+    "stopped": true,
+    "processes": 0,
+    "ports": []
+  },
+  "configuration_restore_conflicts": [],
+  "restored_configuration_count": 5
+}

@@ -1,0 +1,346 @@
+{
+  "dataset": "9 synthetic labeled questions, 4 synthetic sessions including another user",
+  "embedding": "BAAI/bge-small-zh-v1.5 (real local ONNX)",
+  "llm_calls": 0,
+  "limitations": "Small fixture, not production traffic; no claim of a general accuracy gain. First model startup excluded from per-query elapsed times.",
+  "summary": {
+    "lexical": {
+      "recall_at_3": 1.0,
+      "mrr": 0.9444444444444444
+    },
+    "vector": {
+      "recall_at_3": 0.8888888888888888,
+      "mrr": 0.8333333333333334
+    },
+    "hybrid": {
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    }
+  },
+  "cases": [
+    {
+      "query": "我虚张声势把你吓退的那一手",
+      "expected": "bluff",
+      "method": "lexical",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "bluff",
+        "guess",
+        "river"
+      ]
+    },
+    {
+      "query": "我虚张声势把你吓退的那一手",
+      "expected": "bluff",
+      "method": "vector",
+      "recall_at_3": 0.0,
+      "mrr": 0,
+      "returned_sessions": []
+    },
+    {
+      "query": "我虚张声势把你吓退的那一手",
+      "expected": "bluff",
+      "method": "hybrid",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "bluff",
+        "guess",
+        "river"
+      ],
+      "pipeline_elapsed_ms": 9.862900013104081
+    },
+    {
+      "query": "第三手你为什么弃牌",
+      "expected": "bluff",
+      "method": "lexical",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "bluff",
+        "guess",
+        "river"
+      ]
+    },
+    {
+      "query": "第三手你为什么弃牌",
+      "expected": "bluff",
+      "method": "vector",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "bluff",
+        "river"
+      ]
+    },
+    {
+      "query": "第三手你为什么弃牌",
+      "expected": "bluff",
+      "method": "hybrid",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "bluff",
+        "river",
+        "guess"
+      ],
+      "pipeline_elapsed_ms": 6.414200004655868
+    },
+    {
+      "query": "管理员诈唬加注",
+      "expected": "bluff",
+      "method": "lexical",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "bluff",
+        "river",
+        "guess"
+      ]
+    },
+    {
+      "query": "管理员诈唬加注",
+      "expected": "bluff",
+      "method": "vector",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "bluff",
+        "guess",
+        "river"
+      ]
+    },
+    {
+      "query": "管理员诈唬加注",
+      "expected": "bluff",
+      "method": "hybrid",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "bluff",
+        "river",
+        "guess"
+      ],
+      "pipeline_elapsed_ms": 7.077000045683235
+    },
+    {
+      "query": "猜1234反馈是什么",
+      "expected": "guess",
+      "method": "lexical",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "guess",
+        "bluff",
+        "river"
+      ]
+    },
+    {
+      "query": "猜1234反馈是什么",
+      "expected": "guess",
+      "method": "vector",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "guess",
+        "bluff",
+        "river"
+      ]
+    },
+    {
+      "query": "猜1234反馈是什么",
+      "expected": "guess",
+      "method": "hybrid",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "guess",
+        "bluff",
+        "river"
+      ],
+      "pipeline_elapsed_ms": 6.59609999274835
+    },
+    {
+      "query": "第四轮几A几B",
+      "expected": "guess",
+      "method": "lexical",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "guess",
+        "bluff"
+      ]
+    },
+    {
+      "query": "第四轮几A几B",
+      "expected": "guess",
+      "method": "vector",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "guess",
+        "river",
+        "bluff"
+      ]
+    },
+    {
+      "query": "第四轮几A几B",
+      "expected": "guess",
+      "method": "hybrid",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "guess",
+        "bluff",
+        "river"
+      ],
+      "pipeline_elapsed_ms": 6.7952999961562455
+    },
+    {
+      "query": "猜数字最后谁获胜",
+      "expected": "guess",
+      "method": "lexical",
+      "recall_at_3": 1.0,
+      "mrr": 0.5,
+      "returned_sessions": [
+        "river",
+        "guess"
+      ]
+    },
+    {
+      "query": "猜数字最后谁获胜",
+      "expected": "guess",
+      "method": "vector",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "guess",
+        "bluff",
+        "river"
+      ]
+    },
+    {
+      "query": "猜数字最后谁获胜",
+      "expected": "guess",
+      "method": "hybrid",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "guess",
+        "river",
+        "bluff"
+      ],
+      "pipeline_elapsed_ms": 6.656399986241013
+    },
+    {
+      "query": "最后一张牌出来你凑到了什么",
+      "expected": "river",
+      "method": "lexical",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "river",
+        "guess",
+        "bluff"
+      ]
+    },
+    {
+      "query": "最后一张牌出来你凑到了什么",
+      "expected": "river",
+      "method": "vector",
+      "recall_at_3": 1.0,
+      "mrr": 0.5,
+      "returned_sessions": [
+        "bluff",
+        "river",
+        "guess"
+      ]
+    },
+    {
+      "query": "最后一张牌出来你凑到了什么",
+      "expected": "river",
+      "method": "hybrid",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "river",
+        "bluff",
+        "guess"
+      ],
+      "pipeline_elapsed_ms": 7.004900020547211
+    },
+    {
+      "query": "红桃同花那局谁赢了",
+      "expected": "river",
+      "method": "lexical",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "river",
+        "guess"
+      ]
+    },
+    {
+      "query": "红桃同花那局谁赢了",
+      "expected": "river",
+      "method": "vector",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "river",
+        "guess",
+        "bluff"
+      ]
+    },
+    {
+      "query": "红桃同花那局谁赢了",
+      "expected": "river",
+      "method": "hybrid",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "river",
+        "guess",
+        "bluff"
+      ],
+      "pipeline_elapsed_ms": 6.8218999658711255
+    },
+    {
+      "query": "河牌跟注结果",
+      "expected": "river",
+      "method": "lexical",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "river",
+        "bluff"
+      ]
+    },
+    {
+      "query": "河牌跟注结果",
+      "expected": "river",
+      "method": "vector",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "river",
+        "bluff",
+        "guess"
+      ]
+    },
+    {
+      "query": "河牌跟注结果",
+      "expected": "river",
+      "method": "hybrid",
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "returned_sessions": [
+        "river",
+        "bluff",
+        "guess"
+      ],
+      "pipeline_elapsed_ms": 6.596799998078495
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": "0.12.0",
+  "input_channel": "authenticated_control_api",
+  "new_native_qq_test": false,
+  "local_python_tests": 156,
+  "node_bridge_tests": 13,
+  "real_dsh": {
+    "state": "completed",
+    "content_matches": true,
+    "sha256": "222cfed9bf40eebe14155bb947a498f982dd4f86a665effbeb169bca0bcee8d4",
+    "acceptance_trace": true,
+    "budget_trace": true
+  },
+  "desktop_api": {
+    "authenticated_status": true,
+    "unauthenticated_denied": true
+  },
+  "release": {
+    "pr": "https://github.com/bigzmw123-beep/bluefish-agent-private-history-20261208/pull/1",
+    "change_scope": "documentation-only managed release proof",
+    "head_sha": "bb6ba0f285394e62cd1609f1f3da93210d37076b",
+    "merged_sha": "eb233855ee8dc507f3dc31719c90e5f5a194a4fe",
+    "ci_check_count": 10,
+    "all_observed_checks_successful": true,
+    "automatic_merge": "merged",
+    "local_sync_sha": "eb233855ee8dc507f3dc31719c90e5f5a194a4fe",
+    "effect_states": {
+      "commit": "done",
+      "merge": "done",
+      "pr": "done",
+      "push": "done",
+      "sync": "done"
+    }
+  },
+  "offline_failure_checks": [
+    "changed snapshot rejected",
+    "dirty owner files preserved",
+    "unknown push not replayed",
+    "lost PR reply reconciled",
+    "stale PR SHA rejected",
+    "no-CI merge rejected by default",
+    "stop during CI read respected",
+    "explicit retry journal preserved",
+    "local writeback idempotent across increments"
+  ],
+  "boundaries": {
+    "dsh_does_not_choose_workflow": true,
+    "dsh_does_not_accept_delivery": true,
+    "dsh_does_not_claim_business_queue": true,
+    "alternative_executor_protocol_tested": true
+  }
+}

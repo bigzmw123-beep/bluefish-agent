@@ -1,0 +1,23 @@
+{
+  "task_id": "c324fa03dc8d49e39bd6643a1bc2ed86",
+  "state": "done",
+  "model": "deepseek-flash",
+  "synthetic_evidence": true,
+  "real_qq_writes": 0,
+  "model_requests": 1,
+  "elapsed_seconds": 1.459,
+  "usage": {
+    "prompt_tokens": 112,
+    "completion_tokens": 152,
+    "total_tokens": 264,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 110
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 112
+  },
+  "memory_write_verified": true
+}

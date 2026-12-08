@@ -1,0 +1,56 @@
+{
+  "actual_installed_plugin_code": true,
+  "real_account_writes": 0,
+  "real_model_calls": 0,
+  "checks": [
+    {
+      "check": "bluefish_skills_rewrite_stops_before_send",
+      "passed": true
+    },
+    {
+      "check": "bluefish_skills_valid_request_reaches_mock",
+      "passed": true
+    },
+    {
+      "check": "qzone_preserves_literal_bytes",
+      "passed": true
+    },
+    {
+      "check": "bluefish_social_rewrite_stops_before_send",
+      "passed": true
+    },
+    {
+      "check": "bluefish_social_valid_request_reaches_mock",
+      "passed": true
+    },
+    {
+      "check": "comment_preserves_literal_bytes",
+      "passed": true
+    },
+    {
+      "check": "bluefish_voice_rewrite_stops_before_send",
+      "passed": true
+    },
+    {
+      "check": "bluefish_voice_valid_request_reaches_mock",
+      "passed": true
+    },
+    {
+      "check": "grounding_repairs_fabricated_quote",
+      "passed": true
+    },
+    {
+      "check": "grounding_denies_other_scope",
+      "passed": true
+    },
+    {
+      "check": "host_executor_repairs_before_dispatch",
+      "passed": true
+    },
+    {
+      "check": "host_executor_duplicate_invocation_no_resend",
+      "passed": true
+    }
+  ],
+  "passed": 12
+}

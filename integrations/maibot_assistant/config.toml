@@ -1,0 +1,11 @@
+[plugin]
+config_version = "1.0.0"
+enabled = true
+timeout_seconds = 600
+auto_send_files = true
+
+desktop_runtime = true
+
+owner_chat_channel = true
+goal_quiet_start_hour = 23
+goal_quiet_end_hour = 8

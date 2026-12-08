@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-07",
+  "version": "0.6.0",
+  "desktop_version": "0.2.1-rc.5",
+  "tests": {
+    "python_core_passed": 78,
+    "node_bridge_contract_passed": 12,
+    "installed_assistant_mock_checks": 18,
+    "installed_reliability_mock_checks": 12,
+    "installed_post_restart_checks": {
+      "all_verified_turns_share_one_desktop_session": true,
+      "active_session_survived_channel_restart": true,
+      "desktop_already_running": true,
+      "runtime_restored_to_qq": true,
+      "all_completed_turn_notifications_delivered": true,
+      "immutable_artifact_sha256": true,
+      "artifact_includes_current_shared_context": true,
+      "panel_requires_auth": true,
+      "panel_lists_active_shared_session": true,
+      "panel_shared_history_has_both_origins": true,
+      "panel_shared_history_excludes_reasoning": true,
+      "panel_download_matches_hash": true,
+      "panel_mutation_requires_csrf_header": true
+    }
+  },
+  "real_cases": {
+    "native_owner_qq_inbound": {
+      "completed": true,
+      "reply_api_confirmed": true
+    },
+    "qq_fact_recalled_in_native_desktop": {
+      "user_confirmed": true,
+      "same_session": true
+    },
+    "native_desktop_fact_update": {
+      "user_confirmed": true,
+      "reply_mirrored_to_qq": true
+    },
+    "desktop_fact_recalled_via_control_chat": {
+      "completed": true,
+      "same_session": true,
+      "tools": 0,
+      "fresh_value_matched": true,
+      "injected_via": "authenticated control API, not native QQ inbound"
+    },
+    "memory_mcp_query": {
+      "completed": true,
+      "tool_calls": 1
+    },
+    "file_task": {
+      "completed": true,
+      "tool_calls": 6,
+      "artifacts": 1,
+      "actual_file_read": true,
+      "required_text_matched": true,
+      "sha256_matched": true,
+      "qq_file_notification_confirmed": true
+    },
+    "active_turn_handoff": {
+      "tool_running_before_handoff": true,
+      "qq_turn_stopped": true,
+      "state": "handed_off",
+      "returned_to_qq": true,
+      "same_session": true
+    },
+    "completed_verified_turns": 6,
+    "completed_turns_all_notification_events_confirmed": true,
+    "channel_restart": {
+      "same_session": true,
+      "desktop_kept_running": true
+    }
+  },
+  "earlier_failures_retained": [
+    "Runtime-generated user-role context initially misclassified as native input; fixed to require source.kind=user and covered by regression.",
+    "SDK verification fixture omitted required config version; corrected and rerun."
+  ],
+  "limits": [
+    "Not a production success-rate or SLA sample.",
+    "Contract and SDK checks use mocks; real cases are listed separately.",
+    "Group chats and existing scheduled social workflows retain legacy providers.",
+    "Human read receipt not verified.",
+    "No raw prompts, account identifiers, credentials, native message IDs or private session IDs included."
+  ]
+}

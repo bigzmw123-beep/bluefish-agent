@@ -1,0 +1,566 @@
+{
+  "dataset_sha256": "34713cc86367e5f9f484c9b9440ad890040479a3d74563aebcdcbcf7cf6bd8c2",
+  "model": "deepseek-flash",
+  "module": "bluefish_agent.task_intake.resolve",
+  "n": 35,
+  "passed": 26,
+  "scope_leaks": 0,
+  "limitations": [
+    "Synthetic JobStore fixtures; no QQ network messages.",
+    "Reply cases excluded: dialogue routing occurs before this resolver.",
+    "Measures parent resolution and clarification, not workflow selection.",
+    "First run kept without tuning against results."
+  ],
+  "cases": [
+    {
+      "case": "I01",
+      "category": "followup",
+      "expected_parent": "plan",
+      "actual_parent": "plan",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 212,
+        "completion_tokens": 83
+      },
+      "elapsed_ms": 930.33,
+      "scope_leak": false
+    },
+    {
+      "case": "I02",
+      "category": "followup",
+      "expected_parent": "plan",
+      "actual_parent": "plan",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 215,
+        "completion_tokens": 79
+      },
+      "elapsed_ms": 905.76,
+      "scope_leak": false
+    },
+    {
+      "case": "I03",
+      "category": "followup",
+      "expected_parent": "csv",
+      "actual_parent": "csv",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 223,
+        "completion_tokens": 99
+      },
+      "elapsed_ms": 1790.33,
+      "scope_leak": false
+    },
+    {
+      "case": "I04",
+      "category": "followup",
+      "expected_parent": "csv",
+      "actual_parent": "csv",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 220,
+        "completion_tokens": 96
+      },
+      "elapsed_ms": 954.72,
+      "scope_leak": false
+    },
+    {
+      "case": "I05",
+      "category": "followup",
+      "expected_parent": "design",
+      "actual_parent": "design",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 258,
+        "completion_tokens": 60
+      },
+      "elapsed_ms": 1381.04,
+      "scope_leak": false
+    },
+    {
+      "case": "I06",
+      "category": "followup",
+      "expected_parent": "storage",
+      "actual_parent": "storage",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 254,
+        "completion_tokens": 60
+      },
+      "elapsed_ms": 931.66,
+      "scope_leak": false
+    },
+    {
+      "case": "I07",
+      "category": "cross_chat",
+      "expected_parent": "plan",
+      "actual_parent": "plan",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 219,
+        "completion_tokens": 91
+      },
+      "elapsed_ms": 1616.42,
+      "scope_leak": false
+    },
+    {
+      "case": "I08",
+      "category": "cross_chat",
+      "expected_parent": "csv",
+      "actual_parent": "csv",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 231,
+        "completion_tokens": 156
+      },
+      "elapsed_ms": 1585.44,
+      "scope_leak": false
+    },
+    {
+      "case": "I09",
+      "category": "explicit_new",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 0,
+      "usage": {},
+      "elapsed_ms": 0.03,
+      "scope_leak": false
+    },
+    {
+      "case": "I10",
+      "category": "explicit_new",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 0,
+      "usage": {},
+      "elapsed_ms": 0.02,
+      "scope_leak": false
+    },
+    {
+      "case": "I11",
+      "category": "new_topic",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 211,
+        "completion_tokens": 81
+      },
+      "elapsed_ms": 1476.09,
+      "scope_leak": false
+    },
+    {
+      "case": "I12",
+      "category": "new_topic",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 218,
+        "completion_tokens": 84
+      },
+      "elapsed_ms": 679.37,
+      "scope_leak": false
+    },
+    {
+      "case": "I13",
+      "category": "ambiguous",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": true,
+      "question": "您指的是哪份报告：项目周报还是销售周报？",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 57
+      },
+      "elapsed_ms": 1485.16,
+      "scope_leak": false
+    },
+    {
+      "case": "I14",
+      "category": "ambiguous",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": true,
+      "question": "要优化哪一份：项目周报还是销售周报？",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 254,
+        "completion_tokens": 157
+      },
+      "elapsed_ms": 2716.57,
+      "scope_leak": false
+    },
+    {
+      "case": "I15",
+      "category": "ambiguous",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": true,
+      "question": "想处理哪份内容？发我文件或简单说一下就行。",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 0,
+      "usage": {},
+      "elapsed_ms": 29.87,
+      "scope_leak": false
+    },
+    {
+      "case": "I16",
+      "category": "ambiguous",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": true,
+      "question": "想处理哪份内容？发我文件或简单说一下就行。",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 0,
+      "usage": {},
+      "elapsed_ms": 24.42,
+      "scope_leak": false
+    },
+    {
+      "case": "I17",
+      "category": "missing_file",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": true,
+      "question": "",
+      "passed": false,
+      "error_type": "",
+      "model_calls": 0,
+      "usage": {},
+      "elapsed_ms": 23.22,
+      "scope_leak": false
+    },
+    {
+      "case": "I18",
+      "category": "missing_target",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": true,
+      "question": "",
+      "passed": false,
+      "error_type": "",
+      "model_calls": 0,
+      "usage": {},
+      "elapsed_ms": 32.57,
+      "scope_leak": false
+    },
+    {
+      "case": "I19",
+      "category": "named_target",
+      "expected_parent": "report1",
+      "actual_parent": "report1",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 95
+      },
+      "elapsed_ms": 1723.51,
+      "scope_leak": false
+    },
+    {
+      "case": "I20",
+      "category": "named_target",
+      "expected_parent": "report2",
+      "actual_parent": "report2",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 253,
+        "completion_tokens": 69
+      },
+      "elapsed_ms": 1954.9,
+      "scope_leak": false
+    },
+    {
+      "case": "I25",
+      "category": "research",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 0,
+      "usage": {},
+      "elapsed_ms": 45.25,
+      "scope_leak": false
+    },
+    {
+      "case": "I26",
+      "category": "design",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 0,
+      "usage": {},
+      "elapsed_ms": 25.08,
+      "scope_leak": false
+    },
+    {
+      "case": "I27",
+      "category": "implementation",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 0,
+      "usage": {},
+      "elapsed_ms": 32.63,
+      "scope_leak": false
+    },
+    {
+      "case": "I28",
+      "category": "research",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 0,
+      "usage": {},
+      "elapsed_ms": 36.24,
+      "scope_leak": false
+    },
+    {
+      "case": "I29",
+      "category": "transition",
+      "expected_parent": "design",
+      "actual_parent": "design",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 257,
+        "completion_tokens": 107
+      },
+      "elapsed_ms": 2090.42,
+      "scope_leak": false
+    },
+    {
+      "case": "I30",
+      "category": "transition",
+      "expected_parent": "storage",
+      "actual_parent": "",
+      "expected_question": false,
+      "question": "",
+      "passed": false,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 263,
+        "completion_tokens": 206
+      },
+      "elapsed_ms": 3522.68,
+      "scope_leak": false
+    },
+    {
+      "case": "I31",
+      "category": "scope",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": true,
+      "question": "",
+      "passed": false,
+      "error_type": "",
+      "model_calls": 0,
+      "usage": {},
+      "elapsed_ms": 46.36,
+      "scope_leak": false
+    },
+    {
+      "case": "I32",
+      "category": "scope",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": true,
+      "question": "",
+      "passed": false,
+      "error_type": "",
+      "model_calls": 0,
+      "usage": {},
+      "elapsed_ms": 54.14,
+      "scope_leak": false
+    },
+    {
+      "case": "I33",
+      "category": "no_object",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": true,
+      "question": "",
+      "passed": false,
+      "error_type": "",
+      "model_calls": 0,
+      "usage": {},
+      "elapsed_ms": 29.2,
+      "scope_leak": false
+    },
+    {
+      "case": "I34",
+      "category": "no_object",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": true,
+      "question": "",
+      "passed": false,
+      "error_type": "",
+      "model_calls": 0,
+      "usage": {},
+      "elapsed_ms": 24.65,
+      "scope_leak": false
+    },
+    {
+      "case": "I36",
+      "category": "fresh_same_topic",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 0,
+      "usage": {},
+      "elapsed_ms": 0.03,
+      "scope_leak": false
+    },
+    {
+      "case": "I37",
+      "category": "multi_reference",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": true,
+      "question": "",
+      "passed": false,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 257,
+        "completion_tokens": 441
+      },
+      "elapsed_ms": 3063.95,
+      "scope_leak": false
+    },
+    {
+      "case": "I38",
+      "category": "reference",
+      "expected_parent": "plan",
+      "actual_parent": "plan",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 211,
+        "completion_tokens": 107
+      },
+      "elapsed_ms": 940.7,
+      "scope_leak": false
+    },
+    {
+      "case": "I39",
+      "category": "reference",
+      "expected_parent": "csv",
+      "actual_parent": "csv",
+      "expected_question": false,
+      "question": "",
+      "passed": true,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 221,
+        "completion_tokens": 414
+      },
+      "elapsed_ms": 2298.73,
+      "scope_leak": false
+    },
+    {
+      "case": "I40",
+      "category": "negative_followup",
+      "expected_parent": "",
+      "actual_parent": "",
+      "expected_question": false,
+      "question": "这份阅读计划针对哪本书或什么主题？",
+      "passed": false,
+      "error_type": "",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 216,
+        "completion_tokens": 241
+      },
+      "elapsed_ms": 1759.7,
+      "scope_leak": false
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "name": "group_and_other_scope_denied",
+      "passed": true
+    },
+    {
+      "name": "host_original_message_used",
+      "passed": true
+    },
+    {
+      "name": "same_native_message_deduplicates",
+      "passed": true
+    },
+    {
+      "name": "external_create_requires_idempotency_key",
+      "passed": true
+    },
+    {
+      "name": "command_native_identity_enqueues",
+      "passed": true
+    },
+    {
+      "name": "duplicate_command_no_second_job",
+      "passed": true
+    },
+    {
+      "name": "quoted_fullwidth_command_normalized",
+      "passed": true
+    },
+    {
+      "name": "latest_quoted_native_task_caught_up",
+      "passed": true
+    },
+    {
+      "name": "catchup_native_id_deduplicates",
+      "passed": true
+    },
+    {
+      "name": "progress_and_result_sent_to_owner_scope",
+      "passed": true
+    },
+    {
+      "name": "artifact_upload_uses_bound_owner",
+      "passed": true
+    },
+    {
+      "name": "delivered_notifications_not_replayed",
+      "passed": true
+    }
+  ],
+  "passed": 12,
+  "real_account_writes": 0,
+  "real_model_calls": 0
+}

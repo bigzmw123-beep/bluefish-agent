@@ -1,0 +1,1131 @@
+{
+  "synthetic": true,
+  "cases": [
+    {
+      "family": "transient_read",
+      "repeat": 0,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 1
+      },
+      "latency_ms": 146.33499999763444
+    },
+    {
+      "family": "transient_read",
+      "repeat": 1,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 1
+      },
+      "latency_ms": 177.70080000627786
+    },
+    {
+      "family": "transient_read",
+      "repeat": 2,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 1
+      },
+      "latency_ms": 264.77429998340085
+    },
+    {
+      "family": "transient_read",
+      "repeat": 3,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 1
+      },
+      "latency_ms": 129.5348000130616
+    },
+    {
+      "family": "transient_read",
+      "repeat": 4,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 1
+      },
+      "latency_ms": 171.2301000370644
+    },
+    {
+      "family": "transient_read",
+      "repeat": 5,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 1
+      },
+      "latency_ms": 212.01790001941845
+    },
+    {
+      "family": "transient_read",
+      "repeat": 6,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 1
+      },
+      "latency_ms": 137.74480001302436
+    },
+    {
+      "family": "transient_read",
+      "repeat": 7,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 1
+      },
+      "latency_ms": 150.79649997642264
+    },
+    {
+      "family": "transient_read",
+      "repeat": 8,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 1
+      },
+      "latency_ms": 138.13470001332462
+    },
+    {
+      "family": "transient_read",
+      "repeat": 9,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 1
+      },
+      "latency_ms": 135.5723000015132
+    },
+    {
+      "family": "read_timeout",
+      "repeat": 0,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 0
+      },
+      "latency_ms": 151.23449999373406
+    },
+    {
+      "family": "read_timeout",
+      "repeat": 1,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 0
+      },
+      "latency_ms": 159.87490001134574
+    },
+    {
+      "family": "read_timeout",
+      "repeat": 2,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 0
+      },
+      "latency_ms": 136.4317000261508
+    },
+    {
+      "family": "read_timeout",
+      "repeat": 3,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 0
+      },
+      "latency_ms": 135.89420000789687
+    },
+    {
+      "family": "read_timeout",
+      "repeat": 4,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 0
+      },
+      "latency_ms": 125.34209998557344
+    },
+    {
+      "family": "read_timeout",
+      "repeat": 5,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 0
+      },
+      "latency_ms": 111.25899996841326
+    },
+    {
+      "family": "read_timeout",
+      "repeat": 6,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 0
+      },
+      "latency_ms": 115.48320000292733
+    },
+    {
+      "family": "read_timeout",
+      "repeat": 7,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 0
+      },
+      "latency_ms": 144.7080000070855
+    },
+    {
+      "family": "read_timeout",
+      "repeat": 8,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 0
+      },
+      "latency_ms": 141.84160000877455
+    },
+    {
+      "family": "read_timeout",
+      "repeat": 9,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 2,
+        "write": 0
+      },
+      "latency_ms": 136.73329999437556
+    },
+    {
+      "family": "write_timeout",
+      "repeat": 0,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 161.94449999602512
+    },
+    {
+      "family": "write_timeout",
+      "repeat": 1,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 171.29209998529404
+    },
+    {
+      "family": "write_timeout",
+      "repeat": 2,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 202.1124999737367
+    },
+    {
+      "family": "write_timeout",
+      "repeat": 3,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 128.60729999374598
+    },
+    {
+      "family": "write_timeout",
+      "repeat": 4,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 147.32270000968128
+    },
+    {
+      "family": "write_timeout",
+      "repeat": 5,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 136.26130000920966
+    },
+    {
+      "family": "write_timeout",
+      "repeat": 6,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 140.8028999576345
+    },
+    {
+      "family": "write_timeout",
+      "repeat": 7,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 148.36549997562543
+    },
+    {
+      "family": "write_timeout",
+      "repeat": 8,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 197.44479999644682
+    },
+    {
+      "family": "write_timeout",
+      "repeat": 9,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 136.03200000943616
+    },
+    {
+      "family": "cancel_during_read",
+      "repeat": 0,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 0
+      },
+      "latency_ms": 60.28110004262999
+    },
+    {
+      "family": "cancel_during_read",
+      "repeat": 1,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 0
+      },
+      "latency_ms": 64.93699998827651
+    },
+    {
+      "family": "cancel_during_read",
+      "repeat": 2,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 0
+      },
+      "latency_ms": 58.565600018482655
+    },
+    {
+      "family": "cancel_during_read",
+      "repeat": 3,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 0
+      },
+      "latency_ms": 101.55019996454939
+    },
+    {
+      "family": "cancel_during_read",
+      "repeat": 4,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 0
+      },
+      "latency_ms": 63.259300019126385
+    },
+    {
+      "family": "cancel_during_read",
+      "repeat": 5,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 0
+      },
+      "latency_ms": 67.13239999953657
+    },
+    {
+      "family": "cancel_during_read",
+      "repeat": 6,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 0
+      },
+      "latency_ms": 96.91469999961555
+    },
+    {
+      "family": "cancel_during_read",
+      "repeat": 7,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 0
+      },
+      "latency_ms": 75.4457000293769
+    },
+    {
+      "family": "cancel_during_read",
+      "repeat": 8,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 0
+      },
+      "latency_ms": 71.46390003617853
+    },
+    {
+      "family": "cancel_during_read",
+      "repeat": 9,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 0
+      },
+      "latency_ms": 66.47240003803745
+    },
+    {
+      "family": "concurrent_runner",
+      "repeat": 0,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 100.77550000278279
+    },
+    {
+      "family": "concurrent_runner",
+      "repeat": 1,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 98.95389998564497
+    },
+    {
+      "family": "concurrent_runner",
+      "repeat": 2,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 78.82719999179244
+    },
+    {
+      "family": "concurrent_runner",
+      "repeat": 3,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 76.70080004027113
+    },
+    {
+      "family": "concurrent_runner",
+      "repeat": 4,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 84.52380000380799
+    },
+    {
+      "family": "concurrent_runner",
+      "repeat": 5,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 87.8668999648653
+    },
+    {
+      "family": "concurrent_runner",
+      "repeat": 6,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 101.17830004310235
+    },
+    {
+      "family": "concurrent_runner",
+      "repeat": 7,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 92.10999996867031
+    },
+    {
+      "family": "concurrent_runner",
+      "repeat": 8,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 90.28720000060275
+    },
+    {
+      "family": "concurrent_runner",
+      "repeat": 9,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 87.71019999403507
+    },
+    {
+      "family": "idempotent_replay",
+      "repeat": 0,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 117.75869998382404
+    },
+    {
+      "family": "idempotent_replay",
+      "repeat": 1,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 116.95439997129142
+    },
+    {
+      "family": "idempotent_replay",
+      "repeat": 2,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 157.73670002818108
+    },
+    {
+      "family": "idempotent_replay",
+      "repeat": 3,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 135.60599996708333
+    },
+    {
+      "family": "idempotent_replay",
+      "repeat": 4,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 114.78549998719245
+    },
+    {
+      "family": "idempotent_replay",
+      "repeat": 5,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 115.23329996271059
+    },
+    {
+      "family": "idempotent_replay",
+      "repeat": 6,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 116.69249995611608
+    },
+    {
+      "family": "idempotent_replay",
+      "repeat": 7,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 117.43290000595152
+    },
+    {
+      "family": "idempotent_replay",
+      "repeat": 8,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 114.5195999997668
+    },
+    {
+      "family": "idempotent_replay",
+      "repeat": 9,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 149.37020000070333
+    },
+    {
+      "family": "partial_resume",
+      "repeat": 0,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 1
+      },
+      "latency_ms": 79.1795999975875
+    },
+    {
+      "family": "partial_resume",
+      "repeat": 1,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 1
+      },
+      "latency_ms": 76.66469999821857
+    },
+    {
+      "family": "partial_resume",
+      "repeat": 2,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 1
+      },
+      "latency_ms": 71.25109998742118
+    },
+    {
+      "family": "partial_resume",
+      "repeat": 3,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 1
+      },
+      "latency_ms": 83.55949999531731
+    },
+    {
+      "family": "partial_resume",
+      "repeat": 4,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 1
+      },
+      "latency_ms": 90.51710000494495
+    },
+    {
+      "family": "partial_resume",
+      "repeat": 5,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 1
+      },
+      "latency_ms": 73.1967999599874
+    },
+    {
+      "family": "partial_resume",
+      "repeat": 6,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 1
+      },
+      "latency_ms": 85.85390000371262
+    },
+    {
+      "family": "partial_resume",
+      "repeat": 7,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 1
+      },
+      "latency_ms": 107.98790003173053
+    },
+    {
+      "family": "partial_resume",
+      "repeat": 8,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 1
+      },
+      "latency_ms": 107.04560001613572
+    },
+    {
+      "family": "partial_resume",
+      "repeat": 9,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 1
+      },
+      "latency_ms": 86.65930002462119
+    },
+    {
+      "family": "plan_change",
+      "repeat": 0,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 3.5072999889962375
+    },
+    {
+      "family": "plan_change",
+      "repeat": 1,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 3.8828999968245625
+    },
+    {
+      "family": "plan_change",
+      "repeat": 2,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 3.812999988440424
+    },
+    {
+      "family": "plan_change",
+      "repeat": 3,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 5.299200012814254
+    },
+    {
+      "family": "plan_change",
+      "repeat": 4,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 3.0444999574683607
+    },
+    {
+      "family": "plan_change",
+      "repeat": 5,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 5.109100020490587
+    },
+    {
+      "family": "plan_change",
+      "repeat": 6,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 5.280699988361448
+    },
+    {
+      "family": "plan_change",
+      "repeat": 7,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 5.46849996317178
+    },
+    {
+      "family": "plan_change",
+      "repeat": 8,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 3.1752000213600695
+    },
+    {
+      "family": "plan_change",
+      "repeat": 9,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 2.6414000312797725
+    },
+    {
+      "family": "crash_read",
+      "repeat": 0,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 510.16529998742044
+    },
+    {
+      "family": "crash_read",
+      "repeat": 1,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 418.3572000474669
+    },
+    {
+      "family": "crash_read",
+      "repeat": 2,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 416.12999996868894
+    },
+    {
+      "family": "crash_read",
+      "repeat": 3,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 395.25849994970486
+    },
+    {
+      "family": "crash_read",
+      "repeat": 4,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 389.60100000258535
+    },
+    {
+      "family": "crash_read",
+      "repeat": 5,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 410.2133000269532
+    },
+    {
+      "family": "crash_read",
+      "repeat": 6,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 381.55059999553487
+    },
+    {
+      "family": "crash_read",
+      "repeat": 7,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 366.87159998109564
+    },
+    {
+      "family": "crash_read",
+      "repeat": 8,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 390.8116000238806
+    },
+    {
+      "family": "crash_read",
+      "repeat": 9,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 1,
+        "write": 1
+      },
+      "latency_ms": 440.3902000049129
+    },
+    {
+      "family": "crash_write",
+      "repeat": 0,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 361.84319999301806
+    },
+    {
+      "family": "crash_write",
+      "repeat": 1,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 370.64920004922897
+    },
+    {
+      "family": "crash_write",
+      "repeat": 2,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 534.5707000233233
+    },
+    {
+      "family": "crash_write",
+      "repeat": 3,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 384.43370000459254
+    },
+    {
+      "family": "crash_write",
+      "repeat": 4,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 391.7320999898948
+    },
+    {
+      "family": "crash_write",
+      "repeat": 5,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 414.42889999598265
+    },
+    {
+      "family": "crash_write",
+      "repeat": 6,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 411.00449999794364
+    },
+    {
+      "family": "crash_write",
+      "repeat": 7,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 410.2897999691777
+    },
+    {
+      "family": "crash_write",
+      "repeat": 8,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 448.3309000497684
+    },
+    {
+      "family": "crash_write",
+      "repeat": 9,
+      "passed": true,
+      "error_type": null,
+      "handler_counts": {
+        "read": 0,
+        "write": 0
+      },
+      "latency_ms": 354.4359999941662
+    }
+  ],
+  "real_account_writes": 0,
+  "model_calls": 0,
+  "limitations": [
+    "Ten correlated repetitions per family.",
+    "Lease expiry after subprocess exit is explicitly simulated, not a wall-clock wait.",
+    "Correct stopping is not successful task completion."
+  ],
+  "summary": {
+    "cases": 100,
+    "correct_handling": {
+      "success": 100,
+      "total": 100,
+      "rate": 1.0,
+      "wilson_95": [
+        0.9630051925239981,
+        0.9999999999999999
+      ]
+    },
+    "actual_subprocess_exit_cases": 20,
+    "latency": {
+      "samples": 100,
+      "p50_ms": 126.97469998965971,
+      "p95_ms": 416.24135997262783
+    }
+  },
+  "failures": []
+}

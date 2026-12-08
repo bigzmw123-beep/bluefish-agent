@@ -1,0 +1,18 @@
+{
+  "input_channel": "authenticated_control_api",
+  "real_dsh": true,
+  "new_native_qq": false,
+  "first_attempt": {
+    "states": [
+      "partial",
+      "partial"
+    ],
+    "checks": {
+      "same_isolated_session": true,
+      "source_files_have_correct_content": true,
+      "first_runtime_completed": false,
+      "followup_runtime_completed": false
+    },
+    "finding": "The negated phrase 不写代码 incorrectly selected implementation, causing correct text deliveries to be marked partial. Original task states and artifacts retained; classification fixed and separate requests used for retest."
+  }
+}

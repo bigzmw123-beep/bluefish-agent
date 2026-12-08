@@ -1,0 +1,293 @@
+{
+  "version": "0.9.0",
+  "input_channel": "authenticated_control_api",
+  "real_dsh": true,
+  "new_native_qq_inbound": false,
+  "attempts": [
+    {
+      "expected_workflow": "research",
+      "actual_workflow": "research",
+      "runtime_state": "completed",
+      "workflow_state": "contract_passed",
+      "checks": [
+        {
+          "name": "file:research.md",
+          "passed": true
+        },
+        {
+          "name": "file:sources.json",
+          "passed": true
+        },
+        {
+          "name": "nonempty_sources",
+          "passed": true
+        },
+        {
+          "name": "source:S1",
+          "passed": true
+        },
+        {
+          "name": "source:S2",
+          "passed": true
+        }
+      ],
+      "artifact_count": 2,
+      "attempt_index": 1
+    },
+    {
+      "expected_workflow": "design",
+      "actual_workflow": "research",
+      "runtime_state": "cancelled",
+      "workflow_state": "cancelled",
+      "checks": [
+        {
+          "name": "valid_evidence_schema",
+          "passed": false
+        }
+      ],
+      "artifact_count": 0,
+      "attempt_index": 2
+    },
+    {
+      "expected_workflow": "design",
+      "actual_workflow": "implementation",
+      "runtime_state": "partial",
+      "workflow_state": "partial",
+      "checks": [
+        {
+          "name": "valid_evidence_schema",
+          "passed": false
+        }
+      ],
+      "artifact_count": 20,
+      "attempt_index": 3
+    },
+    {
+      "expected_workflow": "design",
+      "actual_workflow": "design",
+      "runtime_state": "completed",
+      "workflow_state": "contract_passed",
+      "checks": [
+        {
+          "name": "file:design.md",
+          "passed": true
+        },
+        {
+          "name": "file:tasks.json",
+          "passed": true
+        },
+        {
+          "name": "nonempty_tasks",
+          "passed": true
+        },
+        {
+          "name": "task:T1",
+          "passed": true
+        },
+        {
+          "name": "task:T2",
+          "passed": true
+        },
+        {
+          "name": "task:T3",
+          "passed": true
+        },
+        {
+          "name": "task:T4",
+          "passed": true
+        },
+        {
+          "name": "task:T5",
+          "passed": true
+        }
+      ],
+      "artifact_count": 3,
+      "attempt_index": 4
+    },
+    {
+      "expected_workflow": "implementation",
+      "actual_workflow": "implementation",
+      "runtime_state": "partial",
+      "workflow_state": "partial",
+      "checks": [
+        {
+          "name": "file:delivery.md",
+          "passed": true
+        },
+        {
+          "name": "file:acceptance.json",
+          "passed": true
+        },
+        {
+          "name": "actual_code_delivery",
+          "passed": true
+        },
+        {
+          "name": "checks_present",
+          "passed": true
+        },
+        {
+          "name": "executor_check:0",
+          "passed": true
+        },
+        {
+          "name": "executor_check:1",
+          "passed": true
+        },
+        {
+          "name": "executor_check:2",
+          "passed": true
+        },
+        {
+          "name": "executor_check:3",
+          "passed": false
+        },
+        {
+          "name": "no_remaining",
+          "passed": true
+        }
+      ],
+      "artifact_count": 4,
+      "attempt_index": 5
+    }
+  ],
+  "final_design_and_implementation": [
+    {
+      "kind": "design",
+      "actual_workflow": "design",
+      "state": "completed",
+      "workflow_state": "contract_passed",
+      "checks": [
+        {
+          "name": "file:design.md",
+          "passed": true
+        },
+        {
+          "name": "file:tasks.json",
+          "passed": true
+        },
+        {
+          "name": "nonempty_tasks",
+          "passed": true
+        },
+        {
+          "name": "task:T1",
+          "passed": true
+        },
+        {
+          "name": "task:T2",
+          "passed": true
+        },
+        {
+          "name": "task:T3",
+          "passed": true
+        },
+        {
+          "name": "task:T4",
+          "passed": true
+        },
+        {
+          "name": "task:T5",
+          "passed": true
+        }
+      ],
+      "files": [
+        "design.md",
+        "tasks.json",
+        "verification.log"
+      ],
+      "seconds": 111.7
+    },
+    {
+      "kind": "implementation",
+      "actual_workflow": "implementation",
+      "state": "partial",
+      "workflow_state": "partial",
+      "checks": [
+        {
+          "name": "file:delivery.md",
+          "passed": true
+        },
+        {
+          "name": "file:acceptance.json",
+          "passed": true
+        },
+        {
+          "name": "actual_code_delivery",
+          "passed": true
+        },
+        {
+          "name": "checks_present",
+          "passed": true
+        },
+        {
+          "name": "executor_check:0",
+          "passed": true
+        },
+        {
+          "name": "executor_check:1",
+          "passed": true
+        },
+        {
+          "name": "executor_check:2",
+          "passed": true
+        },
+        {
+          "name": "executor_check:3",
+          "passed": false
+        },
+        {
+          "name": "no_remaining",
+          "passed": true
+        }
+      ],
+      "files": [
+        "acceptance.json",
+        "count_rows.py",
+        "delivery.md",
+        "verification.log"
+      ],
+      "seconds": 121.68
+    }
+  ],
+  "independent_code_checks": {
+    "checks": [
+      {
+        "case": "normal.csv",
+        "passed": true
+      },
+      {
+        "case": "empty.csv",
+        "passed": true
+      },
+      {
+        "case": "header.csv",
+        "passed": true
+      },
+      {
+        "case": "quoted.csv",
+        "passed": true
+      },
+      {
+        "case": "missing.csv",
+        "passed": true
+      }
+    ],
+    "passed": 5,
+    "code_sha256": "41af8c6548c53efc032a153bd65701ea6e017efec511040d740803f9de608ff2",
+    "negative_exit_receipt_correction_passed": true,
+    "original_partial_state_preserved": true,
+    "correction_method": "Operator added explicit expected exit 1 for the missing-file check, supported by independent CLI run; original output and state retained."
+  },
+  "quality_findings": [
+    "Research excerpt incorrectly generalized UTF-8 as the default encoding; default behavior depends on Python version/platform. Original output retained for audit.",
+    "Final design records assumptions and explicitly excludes a repository audit; one statement about no historical workspace code is too broad.",
+    "Two earlier design attempts were misclassified; first was operator-cancelled, second produced a partial delivery with missing files. Final tagged design and implementation requests are separate retests."
+  ],
+  "limits": [
+    "Curated demonstration, not production success rate.",
+    "No independent semantic certification of research or design.",
+    "Executor logs and exit codes are self-reports; independent CLI checks are separately recorded.",
+    "Runtime changed during validation; no locked-build comparison."
+  ]
+}

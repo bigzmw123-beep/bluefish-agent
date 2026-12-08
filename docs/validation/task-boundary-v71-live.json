@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-07",
+  "version": "0.7.1",
+  "python_tests": 97,
+  "node_bridge_tests": 13,
+  "installed_assistant_mock_checks": 20,
+  "installed_reliability_mock_checks": 12,
+  "real_cases": {
+    "first_payload_chars": 446,
+    "project_brief_received": true,
+    "daily_chat_absent": true,
+    "persona_and_chat_context_absent": true,
+    "daily_chat_selection_unchanged": true,
+    "same_project_execution_session_reused": true,
+    "execution_only_history_retained": true,
+    "independent_execution_binding": true
+  },
+  "installed_checks": {
+    "execution_sessions_hidden_from_chat_selector": true,
+    "all_three_cases_notification_receipts_confirmed": true,
+    "both_artifact_download_hashes_verified": true
+  },
+  "injection": "authenticated control API, not new native QQ inbound",
+  "earlier_failure": "Panel join had an ambiguous ORDER BY column; qualified it and added read-view regression assertions.",
+  "limits": [
+    "Payload character count excludes DSH system context and native execution history; not token savings.",
+    "Existing old Agent MCP mounts are not forcibly removed; new project execution sessions receive no automatic social MCP.",
+    "No production SLA inferred from these three cases."
+  ]
+}

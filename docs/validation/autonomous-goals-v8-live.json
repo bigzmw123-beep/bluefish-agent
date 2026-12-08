@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-07",
+  "version": "0.8.0",
+  "python_tests": 117,
+  "autonomous_document_case": {
+    "both_document_steps_need_no_extra_review": true,
+    "two_document_steps_finished_after_single_start": true,
+    "no_step_approval_was_used": true,
+    "metrics": {"planning_requests": 1, "executor_tool_calls": 12, "execution_seconds": 48.59}
+  },
+  "restart_case_review_note": "Restart/revision case used explicit test-operator step confirmations; separate pure-document case completed two steps after one start with no step approvals.",
+  "installed_assistant_mock_checks": 23,
+  "installed_reliability_mock_checks": 12,
+  "live_checks": {
+    "real_model_plan_ready_without_execution": true,
+    "manual_replan_preserved_failure": true,
+    "pause_holds_next_step": true,
+    "first_file_actually_accepted": true,
+    "paused_goal_survived_restart": true,
+    "two_step_goal_completed": true,
+    "first_task_not_replayed": true,
+    "real_execution_metrics_recorded": true,
+    "both_step_artifact_hashes_match": true
+  },
+  "natural_intent_checks": {
+    "natural_long_term_intent_saved_goal": true,
+    "natural_goal_did_not_execute_before_start": true
+  },
+  "installed_checks": {
+    "panel_goal_read_view_works": true,
+    "plan_versions_and_failure_retained": true,
+    "no_active_validation_goals_left": true,
+    "both_new_file_download_hashes_match": true,
+    "final_attachment_notification_api_confirmed": true,
+    "goal_completion_notification_api_confirmed": true,
+    "initial_failed_job_not_rewritten": true
+  },
+  "real_metrics": {
+    "planning_requests": 2,
+    "executor_tool_calls": 19,
+    "execution_seconds": 80.38
+  },
+  "attempted_subtasks": 3,
+  "completed_current_revision_steps": 2,
+  "original_failure": "DSH wrote required file in workspace root instead of delivery directory; no completion accepted. Added explicit delivery target mapping, retained failed task, manually reviewed existing file and revised remaining plan.",
+  "injection": "Authenticated production control API; not a new native QQ inbound test.",
+  "cross_day_recovery": "Three-day virtual-clock test only; actual multi-day unattended observation not completed.",
+  "limits": [
+    "File and hash checks do not prove full semantic quality.",
+    "Task/window budgets are not token or currency hard caps.",
+    "QQ interface receipt does not prove human read.",
+    "No arbitrary external-account autonomy or global desktop sandbox claimed."
+  ]
+}

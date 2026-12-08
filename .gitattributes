@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Frozen byte hashes must survive checkout without newline conversion.
+benchmarks/grounding-v*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+benchmarks/real-tasks-v1/** -text -whitespace

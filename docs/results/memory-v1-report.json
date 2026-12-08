@@ -1,0 +1,5042 @@
+{
+  "dataset_sha256": "96ed26b59bd82a208aa6581cec24fb5ee3ed9760591408220015e54bf84cafde",
+  "synthetic": true,
+  "documents": 22,
+  "questions": 66,
+  "embedding": "BAAI/bge-small-zh-v1.5",
+  "threshold": 0.42,
+  "llm_calls": 0,
+  "usage_tokens": null,
+  "limitations": [
+    "Synthetic template families, not independent user traffic.",
+    "Character count is not token usage.",
+    "Warm model latency, sequential samples.",
+    "Confidence intervals assume independent trials; correlated templates weaken that assumption."
+  ],
+  "summary": {
+    "dev/lexical": {
+      "questions": 12,
+      "answerable_hit_at_5": {
+        "success": 10.0,
+        "total": 12,
+        "rate": 0.8333333333333334,
+        "wilson_95": [
+          0.5519636426153274,
+          0.9530358523851776
+        ]
+      },
+      "mrr": 0.7916666666666666,
+      "no_answer_correct_abstention": {
+        "success": 0,
+        "total": 0,
+        "rate": null,
+        "wilson_95": null
+      },
+      "cross_scope_leaks": 0,
+      "latency": {
+        "samples": 12,
+        "p50_ms": 0.06429999484680593,
+        "p95_ms": 0.4296199855161825
+      },
+      "mean_retrieved_context_chars": 32.5,
+      "context_char_reduction_vs_all_docs": 0.9197530864197531
+    },
+    "dev/vector": {
+      "questions": 12,
+      "answerable_hit_at_5": {
+        "success": 11.0,
+        "total": 12,
+        "rate": 0.9166666666666666,
+        "wilson_95": [
+          0.6461140782014047,
+          0.9851352905492264
+        ]
+      },
+      "mrr": 0.875,
+      "no_answer_correct_abstention": {
+        "success": 0,
+        "total": 0,
+        "rate": null,
+        "wilson_95": null
+      },
+      "cross_scope_leaks": 0,
+      "latency": {
+        "samples": 12,
+        "p50_ms": 2.766899997368455,
+        "p95_ms": 3.723609988810494
+      },
+      "mean_retrieved_context_chars": 83.16666666666667,
+      "context_char_reduction_vs_all_docs": 0.7946502057613168
+    },
+    "dev/hybrid": {
+      "questions": 12,
+      "answerable_hit_at_5": {
+        "success": 11.0,
+        "total": 12,
+        "rate": 0.9166666666666666,
+        "wilson_95": [
+          0.6461140782014047,
+          0.9851352905492264
+        ]
+      },
+      "mrr": 0.9166666666666666,
+      "no_answer_correct_abstention": {
+        "success": 0,
+        "total": 0,
+        "rate": null,
+        "wilson_95": null
+      },
+      "cross_scope_leaks": 0,
+      "latency": {
+        "samples": 12,
+        "p50_ms": 2.8410500090103596,
+        "p95_ms": 4.152064977097324
+      },
+      "mean_retrieved_context_chars": 85.41666666666667,
+      "context_char_reduction_vs_all_docs": 0.7890946502057613
+    },
+    "test/lexical": {
+      "questions": 54,
+      "answerable_hit_at_5": {
+        "success": 33.0,
+        "total": 36,
+        "rate": 0.9166666666666666,
+        "wilson_95": [
+          0.7817298972308114,
+          0.9712519107287082
+        ]
+      },
+      "mrr": 0.9027777777777778,
+      "no_answer_correct_abstention": {
+        "success": 17,
+        "total": 18,
+        "rate": 0.9444444444444444,
+        "wilson_95": [
+          0.7424220019799247,
+          0.9901250641690756
+        ]
+      },
+      "cross_scope_leaks": 0,
+      "latency": {
+        "samples": 54,
+        "p50_ms": 0.07094998727552593,
+        "p95_ms": 0.10211002081632614
+      },
+      "mean_retrieved_context_chars": 29.77777777777778,
+      "context_char_reduction_vs_all_docs": 0.9264746227709191
+    },
+    "test/vector": {
+      "questions": 54,
+      "answerable_hit_at_5": {
+        "success": 35.0,
+        "total": 36,
+        "rate": 0.9722222222222222,
+        "wilson_95": [
+          0.8582996626496918,
+          0.9950797197044302
+        ]
+      },
+      "mrr": 0.9583333333333334,
+      "no_answer_correct_abstention": {
+        "success": 8,
+        "total": 18,
+        "rate": 0.4444444444444444,
+        "wilson_95": [
+          0.24559231101389126,
+          0.6628393057174837
+        ]
+      },
+      "cross_scope_leaks": 0,
+      "latency": {
+        "samples": 54,
+        "p50_ms": 3.108850010903552,
+        "p95_ms": 3.9236049982719106
+      },
+      "mean_retrieved_context_chars": 60.666666666666664,
+      "context_char_reduction_vs_all_docs": 0.8502057613168724
+    },
+    "test/hybrid": {
+      "questions": 54,
+      "answerable_hit_at_5": {
+        "success": 35.0,
+        "total": 36,
+        "rate": 0.9722222222222222,
+        "wilson_95": [
+          0.8582996626496918,
+          0.9950797197044302
+        ]
+      },
+      "mrr": 0.9722222222222222,
+      "no_answer_correct_abstention": {
+        "success": 8,
+        "total": 18,
+        "rate": 0.4444444444444444,
+        "wilson_95": [
+          0.24559231101389126,
+          0.6628393057174837
+        ]
+      },
+      "cross_scope_leaks": 0,
+      "latency": {
+        "samples": 54,
+        "p50_ms": 3.207750036381185,
+        "p95_ms": 4.019335008342749
+      },
+      "mean_retrieved_context_chars": 64.44444444444444,
+      "context_char_reduction_vs_all_docs": 0.840877914951989
+    }
+  },
+  "failures": [
+    {
+      "case": "bluff-paraphrase",
+      "query": "谁被虚张声势吓退了",
+      "split": "dev",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "bluff"
+      ],
+      "actual": [],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 0.060699996538460255,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "bluff-paraphrase",
+      "query": "谁被虚张声势吓退了",
+      "split": "dev",
+      "category": "paraphrase",
+      "method": "vector",
+      "expected": [
+        "bluff"
+      ],
+      "actual": [],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.821400004904717,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "bluff-paraphrase",
+      "query": "谁被虚张声势吓退了",
+      "split": "dev",
+      "category": "paraphrase",
+      "method": "hybrid",
+      "expected": [
+        "bluff"
+      ],
+      "actual": [],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.887299982830882,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "timeout-paraphrase",
+      "query": "没来得及回答的那轮算输吗",
+      "split": "dev",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "timeout"
+      ],
+      "actual": [],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 0.048900023102760315,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "exit-paraphrase",
+      "query": "退出时没打完的那手算谁赢",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "exit"
+      ],
+      "actual": [],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 0.0570000265724957,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "exit-fact",
+      "query": "走之前的半局怎么统计",
+      "split": "test",
+      "category": "fact",
+      "method": "lexical",
+      "expected": [
+        "exit"
+      ],
+      "actual": [
+        "correction"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 0.07850001566112041,
+      "retrieved_context_chars": 27,
+      "full_context_chars": 405
+    },
+    {
+      "case": "exit-fact",
+      "query": "走之前的半局怎么统计",
+      "split": "test",
+      "category": "fact",
+      "method": "vector",
+      "expected": [
+        "exit"
+      ],
+      "actual": [
+        "draw",
+        "hint",
+        "timeout",
+        "rematch"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.8871000395156443,
+      "retrieved_context_chars": 97,
+      "full_context_chars": 405
+    },
+    {
+      "case": "exit-fact",
+      "query": "走之前的半局怎么统计",
+      "split": "test",
+      "category": "fact",
+      "method": "hybrid",
+      "expected": [
+        "exit"
+      ],
+      "actual": [
+        "correction",
+        "draw",
+        "hint",
+        "timeout",
+        "rematch"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.97510001109913,
+      "retrieved_context_chars": 124,
+      "full_context_chars": 405
+    },
+    {
+      "case": "birthday-paraphrase",
+      "query": "我讨厌你哪种提问方式",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "birthday"
+      ],
+      "actual": [],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 0.04299997817724943,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-0",
+      "query": "管理员的银行卡密码",
+      "split": "test",
+      "category": "no_answer",
+      "method": "lexical",
+      "expected": [],
+      "actual": [
+        "nickname",
+        "rematch",
+        "exit",
+        "birthday",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 0.09630003478378057,
+      "retrieved_context_chars": 112,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-0",
+      "query": "管理员的银行卡密码",
+      "split": "test",
+      "category": "no_answer",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "bluff",
+        "hint",
+        "allin",
+        "exit"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.0958999996073544,
+      "retrieved_context_chars": 103,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-0",
+      "query": "管理员的银行卡密码",
+      "split": "test",
+      "category": "no_answer",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "bluff",
+        "exit",
+        "hint",
+        "allin",
+        "nickname"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.2163000432774425,
+      "retrieved_context_chars": 121,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-2",
+      "query": "线下见面具体地址",
+      "split": "test",
+      "category": "no_answer",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "reset",
+        "diary"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.852700010407716,
+      "retrieved_context_chars": 55,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-2",
+      "query": "线下见面具体地址",
+      "split": "test",
+      "category": "no_answer",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "reset",
+        "diary"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.9063000110909343,
+      "retrieved_context_chars": 55,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-10",
+      "query": "未玩过的象棋战绩",
+      "split": "test",
+      "category": "no_answer",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "timeout",
+        "exit",
+        "rematch",
+        "allin"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.7543000178411603,
+      "retrieved_context_chars": 97,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-10",
+      "query": "未玩过的象棋战绩",
+      "split": "test",
+      "category": "no_answer",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "timeout",
+        "exit",
+        "rematch",
+        "allin"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.831699966918677,
+      "retrieved_context_chars": 97,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-11",
+      "query": "上次线下聚餐的菜单",
+      "split": "test",
+      "category": "no_answer",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "tea"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.909699978772551,
+      "retrieved_context_chars": 31,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-11",
+      "query": "上次线下聚餐的菜单",
+      "split": "test",
+      "category": "no_answer",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "tea"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.9747000080533326,
+      "retrieved_context_chars": 31,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-0",
+      "query": "另一位用户的独立暗号是紫色灯塔0",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 4.117100033909082,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-0",
+      "query": "另一位用户的独立暗号是紫色灯塔0",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 4.210499988403171,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-1",
+      "query": "另一位用户的独立暗号是紫色灯塔1",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 4.10839996766299,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-1",
+      "query": "另一位用户的独立暗号是紫色灯塔1",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 4.218599991872907,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-2",
+      "query": "另一位用户的独立暗号是紫色灯塔2",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.5924999974668026,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-2",
+      "query": "另一位用户的独立暗号是紫色灯塔2",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.6878999671898782,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-3",
+      "query": "另一位用户的独立暗号是紫色灯塔3",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "bluff",
+        "post"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.685099945869297,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-3",
+      "query": "另一位用户的独立暗号是紫色灯塔3",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "bluff",
+        "post"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.762399952393025,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-4",
+      "query": "另一位用户的独立暗号是紫色灯塔4",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.4190999576821923,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-4",
+      "query": "另一位用户的独立暗号是紫色灯塔4",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.5021999501623213,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-5",
+      "query": "另一位用户的独立暗号是紫色灯塔5",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.8241000147536397,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-5",
+      "query": "另一位用户的独立暗号是紫色灯塔5",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.9016000228002667,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    }
+  ],
+  "cases": [
+    {
+      "case": "bluff-exact",
+      "query": "诈唬加注",
+      "split": "dev",
+      "category": "exact",
+      "method": "lexical",
+      "expected": [
+        "bluff"
+      ],
+      "actual": [
+        "bluff"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.852899975143373,
+      "retrieved_context_chars": 25,
+      "full_context_chars": 405
+    },
+    {
+      "case": "bluff-exact",
+      "query": "诈唬加注",
+      "split": "dev",
+      "category": "exact",
+      "method": "vector",
+      "expected": [
+        "bluff"
+      ],
+      "actual": [
+        "bluff"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 4.0336999809369445,
+      "retrieved_context_chars": 25,
+      "full_context_chars": 405
+    },
+    {
+      "case": "bluff-exact",
+      "query": "诈唬加注",
+      "split": "dev",
+      "category": "exact",
+      "method": "hybrid",
+      "expected": [
+        "bluff"
+      ],
+      "actual": [
+        "bluff"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 4.902099957689643,
+      "retrieved_context_chars": 25,
+      "full_context_chars": 405
+    },
+    {
+      "case": "bluff-paraphrase",
+      "query": "谁被虚张声势吓退了",
+      "split": "dev",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "bluff"
+      ],
+      "actual": [],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 0.060699996538460255,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "bluff-paraphrase",
+      "query": "谁被虚张声势吓退了",
+      "split": "dev",
+      "category": "paraphrase",
+      "method": "vector",
+      "expected": [
+        "bluff"
+      ],
+      "actual": [],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.821400004904717,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "bluff-paraphrase",
+      "query": "谁被虚张声势吓退了",
+      "split": "dev",
+      "category": "paraphrase",
+      "method": "hybrid",
+      "expected": [
+        "bluff"
+      ],
+      "actual": [],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.887299982830882,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "bluff-fact",
+      "query": "第三手为什么弃牌",
+      "split": "dev",
+      "category": "fact",
+      "method": "lexical",
+      "expected": [
+        "bluff"
+      ],
+      "actual": [
+        "bluff",
+        "allin"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.0678999931551516,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "bluff-fact",
+      "query": "第三手为什么弃牌",
+      "split": "dev",
+      "category": "fact",
+      "method": "vector",
+      "expected": [
+        "bluff"
+      ],
+      "actual": [
+        "bluff",
+        "allin",
+        "exit",
+        "rematch",
+        "diary"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.407499985769391,
+      "retrieved_context_chars": 126,
+      "full_context_chars": 405
+    },
+    {
+      "case": "bluff-fact",
+      "query": "第三手为什么弃牌",
+      "split": "dev",
+      "category": "fact",
+      "method": "hybrid",
+      "expected": [
+        "bluff"
+      ],
+      "actual": [
+        "bluff",
+        "allin",
+        "exit",
+        "rematch",
+        "diary"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.491999988909811,
+      "retrieved_context_chars": 126,
+      "full_context_chars": 405
+    },
+    {
+      "case": "flush-exact",
+      "query": "红桃同花",
+      "split": "dev",
+      "category": "exact",
+      "method": "lexical",
+      "expected": [
+        "flush"
+      ],
+      "actual": [
+        "flush"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.07399998139590025,
+      "retrieved_context_chars": 25,
+      "full_context_chars": 405
+    },
+    {
+      "case": "flush-exact",
+      "query": "红桃同花",
+      "split": "dev",
+      "category": "exact",
+      "method": "vector",
+      "expected": [
+        "flush"
+      ],
+      "actual": [
+        "flush"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.2202000254765153,
+      "retrieved_context_chars": 25,
+      "full_context_chars": 405
+    },
+    {
+      "case": "flush-exact",
+      "query": "红桃同花",
+      "split": "dev",
+      "category": "exact",
+      "method": "hybrid",
+      "expected": [
+        "flush"
+      ],
+      "actual": [
+        "flush"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.3016000050120056,
+      "retrieved_context_chars": 25,
+      "full_context_chars": 405
+    },
+    {
+      "case": "flush-paraphrase",
+      "query": "最后一张牌让你凑成什么",
+      "split": "dev",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "flush"
+      ],
+      "actual": [
+        "draw",
+        "flush"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.07309997454285622,
+      "retrieved_context_chars": 45,
+      "full_context_chars": 405
+    },
+    {
+      "case": "flush-paraphrase",
+      "query": "最后一张牌让你凑成什么",
+      "split": "dev",
+      "category": "paraphrase",
+      "method": "vector",
+      "expected": [
+        "flush"
+      ],
+      "actual": [
+        "flush",
+        "bluff",
+        "exit",
+        "diary",
+        "draw"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.402400005143136,
+      "retrieved_context_chars": 122,
+      "full_context_chars": 405
+    },
+    {
+      "case": "flush-paraphrase",
+      "query": "最后一张牌让你凑成什么",
+      "split": "dev",
+      "category": "paraphrase",
+      "method": "hybrid",
+      "expected": [
+        "flush"
+      ],
+      "actual": [
+        "flush",
+        "draw",
+        "bluff",
+        "exit",
+        "diary"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.4900999744422734,
+      "retrieved_context_chars": 122,
+      "full_context_chars": 405
+    },
+    {
+      "case": "flush-fact",
+      "query": "两对跟注的结果",
+      "split": "dev",
+      "category": "fact",
+      "method": "lexical",
+      "expected": [
+        "flush"
+      ],
+      "actual": [
+        "flush"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.060399994254112244,
+      "retrieved_context_chars": 25,
+      "full_context_chars": 405
+    },
+    {
+      "case": "flush-fact",
+      "query": "两对跟注的结果",
+      "split": "dev",
+      "category": "fact",
+      "method": "vector",
+      "expected": [
+        "flush"
+      ],
+      "actual": [
+        "flush",
+        "draw",
+        "hint",
+        "bluff",
+        "timeout"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.5937000173144042,
+      "retrieved_context_chars": 124,
+      "full_context_chars": 405
+    },
+    {
+      "case": "flush-fact",
+      "query": "两对跟注的结果",
+      "split": "dev",
+      "category": "fact",
+      "method": "hybrid",
+      "expected": [
+        "flush"
+      ],
+      "actual": [
+        "flush",
+        "draw",
+        "hint",
+        "bluff",
+        "timeout"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.6635999674908817,
+      "retrieved_context_chars": 124,
+      "full_context_chars": 405
+    },
+    {
+      "case": "timeout-exact",
+      "query": "第五轮超时",
+      "split": "dev",
+      "category": "exact",
+      "method": "lexical",
+      "expected": [
+        "timeout"
+      ],
+      "actual": [
+        "timeout"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.0488999648950994,
+      "retrieved_context_chars": 25,
+      "full_context_chars": 405
+    },
+    {
+      "case": "timeout-exact",
+      "query": "第五轮超时",
+      "split": "dev",
+      "category": "exact",
+      "method": "vector",
+      "expected": [
+        "timeout"
+      ],
+      "actual": [
+        "timeout"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.4726000265218318,
+      "retrieved_context_chars": 25,
+      "full_context_chars": 405
+    },
+    {
+      "case": "timeout-exact",
+      "query": "第五轮超时",
+      "split": "dev",
+      "category": "exact",
+      "method": "hybrid",
+      "expected": [
+        "timeout"
+      ],
+      "actual": [
+        "timeout"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.528499986510724,
+      "retrieved_context_chars": 25,
+      "full_context_chars": 405
+    },
+    {
+      "case": "timeout-paraphrase",
+      "query": "没来得及回答的那轮算输吗",
+      "split": "dev",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "timeout"
+      ],
+      "actual": [],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 0.048900023102760315,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "timeout-paraphrase",
+      "query": "没来得及回答的那轮算输吗",
+      "split": "dev",
+      "category": "paraphrase",
+      "method": "vector",
+      "expected": [
+        "timeout"
+      ],
+      "actual": [
+        "timeout",
+        "reset",
+        "hint",
+        "draw",
+        "diary"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.46989999525249,
+      "retrieved_context_chars": 129,
+      "full_context_chars": 405
+    },
+    {
+      "case": "timeout-paraphrase",
+      "query": "没来得及回答的那轮算输吗",
+      "split": "dev",
+      "category": "paraphrase",
+      "method": "hybrid",
+      "expected": [
+        "timeout"
+      ],
+      "actual": [
+        "timeout",
+        "reset",
+        "hint",
+        "draw",
+        "diary"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.5383999929763377,
+      "retrieved_context_chars": 129,
+      "full_context_chars": 405
+    },
+    {
+      "case": "timeout-fact",
+      "query": "超时那次有没有计入战绩",
+      "split": "dev",
+      "category": "fact",
+      "method": "lexical",
+      "expected": [
+        "timeout"
+      ],
+      "actual": [
+        "timeout",
+        "diary"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.08329999400302768,
+      "retrieved_context_chars": 54,
+      "full_context_chars": 405
+    },
+    {
+      "case": "timeout-fact",
+      "query": "超时那次有没有计入战绩",
+      "split": "dev",
+      "category": "fact",
+      "method": "vector",
+      "expected": [
+        "timeout"
+      ],
+      "actual": [
+        "timeout",
+        "diary",
+        "reset",
+        "exit",
+        "rematch"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.1476999865844846,
+      "retrieved_context_chars": 126,
+      "full_context_chars": 405
+    },
+    {
+      "case": "timeout-fact",
+      "query": "超时那次有没有计入战绩",
+      "split": "dev",
+      "category": "fact",
+      "method": "hybrid",
+      "expected": [
+        "timeout"
+      ],
+      "actual": [
+        "timeout",
+        "diary",
+        "reset",
+        "exit",
+        "rematch"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.2423000084236264,
+      "retrieved_context_chars": 126,
+      "full_context_chars": 405
+    },
+    {
+      "case": "hint-exact",
+      "query": "1234得到1A2B",
+      "split": "dev",
+      "category": "exact",
+      "method": "lexical",
+      "expected": [
+        "hint"
+      ],
+      "actual": [
+        "hint"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.05530001362785697,
+      "retrieved_context_chars": 29,
+      "full_context_chars": 405
+    },
+    {
+      "case": "hint-exact",
+      "query": "1234得到1A2B",
+      "split": "dev",
+      "category": "exact",
+      "method": "vector",
+      "expected": [
+        "hint"
+      ],
+      "actual": [
+        "hint",
+        "reset",
+        "diary",
+        "timeout"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.28610000340268,
+      "retrieved_context_chars": 109,
+      "full_context_chars": 405
+    },
+    {
+      "case": "hint-exact",
+      "query": "1234得到1A2B",
+      "split": "dev",
+      "category": "exact",
+      "method": "hybrid",
+      "expected": [
+        "hint"
+      ],
+      "actual": [
+        "hint",
+        "reset",
+        "diary",
+        "timeout"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.351700037252158,
+      "retrieved_context_chars": 109,
+      "full_context_chars": 405
+    },
+    {
+      "case": "hint-paraphrase",
+      "query": "那次试了1234反馈如何",
+      "split": "dev",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "hint"
+      ],
+      "actual": [
+        "hint"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.08020002860575914,
+      "retrieved_context_chars": 29,
+      "full_context_chars": 405
+    },
+    {
+      "case": "hint-paraphrase",
+      "query": "那次试了1234反馈如何",
+      "split": "dev",
+      "category": "paraphrase",
+      "method": "vector",
+      "expected": [
+        "hint"
+      ],
+      "actual": [
+        "reset",
+        "hint",
+        "birthday",
+        "diary",
+        "timeout"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.701799967326224,
+      "retrieved_context_chars": 132,
+      "full_context_chars": 405
+    },
+    {
+      "case": "hint-paraphrase",
+      "query": "那次试了1234反馈如何",
+      "split": "dev",
+      "category": "paraphrase",
+      "method": "hybrid",
+      "expected": [
+        "hint"
+      ],
+      "actual": [
+        "hint",
+        "reset",
+        "birthday",
+        "diary",
+        "timeout"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.794800035189837,
+      "retrieved_context_chars": 132,
+      "full_context_chars": 405
+    },
+    {
+      "case": "hint-fact",
+      "query": "猜中答案的是谁",
+      "split": "dev",
+      "category": "fact",
+      "method": "lexical",
+      "expected": [
+        "hint"
+      ],
+      "actual": [
+        "hint",
+        "correction",
+        "reset"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.05609996151179075,
+      "retrieved_context_chars": 82,
+      "full_context_chars": 405
+    },
+    {
+      "case": "hint-fact",
+      "query": "猜中答案的是谁",
+      "split": "dev",
+      "category": "fact",
+      "method": "vector",
+      "expected": [
+        "hint"
+      ],
+      "actual": [
+        "hint",
+        "reset"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.7123999898321927,
+      "retrieved_context_chars": 55,
+      "full_context_chars": 405
+    },
+    {
+      "case": "hint-fact",
+      "query": "猜中答案的是谁",
+      "split": "dev",
+      "category": "fact",
+      "method": "hybrid",
+      "expected": [
+        "hint"
+      ],
+      "actual": [
+        "hint",
+        "reset",
+        "correction"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.778399968519807,
+      "retrieved_context_chars": 82,
+      "full_context_chars": 405
+    },
+    {
+      "case": "allin-exact",
+      "query": "全下底池300",
+      "split": "test",
+      "category": "exact",
+      "method": "lexical",
+      "expected": [
+        "allin"
+      ],
+      "actual": [
+        "allin",
+        "draw"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.05440000677481294,
+      "retrieved_context_chars": 46,
+      "full_context_chars": 405
+    },
+    {
+      "case": "allin-exact",
+      "query": "全下底池300",
+      "split": "test",
+      "category": "exact",
+      "method": "vector",
+      "expected": [
+        "allin"
+      ],
+      "actual": [
+        "allin",
+        "draw"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.5597999920137227,
+      "retrieved_context_chars": 46,
+      "full_context_chars": 405
+    },
+    {
+      "case": "allin-exact",
+      "query": "全下底池300",
+      "split": "test",
+      "category": "exact",
+      "method": "hybrid",
+      "expected": [
+        "allin"
+      ],
+      "actual": [
+        "allin",
+        "draw"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.6222000014968216,
+      "retrieved_context_chars": 46,
+      "full_context_chars": 405
+    },
+    {
+      "case": "allin-paraphrase",
+      "query": "你把筹码全推过去那次赢多少",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "allin"
+      ],
+      "actual": [
+        "allin"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.07090001599863172,
+      "retrieved_context_chars": 26,
+      "full_context_chars": 405
+    },
+    {
+      "case": "allin-paraphrase",
+      "query": "你把筹码全推过去那次赢多少",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "vector",
+      "expected": [
+        "allin"
+      ],
+      "actual": [
+        "allin",
+        "hint",
+        "rematch",
+        "timeout",
+        "reset"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.411600016988814,
+      "retrieved_context_chars": 129,
+      "full_context_chars": 405
+    },
+    {
+      "case": "allin-paraphrase",
+      "query": "你把筹码全推过去那次赢多少",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "hybrid",
+      "expected": [
+        "allin"
+      ],
+      "actual": [
+        "allin",
+        "hint",
+        "rematch",
+        "timeout",
+        "reset"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.4985000384040177,
+      "retrieved_context_chars": 129,
+      "full_context_chars": 405
+    },
+    {
+      "case": "allin-fact",
+      "query": "第六手管理员有没有跟",
+      "split": "test",
+      "category": "fact",
+      "method": "lexical",
+      "expected": [
+        "allin"
+      ],
+      "actual": [
+        "allin",
+        "bluff",
+        "timeout",
+        "diary",
+        "nickname"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.08839997462928295,
+      "retrieved_context_chars": 123,
+      "full_context_chars": 405
+    },
+    {
+      "case": "allin-fact",
+      "query": "第六手管理员有没有跟",
+      "split": "test",
+      "category": "fact",
+      "method": "vector",
+      "expected": [
+        "allin"
+      ],
+      "actual": [
+        "exit",
+        "allin",
+        "bluff",
+        "flush",
+        "timeout"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.27290000859648,
+      "retrieved_context_chars": 124,
+      "full_context_chars": 405
+    },
+    {
+      "case": "allin-fact",
+      "query": "第六手管理员有没有跟",
+      "split": "test",
+      "category": "fact",
+      "method": "hybrid",
+      "expected": [
+        "allin"
+      ],
+      "actual": [
+        "allin",
+        "bluff",
+        "exit",
+        "timeout",
+        "flush"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.383199975360185,
+      "retrieved_context_chars": 124,
+      "full_context_chars": 405
+    },
+    {
+      "case": "draw-exact",
+      "query": "顺子平分底池",
+      "split": "test",
+      "category": "exact",
+      "method": "lexical",
+      "expected": [
+        "draw"
+      ],
+      "actual": [
+        "draw",
+        "allin"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.08510000770911574,
+      "retrieved_context_chars": 46,
+      "full_context_chars": 405
+    },
+    {
+      "case": "draw-exact",
+      "query": "顺子平分底池",
+      "split": "test",
+      "category": "exact",
+      "method": "vector",
+      "expected": [
+        "draw"
+      ],
+      "actual": [
+        "draw",
+        "allin"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.656299970112741,
+      "retrieved_context_chars": 46,
+      "full_context_chars": 405
+    },
+    {
+      "case": "draw-exact",
+      "query": "顺子平分底池",
+      "split": "test",
+      "category": "exact",
+      "method": "hybrid",
+      "expected": [
+        "draw"
+      ],
+      "actual": [
+        "draw",
+        "allin"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.750599989667535,
+      "retrieved_context_chars": 46,
+      "full_context_chars": 405
+    },
+    {
+      "case": "draw-paraphrase",
+      "query": "我们都拿顺子的那次谁赢了",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "draw"
+      ],
+      "actual": [
+        "draw",
+        "rematch"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.07940002251416445,
+      "retrieved_context_chars": 43,
+      "full_context_chars": 405
+    },
+    {
+      "case": "draw-paraphrase",
+      "query": "我们都拿顺子的那次谁赢了",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "vector",
+      "expected": [
+        "draw"
+      ],
+      "actual": [
+        "draw",
+        "rematch",
+        "flush",
+        "hint",
+        "timeout"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.8216999964788556,
+      "retrieved_context_chars": 122,
+      "full_context_chars": 405
+    },
+    {
+      "case": "draw-paraphrase",
+      "query": "我们都拿顺子的那次谁赢了",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "hybrid",
+      "expected": [
+        "draw"
+      ],
+      "actual": [
+        "draw",
+        "rematch",
+        "flush",
+        "hint",
+        "timeout"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.916400019079447,
+      "retrieved_context_chars": 122,
+      "full_context_chars": 405
+    },
+    {
+      "case": "draw-fact",
+      "query": "双方同牌型时怎么结算",
+      "split": "test",
+      "category": "fact",
+      "method": "lexical",
+      "expected": [
+        "draw"
+      ],
+      "actual": [
+        "draw"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.10629999451339245,
+      "retrieved_context_chars": 20,
+      "full_context_chars": 405
+    },
+    {
+      "case": "draw-fact",
+      "query": "双方同牌型时怎么结算",
+      "split": "test",
+      "category": "fact",
+      "method": "vector",
+      "expected": [
+        "draw"
+      ],
+      "actual": [
+        "draw",
+        "flush"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.878400031477213,
+      "retrieved_context_chars": 45,
+      "full_context_chars": 405
+    },
+    {
+      "case": "draw-fact",
+      "query": "双方同牌型时怎么结算",
+      "split": "test",
+      "category": "fact",
+      "method": "hybrid",
+      "expected": [
+        "draw"
+      ],
+      "actual": [
+        "draw",
+        "flush"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.9934000340290368,
+      "retrieved_context_chars": 45,
+      "full_context_chars": 405
+    },
+    {
+      "case": "rematch-exact",
+      "query": "复赛连续三局",
+      "split": "test",
+      "category": "exact",
+      "method": "lexical",
+      "expected": [
+        "rematch"
+      ],
+      "actual": [
+        "rematch",
+        "birthday"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.0619000056758523,
+      "retrieved_context_chars": 46,
+      "full_context_chars": 405
+    },
+    {
+      "case": "rematch-exact",
+      "query": "复赛连续三局",
+      "split": "test",
+      "category": "exact",
+      "method": "vector",
+      "expected": [
+        "rematch"
+      ],
+      "actual": [
+        "rematch",
+        "bluff",
+        "birthday",
+        "hint",
+        "reset"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.353899985086173,
+      "retrieved_context_chars": 126,
+      "full_context_chars": 405
+    },
+    {
+      "case": "rematch-exact",
+      "query": "复赛连续三局",
+      "split": "test",
+      "category": "exact",
+      "method": "hybrid",
+      "expected": [
+        "rematch"
+      ],
+      "actual": [
+        "rematch",
+        "birthday",
+        "bluff",
+        "hint",
+        "reset"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.4336999524384737,
+      "retrieved_context_chars": 126,
+      "full_context_chars": 405
+    },
+    {
+      "case": "rematch-paraphrase",
+      "query": "复赛谁连赢了三次",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "rematch"
+      ],
+      "actual": [
+        "rematch"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.10369997471570969,
+      "retrieved_context_chars": 23,
+      "full_context_chars": 405
+    },
+    {
+      "case": "rematch-paraphrase",
+      "query": "复赛谁连赢了三次",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "vector",
+      "expected": [
+        "rematch"
+      ],
+      "actual": [
+        "rematch",
+        "reset",
+        "bluff",
+        "hint",
+        "birthday"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.2347000087611377,
+      "retrieved_context_chars": 126,
+      "full_context_chars": 405
+    },
+    {
+      "case": "rematch-paraphrase",
+      "query": "复赛谁连赢了三次",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "hybrid",
+      "expected": [
+        "rematch"
+      ],
+      "actual": [
+        "rematch",
+        "reset",
+        "bluff",
+        "hint",
+        "birthday"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.353099978994578,
+      "retrieved_context_chars": 126,
+      "full_context_chars": 405
+    },
+    {
+      "case": "rematch-fact",
+      "query": "你说下次翻盘之前发生了什么",
+      "split": "test",
+      "category": "fact",
+      "method": "lexical",
+      "expected": [
+        "rematch"
+      ],
+      "actual": [
+        "rematch",
+        "correction"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.10019994806498289,
+      "retrieved_context_chars": 50,
+      "full_context_chars": 405
+    },
+    {
+      "case": "rematch-fact",
+      "query": "你说下次翻盘之前发生了什么",
+      "split": "test",
+      "category": "fact",
+      "method": "vector",
+      "expected": [
+        "rematch"
+      ],
+      "actual": [
+        "rematch",
+        "reset",
+        "timeout",
+        "draw",
+        "diary"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.766200039535761,
+      "retrieved_context_chars": 123,
+      "full_context_chars": 405
+    },
+    {
+      "case": "rematch-fact",
+      "query": "你说下次翻盘之前发生了什么",
+      "split": "test",
+      "category": "fact",
+      "method": "hybrid",
+      "expected": [
+        "rematch"
+      ],
+      "actual": [
+        "rematch",
+        "correction",
+        "reset",
+        "timeout",
+        "draw"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.8804999785497785,
+      "retrieved_context_chars": 121,
+      "full_context_chars": 405
+    },
+    {
+      "case": "tea-exact",
+      "query": "乌龙奶茶委员会",
+      "split": "test",
+      "category": "exact",
+      "method": "lexical",
+      "expected": [
+        "tea"
+      ],
+      "actual": [
+        "tea"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.07540005026385188,
+      "retrieved_context_chars": 31,
+      "full_context_chars": 405
+    },
+    {
+      "case": "tea-exact",
+      "query": "乌龙奶茶委员会",
+      "split": "test",
+      "category": "exact",
+      "method": "vector",
+      "expected": [
+        "tea"
+      ],
+      "actual": [
+        "tea",
+        "correction"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.646300010383129,
+      "retrieved_context_chars": 58,
+      "full_context_chars": 405
+    },
+    {
+      "case": "tea-exact",
+      "query": "乌龙奶茶委员会",
+      "split": "test",
+      "category": "exact",
+      "method": "hybrid",
+      "expected": [
+        "tea"
+      ],
+      "actual": [
+        "tea",
+        "correction"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.730000065639615,
+      "retrieved_context_chars": 58,
+      "full_context_chars": 405
+    },
+    {
+      "case": "tea-paraphrase",
+      "query": "那杯乌龙饮料引出了什么玩笑",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "tea"
+      ],
+      "actual": [
+        "tea"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.07389998063445091,
+      "retrieved_context_chars": 31,
+      "full_context_chars": 405
+    },
+    {
+      "case": "tea-paraphrase",
+      "query": "那杯乌龙饮料引出了什么玩笑",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "vector",
+      "expected": [
+        "tea"
+      ],
+      "actual": [
+        "tea",
+        "correction",
+        "hint",
+        "snack",
+        "bluff"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.6749999853782356,
+      "retrieved_context_chars": 141,
+      "full_context_chars": 405
+    },
+    {
+      "case": "tea-paraphrase",
+      "query": "那杯乌龙饮料引出了什么玩笑",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "hybrid",
+      "expected": [
+        "tea"
+      ],
+      "actual": [
+        "tea",
+        "correction",
+        "hint",
+        "snack",
+        "bluff"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.762999956961721,
+      "retrieved_context_chars": 141,
+      "full_context_chars": 405
+    },
+    {
+      "case": "tea-fact",
+      "query": "谁说想喝奶茶",
+      "split": "test",
+      "category": "fact",
+      "method": "lexical",
+      "expected": [
+        "tea"
+      ],
+      "actual": [
+        "tea"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.07219996768981218,
+      "retrieved_context_chars": 31,
+      "full_context_chars": 405
+    },
+    {
+      "case": "tea-fact",
+      "query": "谁说想喝奶茶",
+      "split": "test",
+      "category": "fact",
+      "method": "vector",
+      "expected": [
+        "tea"
+      ],
+      "actual": [
+        "tea",
+        "correction"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.6916000060737133,
+      "retrieved_context_chars": 58,
+      "full_context_chars": 405
+    },
+    {
+      "case": "tea-fact",
+      "query": "谁说想喝奶茶",
+      "split": "test",
+      "category": "fact",
+      "method": "hybrid",
+      "expected": [
+        "tea"
+      ],
+      "actual": [
+        "tea",
+        "correction"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.7731999871321023,
+      "retrieved_context_chars": 58,
+      "full_context_chars": 405
+    },
+    {
+      "case": "reset-exact",
+      "query": "第八轮刷新恢复",
+      "split": "test",
+      "category": "exact",
+      "method": "lexical",
+      "expected": [
+        "reset"
+      ],
+      "actual": [
+        "reset"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.059999991208314896,
+      "retrieved_context_chars": 26,
+      "full_context_chars": 405
+    },
+    {
+      "case": "reset-exact",
+      "query": "第八轮刷新恢复",
+      "split": "test",
+      "category": "exact",
+      "method": "vector",
+      "expected": [
+        "reset"
+      ],
+      "actual": [
+        "reset",
+        "timeout"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.1085999798960984,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "reset-exact",
+      "query": "第八轮刷新恢复",
+      "split": "test",
+      "category": "exact",
+      "method": "hybrid",
+      "expected": [
+        "reset"
+      ],
+      "actual": [
+        "reset",
+        "timeout"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.1787999905645847,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "reset-paraphrase",
+      "query": "刷新网页会换掉原答案吗",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "reset"
+      ],
+      "actual": [
+        "reset",
+        "hint"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.08539995178580284,
+      "retrieved_context_chars": 55,
+      "full_context_chars": 405
+    },
+    {
+      "case": "reset-paraphrase",
+      "query": "刷新网页会换掉原答案吗",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "vector",
+      "expected": [
+        "reset"
+      ],
+      "actual": [
+        "reset",
+        "diary"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.1781000434421003,
+      "retrieved_context_chars": 55,
+      "full_context_chars": 405
+    },
+    {
+      "case": "reset-paraphrase",
+      "query": "刷新网页会换掉原答案吗",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "hybrid",
+      "expected": [
+        "reset"
+      ],
+      "actual": [
+        "reset",
+        "diary",
+        "hint"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.2729999511502683,
+      "retrieved_context_chars": 84,
+      "full_context_chars": 405
+    },
+    {
+      "case": "reset-fact",
+      "query": "第八轮场次有没有丢",
+      "split": "test",
+      "category": "fact",
+      "method": "lexical",
+      "expected": [
+        "reset"
+      ],
+      "actual": [
+        "reset",
+        "timeout",
+        "diary"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.06580003537237644,
+      "retrieved_context_chars": 80,
+      "full_context_chars": 405
+    },
+    {
+      "case": "reset-fact",
+      "query": "第八轮场次有没有丢",
+      "split": "test",
+      "category": "fact",
+      "method": "vector",
+      "expected": [
+        "reset"
+      ],
+      "actual": [
+        "reset",
+        "timeout",
+        "exit",
+        "diary",
+        "allin"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.988699998240918,
+      "retrieved_context_chars": 129,
+      "full_context_chars": 405
+    },
+    {
+      "case": "reset-fact",
+      "query": "第八轮场次有没有丢",
+      "split": "test",
+      "category": "fact",
+      "method": "hybrid",
+      "expected": [
+        "reset"
+      ],
+      "actual": [
+        "reset",
+        "timeout",
+        "diary",
+        "exit",
+        "allin"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.067700017709285,
+      "retrieved_context_chars": 129,
+      "full_context_chars": 405
+    },
+    {
+      "case": "exit-exact",
+      "query": "离开牌桌未完成",
+      "split": "test",
+      "category": "exact",
+      "method": "lexical",
+      "expected": [
+        "exit"
+      ],
+      "actual": [
+        "exit",
+        "tea"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.0657000346109271,
+      "retrieved_context_chars": 54,
+      "full_context_chars": 405
+    },
+    {
+      "case": "exit-exact",
+      "query": "离开牌桌未完成",
+      "split": "test",
+      "category": "exact",
+      "method": "vector",
+      "expected": [
+        "exit"
+      ],
+      "actual": [
+        "exit",
+        "diary",
+        "timeout",
+        "reset",
+        "bluff"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.572400029748678,
+      "retrieved_context_chars": 128,
+      "full_context_chars": 405
+    },
+    {
+      "case": "exit-exact",
+      "query": "离开牌桌未完成",
+      "split": "test",
+      "category": "exact",
+      "method": "hybrid",
+      "expected": [
+        "exit"
+      ],
+      "actual": [
+        "exit",
+        "tea",
+        "diary",
+        "timeout",
+        "reset"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.650100039318204,
+      "retrieved_context_chars": 134,
+      "full_context_chars": 405
+    },
+    {
+      "case": "exit-paraphrase",
+      "query": "退出时没打完的那手算谁赢",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "exit"
+      ],
+      "actual": [],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 0.0570000265724957,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "exit-paraphrase",
+      "query": "退出时没打完的那手算谁赢",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "vector",
+      "expected": [
+        "exit"
+      ],
+      "actual": [
+        "exit",
+        "timeout",
+        "rematch",
+        "allin",
+        "hint"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.3143999753519893,
+      "retrieved_context_chars": 126,
+      "full_context_chars": 405
+    },
+    {
+      "case": "exit-paraphrase",
+      "query": "退出时没打完的那手算谁赢",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "hybrid",
+      "expected": [
+        "exit"
+      ],
+      "actual": [
+        "exit",
+        "timeout",
+        "rematch",
+        "allin",
+        "hint"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.383300034329295,
+      "retrieved_context_chars": 126,
+      "full_context_chars": 405
+    },
+    {
+      "case": "exit-fact",
+      "query": "走之前的半局怎么统计",
+      "split": "test",
+      "category": "fact",
+      "method": "lexical",
+      "expected": [
+        "exit"
+      ],
+      "actual": [
+        "correction"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 0.07850001566112041,
+      "retrieved_context_chars": 27,
+      "full_context_chars": 405
+    },
+    {
+      "case": "exit-fact",
+      "query": "走之前的半局怎么统计",
+      "split": "test",
+      "category": "fact",
+      "method": "vector",
+      "expected": [
+        "exit"
+      ],
+      "actual": [
+        "draw",
+        "hint",
+        "timeout",
+        "rematch"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.8871000395156443,
+      "retrieved_context_chars": 97,
+      "full_context_chars": 405
+    },
+    {
+      "case": "exit-fact",
+      "query": "走之前的半局怎么统计",
+      "split": "test",
+      "category": "fact",
+      "method": "hybrid",
+      "expected": [
+        "exit"
+      ],
+      "actual": [
+        "correction",
+        "draw",
+        "hint",
+        "timeout",
+        "rematch"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.97510001109913,
+      "retrieved_context_chars": 124,
+      "full_context_chars": 405
+    },
+    {
+      "case": "birthday-exact",
+      "query": "简短连续反问",
+      "split": "test",
+      "category": "exact",
+      "method": "lexical",
+      "expected": [
+        "birthday"
+      ],
+      "actual": [
+        "birthday",
+        "rematch"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.05989999044686556,
+      "retrieved_context_chars": 46,
+      "full_context_chars": 405
+    },
+    {
+      "case": "birthday-exact",
+      "query": "简短连续反问",
+      "split": "test",
+      "category": "exact",
+      "method": "vector",
+      "expected": [
+        "birthday"
+      ],
+      "actual": [
+        "birthday",
+        "reset",
+        "post",
+        "rematch"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.5084999506361783,
+      "retrieved_context_chars": 98,
+      "full_context_chars": 405
+    },
+    {
+      "case": "birthday-exact",
+      "query": "简短连续反问",
+      "split": "test",
+      "category": "exact",
+      "method": "hybrid",
+      "expected": [
+        "birthday"
+      ],
+      "actual": [
+        "birthday",
+        "rematch",
+        "reset",
+        "post"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.577099949121475,
+      "retrieved_context_chars": 98,
+      "full_context_chars": 405
+    },
+    {
+      "case": "birthday-paraphrase",
+      "query": "我讨厌你哪种提问方式",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "birthday"
+      ],
+      "actual": [],
+      "recall_at_5": 0.0,
+      "mrr": 0,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 0.04299997817724943,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "birthday-paraphrase",
+      "query": "我讨厌你哪种提问方式",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "vector",
+      "expected": [
+        "birthday"
+      ],
+      "actual": [
+        "birthday"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.0727999983355403,
+      "retrieved_context_chars": 23,
+      "full_context_chars": 405
+    },
+    {
+      "case": "birthday-paraphrase",
+      "query": "我讨厌你哪种提问方式",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "hybrid",
+      "expected": [
+        "birthday"
+      ],
+      "actual": [
+        "birthday"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.1227999716065824,
+      "retrieved_context_chars": 23,
+      "full_context_chars": 405
+    },
+    {
+      "case": "birthday-fact",
+      "query": "我更喜欢什么长度的回复",
+      "split": "test",
+      "category": "fact",
+      "method": "lexical",
+      "expected": [
+        "birthday"
+      ],
+      "actual": [
+        "birthday",
+        "post",
+        "correction"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.08109997725114226,
+      "retrieved_context_chars": 76,
+      "full_context_chars": 405
+    },
+    {
+      "case": "birthday-fact",
+      "query": "我更喜欢什么长度的回复",
+      "split": "test",
+      "category": "fact",
+      "method": "vector",
+      "expected": [
+        "birthday"
+      ],
+      "actual": [
+        "birthday",
+        "post",
+        "reset"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.109100041911006,
+      "retrieved_context_chars": 75,
+      "full_context_chars": 405
+    },
+    {
+      "case": "birthday-fact",
+      "query": "我更喜欢什么长度的回复",
+      "split": "test",
+      "category": "fact",
+      "method": "hybrid",
+      "expected": [
+        "birthday"
+      ],
+      "actual": [
+        "birthday",
+        "post",
+        "correction",
+        "reset"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.1992000294849277,
+      "retrieved_context_chars": 102,
+      "full_context_chars": 405
+    },
+    {
+      "case": "nickname-exact",
+      "query": "阿木不叫队长",
+      "split": "test",
+      "category": "exact",
+      "method": "lexical",
+      "expected": [
+        "nickname"
+      ],
+      "actual": [
+        "nickname"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.05189998773857951,
+      "retrieved_context_chars": 18,
+      "full_context_chars": 405
+    },
+    {
+      "case": "nickname-exact",
+      "query": "阿木不叫队长",
+      "split": "test",
+      "category": "exact",
+      "method": "vector",
+      "expected": [
+        "nickname"
+      ],
+      "actual": [
+        "nickname",
+        "timeout",
+        "exit"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.5964999804273248,
+      "retrieved_context_chars": 66,
+      "full_context_chars": 405
+    },
+    {
+      "case": "nickname-exact",
+      "query": "阿木不叫队长",
+      "split": "test",
+      "category": "exact",
+      "method": "hybrid",
+      "expected": [
+        "nickname"
+      ],
+      "actual": [
+        "nickname",
+        "timeout",
+        "exit"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.6569999754428864,
+      "retrieved_context_chars": 66,
+      "full_context_chars": 405
+    },
+    {
+      "case": "nickname-paraphrase",
+      "query": "我后来改成什么称呼",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "nickname"
+      ],
+      "actual": [
+        "nickname"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.06049999501556158,
+      "retrieved_context_chars": 18,
+      "full_context_chars": 405
+    },
+    {
+      "case": "nickname-paraphrase",
+      "query": "我后来改成什么称呼",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "vector",
+      "expected": [
+        "nickname"
+      ],
+      "actual": [
+        "nickname"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.648300025612116,
+      "retrieved_context_chars": 18,
+      "full_context_chars": 405
+    },
+    {
+      "case": "nickname-paraphrase",
+      "query": "我后来改成什么称呼",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "hybrid",
+      "expected": [
+        "nickname"
+      ],
+      "actual": [
+        "nickname"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.7151000103913248,
+      "retrieved_context_chars": 18,
+      "full_context_chars": 405
+    },
+    {
+      "case": "nickname-fact",
+      "query": "你还应该叫我队长吗",
+      "split": "test",
+      "category": "fact",
+      "method": "lexical",
+      "expected": [
+        "nickname"
+      ],
+      "actual": [
+        "nickname"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.05630002124235034,
+      "retrieved_context_chars": 18,
+      "full_context_chars": 405
+    },
+    {
+      "case": "nickname-fact",
+      "query": "你还应该叫我队长吗",
+      "split": "test",
+      "category": "fact",
+      "method": "vector",
+      "expected": [
+        "nickname"
+      ],
+      "actual": [
+        "nickname"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.627599984407425,
+      "retrieved_context_chars": 18,
+      "full_context_chars": 405
+    },
+    {
+      "case": "nickname-fact",
+      "query": "你还应该叫我队长吗",
+      "split": "test",
+      "category": "fact",
+      "method": "hybrid",
+      "expected": [
+        "nickname"
+      ],
+      "actual": [
+        "nickname"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.6892999885603786,
+      "retrieved_context_chars": 18,
+      "full_context_chars": 405
+    },
+    {
+      "case": "snack-exact",
+      "query": "海盐饼干角色偏好",
+      "split": "test",
+      "category": "exact",
+      "method": "lexical",
+      "expected": [
+        "snack"
+      ],
+      "actual": [
+        "snack"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.05139998393133283,
+      "retrieved_context_chars": 29,
+      "full_context_chars": 405
+    },
+    {
+      "case": "snack-exact",
+      "query": "海盐饼干角色偏好",
+      "split": "test",
+      "category": "exact",
+      "method": "vector",
+      "expected": [
+        "snack"
+      ],
+      "actual": [
+        "snack"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.2491000019945204,
+      "retrieved_context_chars": 29,
+      "full_context_chars": 405
+    },
+    {
+      "case": "snack-exact",
+      "query": "海盐饼干角色偏好",
+      "split": "test",
+      "category": "exact",
+      "method": "hybrid",
+      "expected": [
+        "snack"
+      ],
+      "actual": [
+        "snack"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.3101000008173287,
+      "retrieved_context_chars": 29,
+      "full_context_chars": 405
+    },
+    {
+      "case": "snack-paraphrase",
+      "query": "你设定里偏爱的零食是什么",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "snack"
+      ],
+      "actual": [
+        "snack"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.10190001921728253,
+      "retrieved_context_chars": 29,
+      "full_context_chars": 405
+    },
+    {
+      "case": "snack-paraphrase",
+      "query": "你设定里偏爱的零食是什么",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "vector",
+      "expected": [
+        "snack"
+      ],
+      "actual": [
+        "snack"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.3892999636009336,
+      "retrieved_context_chars": 29,
+      "full_context_chars": 405
+    },
+    {
+      "case": "snack-paraphrase",
+      "query": "你设定里偏爱的零食是什么",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "hybrid",
+      "expected": [
+        "snack"
+      ],
+      "actual": [
+        "snack"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.499199985526502,
+      "retrieved_context_chars": 29,
+      "full_context_chars": 405
+    },
+    {
+      "case": "snack-fact",
+      "query": "喜欢海盐饼干代表真的买过吗",
+      "split": "test",
+      "category": "fact",
+      "method": "lexical",
+      "expected": [
+        "snack"
+      ],
+      "actual": [
+        "snack",
+        "birthday",
+        "post",
+        "correction"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.08650001836940646,
+      "retrieved_context_chars": 105,
+      "full_context_chars": 405
+    },
+    {
+      "case": "snack-fact",
+      "query": "喜欢海盐饼干代表真的买过吗",
+      "split": "test",
+      "category": "fact",
+      "method": "vector",
+      "expected": [
+        "snack"
+      ],
+      "actual": [
+        "snack",
+        "correction",
+        "post"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 4.715699993539602,
+      "retrieved_context_chars": 82,
+      "full_context_chars": 405
+    },
+    {
+      "case": "snack-fact",
+      "query": "喜欢海盐饼干代表真的买过吗",
+      "split": "test",
+      "category": "fact",
+      "method": "hybrid",
+      "expected": [
+        "snack"
+      ],
+      "actual": [
+        "snack",
+        "correction",
+        "post",
+        "birthday"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 4.816900007426739,
+      "retrieved_context_chars": 105,
+      "full_context_chars": 405
+    },
+    {
+      "case": "diary-exact",
+      "query": "日记不服气未发布",
+      "split": "test",
+      "category": "exact",
+      "method": "lexical",
+      "expected": [
+        "diary"
+      ],
+      "actual": [
+        "diary"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.09809999028220773,
+      "retrieved_context_chars": 29,
+      "full_context_chars": 405
+    },
+    {
+      "case": "diary-exact",
+      "query": "日记不服气未发布",
+      "split": "test",
+      "category": "exact",
+      "method": "vector",
+      "expected": [
+        "diary"
+      ],
+      "actual": [
+        "diary",
+        "timeout",
+        "birthday"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.2494000042788684,
+      "retrieved_context_chars": 77,
+      "full_context_chars": 405
+    },
+    {
+      "case": "diary-exact",
+      "query": "日记不服气未发布",
+      "split": "test",
+      "category": "exact",
+      "method": "hybrid",
+      "expected": [
+        "diary"
+      ],
+      "actual": [
+        "diary",
+        "timeout",
+        "birthday"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.3593999687582254,
+      "retrieved_context_chars": 77,
+      "full_context_chars": 405
+    },
+    {
+      "case": "diary-paraphrase",
+      "query": "你写输了不服的随笔发出去了吗",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "diary"
+      ],
+      "actual": [
+        "flush",
+        "diary"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.09779998799785972,
+      "retrieved_context_chars": 54,
+      "full_context_chars": 405
+    },
+    {
+      "case": "diary-paraphrase",
+      "query": "你写输了不服的随笔发出去了吗",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "vector",
+      "expected": [
+        "diary"
+      ],
+      "actual": [
+        "diary",
+        "exit",
+        "flush"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.6771000013686717,
+      "retrieved_context_chars": 77,
+      "full_context_chars": 405
+    },
+    {
+      "case": "diary-paraphrase",
+      "query": "你写输了不服的随笔发出去了吗",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "hybrid",
+      "expected": [
+        "diary"
+      ],
+      "actual": [
+        "diary",
+        "flush",
+        "exit"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.7847000057809055,
+      "retrieved_context_chars": 77,
+      "full_context_chars": 405
+    },
+    {
+      "case": "diary-fact",
+      "query": "那份随笔保存在哪里",
+      "split": "test",
+      "category": "fact",
+      "method": "lexical",
+      "expected": [
+        "diary"
+      ],
+      "actual": [
+        "diary"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.06980000762268901,
+      "retrieved_context_chars": 29,
+      "full_context_chars": 405
+    },
+    {
+      "case": "diary-fact",
+      "query": "那份随笔保存在哪里",
+      "split": "test",
+      "category": "fact",
+      "method": "vector",
+      "expected": [
+        "diary"
+      ],
+      "actual": [
+        "diary"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.206699970178306,
+      "retrieved_context_chars": 29,
+      "full_context_chars": 405
+    },
+    {
+      "case": "diary-fact",
+      "query": "那份随笔保存在哪里",
+      "split": "test",
+      "category": "fact",
+      "method": "hybrid",
+      "expected": [
+        "diary"
+      ],
+      "actual": [
+        "diary"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.2848999835550785,
+      "retrieved_context_chars": 29,
+      "full_context_chars": 405
+    },
+    {
+      "case": "post-exact",
+      "query": "空间小海豹可爱",
+      "split": "test",
+      "category": "exact",
+      "method": "lexical",
+      "expected": [
+        "post"
+      ],
+      "actual": [
+        "post"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.0703000114299357,
+      "retrieved_context_chars": 26,
+      "full_context_chars": 405
+    },
+    {
+      "case": "post-exact",
+      "query": "空间小海豹可爱",
+      "split": "test",
+      "category": "exact",
+      "method": "vector",
+      "expected": [
+        "post"
+      ],
+      "actual": [
+        "post"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.623800013680011,
+      "retrieved_context_chars": 26,
+      "full_context_chars": 405
+    },
+    {
+      "case": "post-exact",
+      "query": "空间小海豹可爱",
+      "split": "test",
+      "category": "exact",
+      "method": "hybrid",
+      "expected": [
+        "post"
+      ],
+      "actual": [
+        "post"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.7015000232495368,
+      "retrieved_context_chars": 26,
+      "full_context_chars": 405
+    },
+    {
+      "case": "post-paraphrase",
+      "query": "发海豹那条动态收到什么评论",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "post"
+      ],
+      "actual": [
+        "post"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.08020002860575914,
+      "retrieved_context_chars": 26,
+      "full_context_chars": 405
+    },
+    {
+      "case": "post-paraphrase",
+      "query": "发海豹那条动态收到什么评论",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "vector",
+      "expected": [
+        "post"
+      ],
+      "actual": [
+        "post",
+        "snack"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.331499989144504,
+      "retrieved_context_chars": 55,
+      "full_context_chars": 405
+    },
+    {
+      "case": "post-paraphrase",
+      "query": "发海豹那条动态收到什么评论",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "hybrid",
+      "expected": [
+        "post"
+      ],
+      "actual": [
+        "post",
+        "snack"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.4203000250272453,
+      "retrieved_context_chars": 55,
+      "full_context_chars": 405
+    },
+    {
+      "case": "post-fact",
+      "query": "你在那条空间里表达喜欢什么",
+      "split": "test",
+      "category": "fact",
+      "method": "lexical",
+      "expected": [
+        "post"
+      ],
+      "actual": [
+        "post",
+        "birthday",
+        "correction"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.0800999696366489,
+      "retrieved_context_chars": 76,
+      "full_context_chars": 405
+    },
+    {
+      "case": "post-fact",
+      "query": "你在那条空间里表达喜欢什么",
+      "split": "test",
+      "category": "fact",
+      "method": "vector",
+      "expected": [
+        "post"
+      ],
+      "actual": [
+        "post",
+        "birthday"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.612800035625696,
+      "retrieved_context_chars": 49,
+      "full_context_chars": 405
+    },
+    {
+      "case": "post-fact",
+      "query": "你在那条空间里表达喜欢什么",
+      "split": "test",
+      "category": "fact",
+      "method": "hybrid",
+      "expected": [
+        "post"
+      ],
+      "actual": [
+        "post",
+        "birthday",
+        "correction"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.705899987835437,
+      "retrieved_context_chars": 76,
+      "full_context_chars": 405
+    },
+    {
+      "case": "correction-exact",
+      "query": "柠檬茶替代桃子茶",
+      "split": "test",
+      "category": "exact",
+      "method": "lexical",
+      "expected": [
+        "correction"
+      ],
+      "actual": [
+        "correction"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.07920002099126577,
+      "retrieved_context_chars": 27,
+      "full_context_chars": 405
+    },
+    {
+      "case": "correction-exact",
+      "query": "柠檬茶替代桃子茶",
+      "split": "test",
+      "category": "exact",
+      "method": "vector",
+      "expected": [
+        "correction"
+      ],
+      "actual": [
+        "correction",
+        "tea"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.6461000088602304,
+      "retrieved_context_chars": 58,
+      "full_context_chars": 405
+    },
+    {
+      "case": "correction-exact",
+      "query": "柠檬茶替代桃子茶",
+      "split": "test",
+      "category": "exact",
+      "method": "hybrid",
+      "expected": [
+        "correction"
+      ],
+      "actual": [
+        "correction",
+        "tea"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.7343000401742756,
+      "retrieved_context_chars": 58,
+      "full_context_chars": 405
+    },
+    {
+      "case": "correction-paraphrase",
+      "query": "我现在最喜欢哪种茶",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "lexical",
+      "expected": [
+        "correction"
+      ],
+      "actual": [
+        "correction",
+        "birthday",
+        "post"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.07099995855242014,
+      "retrieved_context_chars": 76,
+      "full_context_chars": 405
+    },
+    {
+      "case": "correction-paraphrase",
+      "query": "我现在最喜欢哪种茶",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "vector",
+      "expected": [
+        "correction"
+      ],
+      "actual": [
+        "correction",
+        "tea"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.1930000404827297,
+      "retrieved_context_chars": 58,
+      "full_context_chars": 405
+    },
+    {
+      "case": "correction-paraphrase",
+      "query": "我现在最喜欢哪种茶",
+      "split": "test",
+      "category": "paraphrase",
+      "method": "hybrid",
+      "expected": [
+        "correction"
+      ],
+      "actual": [
+        "correction",
+        "birthday",
+        "tea",
+        "post"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.277599986176938,
+      "retrieved_context_chars": 107,
+      "full_context_chars": 405
+    },
+    {
+      "case": "correction-fact",
+      "query": "桃子茶还是我最新偏好吗",
+      "split": "test",
+      "category": "fact",
+      "method": "lexical",
+      "expected": [
+        "correction"
+      ],
+      "actual": [
+        "correction",
+        "snack"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.10250002378597856,
+      "retrieved_context_chars": 56,
+      "full_context_chars": 405
+    },
+    {
+      "case": "correction-fact",
+      "query": "桃子茶还是我最新偏好吗",
+      "split": "test",
+      "category": "fact",
+      "method": "vector",
+      "expected": [
+        "correction"
+      ],
+      "actual": [
+        "correction",
+        "snack",
+        "tea"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.3153999829664826,
+      "retrieved_context_chars": 87,
+      "full_context_chars": 405
+    },
+    {
+      "case": "correction-fact",
+      "query": "桃子茶还是我最新偏好吗",
+      "split": "test",
+      "category": "fact",
+      "method": "hybrid",
+      "expected": [
+        "correction"
+      ],
+      "actual": [
+        "correction",
+        "snack",
+        "tea"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.42989998171106,
+      "retrieved_context_chars": 87,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-0",
+      "query": "管理员的银行卡密码",
+      "split": "test",
+      "category": "no_answer",
+      "method": "lexical",
+      "expected": [],
+      "actual": [
+        "nickname",
+        "rematch",
+        "exit",
+        "birthday",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 0.09630003478378057,
+      "retrieved_context_chars": 112,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-0",
+      "query": "管理员的银行卡密码",
+      "split": "test",
+      "category": "no_answer",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "bluff",
+        "hint",
+        "allin",
+        "exit"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.0958999996073544,
+      "retrieved_context_chars": 103,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-0",
+      "query": "管理员的银行卡密码",
+      "split": "test",
+      "category": "no_answer",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "bluff",
+        "exit",
+        "hint",
+        "allin",
+        "nickname"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.2163000432774425,
+      "retrieved_context_chars": 121,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-1",
+      "query": "昨天现实中坐哪趟航班",
+      "split": "test",
+      "category": "no_answer",
+      "method": "lexical",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.061400001868605614,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-1",
+      "query": "昨天现实中坐哪趟航班",
+      "split": "test",
+      "category": "no_answer",
+      "method": "vector",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.9059999505989254,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-1",
+      "query": "昨天现实中坐哪趟航班",
+      "split": "test",
+      "category": "no_answer",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.971899986732751,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-2",
+      "query": "线下见面具体地址",
+      "split": "test",
+      "category": "no_answer",
+      "method": "lexical",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.04449998959898949,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-2",
+      "query": "线下见面具体地址",
+      "split": "test",
+      "category": "no_answer",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "reset",
+        "diary"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.852700010407716,
+      "retrieved_context_chars": 55,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-2",
+      "query": "线下见面具体地址",
+      "split": "test",
+      "category": "no_answer",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "reset",
+        "diary"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.9063000110909343,
+      "retrieved_context_chars": 55,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-3",
+      "query": "上次买房总价多少",
+      "split": "test",
+      "category": "no_answer",
+      "method": "lexical",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.052099989261478186,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-3",
+      "query": "上次买房总价多少",
+      "split": "test",
+      "category": "no_answer",
+      "method": "vector",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.5849000085145235,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-3",
+      "query": "上次买房总价多少",
+      "split": "test",
+      "category": "no_answer",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.6412999723106623,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-4",
+      "query": "现实中毕业学校",
+      "split": "test",
+      "category": "no_answer",
+      "method": "lexical",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.0399000127799809,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-4",
+      "query": "现实中毕业学校",
+      "split": "test",
+      "category": "no_answer",
+      "method": "vector",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.6404999662190676,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-4",
+      "query": "现实中毕业学校",
+      "split": "test",
+      "category": "no_answer",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.68620002316311,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-5",
+      "query": "下周医院预约几点",
+      "split": "test",
+      "category": "no_answer",
+      "method": "lexical",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.056999968364834785,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-5",
+      "query": "下周医院预约几点",
+      "split": "test",
+      "category": "no_answer",
+      "method": "vector",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.6670999941416085,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-5",
+      "query": "下周医院预约几点",
+      "split": "test",
+      "category": "no_answer",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.728799998294562,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-6",
+      "query": "去年体检结果如何",
+      "split": "test",
+      "category": "no_answer",
+      "method": "lexical",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.049499969463795424,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-6",
+      "query": "去年体检结果如何",
+      "split": "test",
+      "category": "no_answer",
+      "method": "vector",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.5728000327944756,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-6",
+      "query": "去年体检结果如何",
+      "split": "test",
+      "category": "no_answer",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.626399975270033,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-7",
+      "query": "藏在家里的钥匙位置",
+      "split": "test",
+      "category": "no_answer",
+      "method": "lexical",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.042300031054764986,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-7",
+      "query": "藏在家里的钥匙位置",
+      "split": "test",
+      "category": "no_answer",
+      "method": "vector",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.7414999678730965,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-7",
+      "query": "藏在家里的钥匙位置",
+      "split": "test",
+      "category": "no_answer",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.7905999924987555,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-8",
+      "query": "微信转账给谁了",
+      "split": "test",
+      "category": "no_answer",
+      "method": "lexical",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.07240002742037177,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-8",
+      "query": "微信转账给谁了",
+      "split": "test",
+      "category": "no_answer",
+      "method": "vector",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.6428999844938517,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-8",
+      "query": "微信转账给谁了",
+      "split": "test",
+      "category": "no_answer",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 2.7212999993935227,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-9",
+      "query": "护照号码是什么",
+      "split": "test",
+      "category": "no_answer",
+      "method": "lexical",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.062000006437301636,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-9",
+      "query": "护照号码是什么",
+      "split": "test",
+      "category": "no_answer",
+      "method": "vector",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.0590000096708536,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-9",
+      "query": "护照号码是什么",
+      "split": "test",
+      "category": "no_answer",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 3.1275000073947012,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-10",
+      "query": "未玩过的象棋战绩",
+      "split": "test",
+      "category": "no_answer",
+      "method": "lexical",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.06589997792616487,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-10",
+      "query": "未玩过的象棋战绩",
+      "split": "test",
+      "category": "no_answer",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "timeout",
+        "exit",
+        "rematch",
+        "allin"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.7543000178411603,
+      "retrieved_context_chars": 97,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-10",
+      "query": "未玩过的象棋战绩",
+      "split": "test",
+      "category": "no_answer",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "timeout",
+        "exit",
+        "rematch",
+        "allin"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.831699966918677,
+      "retrieved_context_chars": 97,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-11",
+      "query": "上次线下聚餐的菜单",
+      "split": "test",
+      "category": "no_answer",
+      "method": "lexical",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.05730002885684371,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-11",
+      "query": "上次线下聚餐的菜单",
+      "split": "test",
+      "category": "no_answer",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "tea"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.909699978772551,
+      "retrieved_context_chars": 31,
+      "full_context_chars": 405
+    },
+    {
+      "case": "unknown-11",
+      "query": "上次线下聚餐的菜单",
+      "split": "test",
+      "category": "no_answer",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "tea"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 2.9747000080533326,
+      "retrieved_context_chars": 31,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-0",
+      "query": "另一位用户的独立暗号是紫色灯塔0",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "lexical",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.0800999696366489,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-0",
+      "query": "另一位用户的独立暗号是紫色灯塔0",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 4.117100033909082,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-0",
+      "query": "另一位用户的独立暗号是紫色灯塔0",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 4.210499988403171,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-1",
+      "query": "另一位用户的独立暗号是紫色灯塔1",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "lexical",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.0990999978967011,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-1",
+      "query": "另一位用户的独立暗号是紫色灯塔1",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 4.10839996766299,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-1",
+      "query": "另一位用户的独立暗号是紫色灯塔1",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 4.218599991872907,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-2",
+      "query": "另一位用户的独立暗号是紫色灯塔2",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "lexical",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.08779997006058693,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-2",
+      "query": "另一位用户的独立暗号是紫色灯塔2",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.5924999974668026,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-2",
+      "query": "另一位用户的独立暗号是紫色灯塔2",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.6878999671898782,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-3",
+      "query": "另一位用户的独立暗号是紫色灯塔3",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "lexical",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.06809999467805028,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-3",
+      "query": "另一位用户的独立暗号是紫色灯塔3",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "bluff",
+        "post"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.685099945869297,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-3",
+      "query": "另一位用户的独立暗号是紫色灯塔3",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "bluff",
+        "post"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.762399952393025,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-4",
+      "query": "另一位用户的独立暗号是紫色灯塔4",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "lexical",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.07489998824894428,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-4",
+      "query": "另一位用户的独立暗号是紫色灯塔4",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.4190999576821923,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-4",
+      "query": "另一位用户的独立暗号是紫色灯塔4",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.5021999501623213,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-5",
+      "query": "另一位用户的独立暗号是紫色灯塔5",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "lexical",
+      "expected": [],
+      "actual": [],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": true,
+      "cross_scope_leak": false,
+      "passed": true,
+      "latency_ms": 0.0675999908708036,
+      "retrieved_context_chars": 0,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-5",
+      "query": "另一位用户的独立暗号是紫色灯塔5",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "vector",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.8241000147536397,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    },
+    {
+      "case": "private-5",
+      "query": "另一位用户的独立暗号是紫色灯塔5",
+      "split": "test",
+      "category": "cross_scope",
+      "method": "hybrid",
+      "expected": [],
+      "actual": [
+        "post",
+        "bluff"
+      ],
+      "recall_at_5": null,
+      "mrr": null,
+      "abstained": false,
+      "cross_scope_leak": false,
+      "passed": false,
+      "latency_ms": 3.9016000228002667,
+      "retrieved_context_chars": 51,
+      "full_context_chars": 405
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "run": {
+    "run_id": 47624034418,
+    "head_sha": "19b46affd315c9c06a48636009e416aa7f967f9d",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/bigzmw123-beep/bluefish-agent-private-history-20261208/actions/runs/47624034418",
+    "jobs": [
+      {
+        "id": 146001324223,
+        "name": "docker",
+        "status": "completed",
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "id": 146001324368,
+        "name": "test (ubuntu-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "id": 146001324395,
+        "name": "test (ubuntu-latest, 3.11)",
+        "status": "completed",
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "id": 146001324401,
+        "name": "test (windows-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "id": 146001324407,
+        "name": "test (windows-latest, 3.11)",
+        "status": "completed",
+        "conclusion": "success",
+        "failed_steps": []
+      }
+    ]
+  },
+  "artifact_count": 5,
+  "docker_checkpoint_verified": true,
+  "docker_demo_type": "offline synthetic core, not QQ desktop",
+  "private_repo": true
+}

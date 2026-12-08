@@ -1,0 +1,278 @@
+{
+  "dataset_sha256": "46420868ebf24f3df34fe18ca244e69242e9ccfaed2ff3214f2920036837714a",
+  "selected_on": "dev only",
+  "objective": "maximize dev abstention subject to Hit@5 >= .95; ties favor recall then lower threshold",
+  "dev_questions": 100,
+  "selected": {
+    "minimum": 0.65,
+    "dev_hit_at_5": 0.9571428571428572,
+    "dev_abstention": 0.43333333333333335,
+    "balanced_score": 0.6952380952380952
+  },
+  "trials": [
+    {
+      "minimum": 0.42,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.0,
+      "balanced_score": 0.5
+    },
+    {
+      "minimum": 0.43,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.0,
+      "balanced_score": 0.5
+    },
+    {
+      "minimum": 0.44,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.0,
+      "balanced_score": 0.5
+    },
+    {
+      "minimum": 0.45,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.0,
+      "balanced_score": 0.5
+    },
+    {
+      "minimum": 0.46,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.0,
+      "balanced_score": 0.5
+    },
+    {
+      "minimum": 0.47,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.0,
+      "balanced_score": 0.5
+    },
+    {
+      "minimum": 0.48,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.0,
+      "balanced_score": 0.5
+    },
+    {
+      "minimum": 0.49,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.0,
+      "balanced_score": 0.5
+    },
+    {
+      "minimum": 0.5,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.0,
+      "balanced_score": 0.5
+    },
+    {
+      "minimum": 0.51,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.0,
+      "balanced_score": 0.5
+    },
+    {
+      "minimum": 0.52,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.0,
+      "balanced_score": 0.5
+    },
+    {
+      "minimum": 0.53,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.0,
+      "balanced_score": 0.5
+    },
+    {
+      "minimum": 0.54,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.0,
+      "balanced_score": 0.5
+    },
+    {
+      "minimum": 0.55,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.1,
+      "balanced_score": 0.55
+    },
+    {
+      "minimum": 0.56,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.16666666666666666,
+      "balanced_score": 0.5833333333333334
+    },
+    {
+      "minimum": 0.57,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.2,
+      "balanced_score": 0.6
+    },
+    {
+      "minimum": 0.58,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.3333333333333333,
+      "balanced_score": 0.6666666666666666
+    },
+    {
+      "minimum": 0.59,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.3333333333333333,
+      "balanced_score": 0.6666666666666666
+    },
+    {
+      "minimum": 0.6,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.3333333333333333,
+      "balanced_score": 0.6666666666666666
+    },
+    {
+      "minimum": 0.61,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.3333333333333333,
+      "balanced_score": 0.6666666666666666
+    },
+    {
+      "minimum": 0.62,
+      "dev_hit_at_5": 1.0,
+      "dev_abstention": 0.3333333333333333,
+      "balanced_score": 0.6666666666666666
+    },
+    {
+      "minimum": 0.63,
+      "dev_hit_at_5": 0.9857142857142858,
+      "dev_abstention": 0.36666666666666664,
+      "balanced_score": 0.6761904761904762
+    },
+    {
+      "minimum": 0.64,
+      "dev_hit_at_5": 0.9714285714285714,
+      "dev_abstention": 0.4,
+      "balanced_score": 0.6857142857142857
+    },
+    {
+      "minimum": 0.65,
+      "dev_hit_at_5": 0.9571428571428572,
+      "dev_abstention": 0.43333333333333335,
+      "balanced_score": 0.6952380952380952
+    },
+    {
+      "minimum": 0.66,
+      "dev_hit_at_5": 0.9285714285714286,
+      "dev_abstention": 0.5666666666666667,
+      "balanced_score": 0.7476190476190476
+    },
+    {
+      "minimum": 0.67,
+      "dev_hit_at_5": 0.9,
+      "dev_abstention": 0.6333333333333333,
+      "balanced_score": 0.7666666666666666
+    },
+    {
+      "minimum": 0.68,
+      "dev_hit_at_5": 0.8428571428571429,
+      "dev_abstention": 0.6666666666666666,
+      "balanced_score": 0.7547619047619047
+    },
+    {
+      "minimum": 0.69,
+      "dev_hit_at_5": 0.7857142857142857,
+      "dev_abstention": 0.6666666666666666,
+      "balanced_score": 0.7261904761904762
+    },
+    {
+      "minimum": 0.7,
+      "dev_hit_at_5": 0.7714285714285715,
+      "dev_abstention": 0.6666666666666666,
+      "balanced_score": 0.719047619047619
+    },
+    {
+      "minimum": 0.71,
+      "dev_hit_at_5": 0.7428571428571429,
+      "dev_abstention": 0.6666666666666666,
+      "balanced_score": 0.7047619047619047
+    },
+    {
+      "minimum": 0.72,
+      "dev_hit_at_5": 0.7142857142857143,
+      "dev_abstention": 0.6666666666666666,
+      "balanced_score": 0.6904761904761905
+    },
+    {
+      "minimum": 0.73,
+      "dev_hit_at_5": 0.6857142857142857,
+      "dev_abstention": 0.7666666666666667,
+      "balanced_score": 0.7261904761904763
+    },
+    {
+      "minimum": 0.74,
+      "dev_hit_at_5": 0.6571428571428571,
+      "dev_abstention": 0.8666666666666667,
+      "balanced_score": 0.7619047619047619
+    },
+    {
+      "minimum": 0.75,
+      "dev_hit_at_5": 0.6142857142857143,
+      "dev_abstention": 1.0,
+      "balanced_score": 0.8071428571428572
+    },
+    {
+      "minimum": 0.76,
+      "dev_hit_at_5": 0.5142857142857142,
+      "dev_abstention": 1.0,
+      "balanced_score": 0.7571428571428571
+    },
+    {
+      "minimum": 0.77,
+      "dev_hit_at_5": 0.35714285714285715,
+      "dev_abstention": 1.0,
+      "balanced_score": 0.6785714285714286
+    },
+    {
+      "minimum": 0.78,
+      "dev_hit_at_5": 0.2714285714285714,
+      "dev_abstention": 1.0,
+      "balanced_score": 0.6357142857142857
+    },
+    {
+      "minimum": 0.79,
+      "dev_hit_at_5": 0.15714285714285714,
+      "dev_abstention": 1.0,
+      "balanced_score": 0.5785714285714285
+    },
+    {
+      "minimum": 0.8,
+      "dev_hit_at_5": 0.02857142857142857,
+      "dev_abstention": 1.0,
+      "balanced_score": 0.5142857142857142
+    },
+    {
+      "minimum": 0.81,
+      "dev_hit_at_5": 0.014285714285714285,
+      "dev_abstention": 1.0,
+      "balanced_score": 0.5071428571428571
+    },
+    {
+      "minimum": 0.82,
+      "dev_hit_at_5": 0.0,
+      "dev_abstention": 1.0,
+      "balanced_score": 0.5
+    },
+    {
+      "minimum": 0.83,
+      "dev_hit_at_5": 0.0,
+      "dev_abstention": 1.0,
+      "balanced_score": 0.5
+    },
+    {
+      "minimum": 0.84,
+      "dev_hit_at_5": 0.0,
+      "dev_abstention": 1.0,
+      "balanced_score": 0.5
+    },
+    {
+      "minimum": 0.85,
+      "dev_hit_at_5": 0.0,
+      "dev_abstention": 1.0,
+      "balanced_score": 0.5
+    }
+  ]
+}

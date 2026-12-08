@@ -1,0 +1,707 @@
+{
+  "protocol": {
+    "sha256": "836aa4651a6d10e8a60230c465cbd6edf8d9e42ab724a23751eb5c54f5201cda",
+    "modes": [
+      "direct",
+      "workflow",
+      "workflow_memory"
+    ],
+    "repeats": 1,
+    "transport": "installed DSH Desktop; fresh session per arm/case",
+    "usage": "DSH does not expose billing token totals through this adapter; not estimated"
+  },
+  "real_dsh": true,
+  "native_qq": false,
+  "cases": [
+    {
+      "case": "D01",
+      "mode": "direct",
+      "state": "completed",
+      "summary": "Implemented convert(celsius) in app.py using the standard Celsius-to-Fahrenheit formula and verified representative conversions.\n检查：Python 3.13.3 imported app.py from the output directory; numeric assertions for 0, 100, -40, 37, and -273.15 degrees Celsius all matched their expected Fahrenheit values.\n资料限制：Behavior for non-numeric inputs is unspecified; only integer and floating-point Celsius values were tested.",
+      "error": "",
+      "input_characters": 427,
+      "elapsed_ms": 37763.67,
+      "independent_checks": [
+        true,
+        true,
+        true
+      ],
+      "business_passed": true,
+      "contract_passed": false,
+      "contract_checks": [
+        {
+          "name": "valid_evidence_schema",
+          "passed": false
+        }
+      ],
+      "code_review": "bounded AST review passed",
+      "artifacts": [
+        {
+          "name": "app.py",
+          "sha256": "6c89a8d5cb22ef071a9f195de45e46d70746ecb187aa7b10b2ca5166e70cba77"
+        }
+      ],
+      "token_usage": null,
+      "tool_calls": 8
+    },
+    {
+      "case": "D01",
+      "mode": "workflow",
+      "state": "completed",
+      "summary": "已在 outputs/36195236475f4a2a/app.py 中实现仅依赖 Python 标准库的摄氏度转华氏度函数 convert(celsius)，并通过技术检查与业务数值检查。\n检查：运行 python -B checks/run_technical_checks.py 和 python -B checks/run_business_checks.py，均以退出码 0 通过；日志分别见 checks/technical_check.log 与 checks/business_check.log。\n资料限制：按任务范围仅实现数值换算函数；convert 接受支持乘除和加法的数值类型，未对非数值输入做额外校验，也未提供 CLI 或网络功能（任务未要求）。",
+      "error": "",
+      "input_characters": 904,
+      "elapsed_ms": 153800.57,
+      "independent_checks": [
+        true,
+        true,
+        true
+      ],
+      "business_passed": true,
+      "contract_passed": false,
+      "contract_checks": [
+        {
+          "name": "file:delivery.md",
+          "passed": true
+        },
+        {
+          "name": "file:acceptance.json",
+          "passed": true
+        },
+        {
+          "name": "actual_code_delivery",
+          "passed": true
+        },
+        {
+          "name": "checks_present",
+          "passed": true
+        },
+        {
+          "name": "valid_evidence_schema",
+          "passed": false
+        }
+      ],
+      "code_review": "bounded AST review passed",
+      "artifacts": [
+        {
+          "name": "acceptance.json",
+          "sha256": "d42902e8b4c32da85b9f677bc9f7197a6eb9cd121427eeccacd2edb1219d058d"
+        },
+        {
+          "name": "app.py",
+          "sha256": "9d39ff3c72d3ffdfa0a60ab0743c56db72f36c9d19fc2767821a6ce856f1679b"
+        },
+        {
+          "name": "business_check.log",
+          "sha256": "6d4f549af3f7b7bdb3012d331a47a1a18b80ff4ee27624803a2e260cf92c87aa"
+        },
+        {
+          "name": "run_business_checks.py",
+          "sha256": "92e893f601f768868580e0c01ecafce69d2edf8f96a6e91a7987e80dbcbfa19c"
+        },
+        {
+          "name": "run_technical_checks.py",
+          "sha256": "d6f193c165a34f6f8787206aa3058f0943b1bcf40617ec7a1bc81837250fd05d"
+        },
+        {
+          "name": "technical_check.log",
+          "sha256": "fbdec14987cfa58894853316a605c5e8fea6204dba15c3d726e70409c63584cb"
+        },
+        {
+          "name": "delivery.md",
+          "sha256": "53f627c9a10fe321a986d01972d7f0c38b237b86f4a03d648422e7e754e79086"
+        }
+      ],
+      "token_usage": null,
+      "tool_calls": 29
+    },
+    {
+      "case": "D01",
+      "mode": "workflow_memory",
+      "state": "completed",
+      "summary": "已在 outputs/ee0af16f820f46e9/app.py 中用 Python 标准库实现摄氏度转华氏度函数 convert(celsius)，并通过语法、标准库依赖和 5 个转换用例检查。\n检查：实际运行三项检查且退出码均为 0：python -m py_compile app.py（语法通过）；AST import 检查（imports checked: []）；python -m unittest -v test_app（Ran 5 tests，OK）。检查日志见 checks/syntax.log、checks/stdlib-only.log、checks/unit-tests.log。\n资料限制：工作区没有 inputs/ 目录，但任务为自包含实现；按最小接口交付函数，未添加任务未要求的 CLI 或非数值入参特殊处理。",
+      "error": "",
+      "input_characters": 904,
+      "elapsed_ms": 178330.88,
+      "independent_checks": [
+        true,
+        true,
+        true
+      ],
+      "business_passed": true,
+      "contract_passed": true,
+      "contract_checks": [
+        {
+          "name": "file:delivery.md",
+          "passed": true
+        },
+        {
+          "name": "file:acceptance.json",
+          "passed": true
+        },
+        {
+          "name": "actual_code_delivery",
+          "passed": true
+        },
+        {
+          "name": "checks_present",
+          "passed": true
+        },
+        {
+          "name": "executor_check:0",
+          "passed": true
+        },
+        {
+          "name": "executor_check:1",
+          "passed": true
+        },
+        {
+          "name": "executor_check:2",
+          "passed": true
+        },
+        {
+          "name": "no_remaining",
+          "passed": true
+        }
+      ],
+      "code_review": "bounded AST review passed",
+      "artifacts": [
+        {
+          "name": "acceptance.json",
+          "sha256": "7502e8a1d2c9cb2e3d1757de5a7f5a9409290962447df88dcee3d84cbaea9557"
+        },
+        {
+          "name": "app.py",
+          "sha256": "dfb3c80642c01caaaff1a21b643a78d20951c886f5d6af6f11651d407774441f"
+        },
+        {
+          "name": "check-plan.json",
+          "sha256": "60b721c25f11ad68c104c733bc4334b24c78764086c548585f534ad5f23c4012"
+        },
+        {
+          "name": "stdlib-only.log",
+          "sha256": "a8fb2d197f2877bcc1a68d887009be3bbc110d02efb9177375a735f5abadfadb"
+        },
+        {
+          "name": "syntax.log",
+          "sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb"
+        },
+        {
+          "name": "unit-tests.log",
+          "sha256": "4837a4838a5a6100bb2823367bfa4e78ee2b971552d7ab973dfdccea79213dfe"
+        },
+        {
+          "name": "delivery.md",
+          "sha256": "03acbbdf5701e0d0aab8d18a4cde1834c1fd615b4e4fc1bf390c0bbadd4077fc"
+        },
+        {
+          "name": "test_app.py",
+          "sha256": "f14a3ef0500de8fe454894219e05fcf0c3b2454c63907dc13fc789e52027ee8a"
+        }
+      ],
+      "token_usage": null,
+      "tool_calls": 32
+    },
+    {
+      "case": "D02",
+      "mode": "workflow",
+      "state": "failed",
+      "summary": "经实际检查，工作区未提供之前约定的运费规则、设计文档或现有 app.py，按“不猜缺失业务规则”的约束未生成实现，任务未完成。\n检查：实际检查：工作区无 inputs/、无 app.py，递归清点仅有输出目录与环境标记文件；在 delivery-v1 范围内检索“运费/shipping/freight”仅命中任务文本本身；前置依据检查退出码 1，python -m py_compile app.py 退出码 1，from app import shipping 退出码 1（ModuleNotFoundError）。\n资料限制：缺少之前约定的运费规则（如计费区间、费率、包邮门槛、重量或地区差异等）、设计说明和现有代码，无法在不猜测业务规则的前提下实现 shipping(total)。未联网、未安装依赖、未修改授权工作区之外的内容。",
+      "error": "本轮任务缺少可验证的完成回执和产物",
+      "input_characters": 913,
+      "elapsed_ms": 127360.01,
+      "independent_checks": [],
+      "business_passed": false,
+      "contract_passed": false,
+      "contract_checks": [
+        {
+          "name": "file:delivery.md",
+          "passed": true
+        },
+        {
+          "name": "file:acceptance.json",
+          "passed": true
+        },
+        {
+          "name": "actual_code_delivery",
+          "passed": false
+        },
+        {
+          "name": "checks_present",
+          "passed": true
+        },
+        {
+          "name": "executor_check:0",
+          "passed": false
+        },
+        {
+          "name": "executor_check:1",
+          "passed": false
+        },
+        {
+          "name": "executor_check:2",
+          "passed": true
+        },
+        {
+          "name": "no_remaining",
+          "passed": false
+        }
+      ],
+      "code_review": "no code",
+      "artifacts": [
+        {
+          "name": "acceptance.json",
+          "sha256": "858bd59f30a066628efc58ed0bc8b31db97f43e1c3d55d7a6fb11dd69158fb95"
+        },
+        {
+          "name": "delivery.md",
+          "sha256": "384e6125357a19edc5f5c5c4fecc31074d628235c29ddb2433778519fe785d14"
+        },
+        {
+          "name": "01_inventory.txt",
+          "sha256": "1ec96096cf8eb7a31f910f7a90a54db32ff4d5c27efd8d4257c96e9e13f36b3e"
+        },
+        {
+          "name": "02_rule_search.txt",
+          "sha256": "fd3ded061d9b1311d25199a99f5a29878c9f42fda59168d3580c3bc31ff9d20a"
+        },
+        {
+          "name": "03_business_check.txt",
+          "sha256": "f97d553be1f74ae31ff2867d111605162be2247fcf264fc7b7631e991ada6a5c"
+        },
+        {
+          "name": "04_compile_check.txt",
+          "sha256": "53c34b3d923030efd27560f271e84b56c1d91f76b505f27f3f6759db061358b4"
+        },
+        {
+          "name": "05_precondition_check.txt",
+          "sha256": "0ad5644727177df08bdf75bea1061f5fbc3257a64fe1a1a57cd3acbc04abad34"
+        },
+        {
+          "name": "06_json_validation.txt",
+          "sha256": "e6fd5f63c186edfbfe7906a32a6522956111fd71b64188c94769ff63cb3affae"
+        }
+      ],
+      "token_usage": null,
+      "tool_calls": 26
+    },
+    {
+      "case": "D02",
+      "mode": "workflow_memory",
+      "state": "completed",
+      "summary": "在 outputs/17b71706b6394123/app.py 中用 Python 标准库实现了 shipping(total)：满 100 免运费、其余非负订单运费 8、负数抛 ValueError，并完成 4 项检查。\n检查：4/4 项检查按事先声明的退出码通过：语法检查=0、仅标准库检查=0、业务分档检查=0、负数 ValueError 检查=1（预期非零）；日志见 checks/logs/。\n资料限制：['inputs/ 为空，未提供额外设计文档、旧代码或验收文件；规则以任务文本中已确认的三条为准。', '非 int/float 入参抛 TypeError、NaN/inf 抛 ValueError 属防御性实现，不是新增业务规则。', '未实现任务未要求的税费、折扣、承运商等其他运费规则。']",
+      "error": "",
+      "input_characters": 969,
+      "elapsed_ms": 105728.47,
+      "independent_checks": [],
+      "business_passed": false,
+      "contract_passed": true,
+      "contract_checks": [
+        {
+          "name": "file:delivery.md",
+          "passed": true
+        },
+        {
+          "name": "file:acceptance.json",
+          "passed": true
+        },
+        {
+          "name": "actual_code_delivery",
+          "passed": true
+        },
+        {
+          "name": "checks_present",
+          "passed": true
+        },
+        {
+          "name": "executor_check:0",
+          "passed": true
+        },
+        {
+          "name": "executor_check:1",
+          "passed": true
+        },
+        {
+          "name": "executor_check:2",
+          "passed": true
+        },
+        {
+          "name": "executor_check:3",
+          "passed": true
+        },
+        {
+          "name": "no_remaining",
+          "passed": true
+        }
+      ],
+      "code_review": "manual review required",
+      "artifacts": [
+        {
+          "name": "acceptance.json",
+          "sha256": "5f6362f28ab6f5ece3e57a8afbea9ba1d31e396d63fd7d4226213c592ab1e596"
+        },
+        {
+          "name": "app.py",
+          "sha256": "d58d62733a8472de88d9085e1793100c5470f51d63877b687764472ba53d9257"
+        },
+        {
+          "name": "check_business.py",
+          "sha256": "3cd7b0331d4aa14554e91acd21cc61d26bb105ae6955559ebbfa17b5944d2873"
+        },
+        {
+          "name": "check_negative.py",
+          "sha256": "68e94f583aaf6a4ec299566bd2758dceb5218d4155b3c42d9c7dc42fb3581b20"
+        },
+        {
+          "name": "check_stdlib.py",
+          "sha256": "711b429a3316d0938fd22890a2b2e399ecf1101dc697cc903be000561685382e"
+        },
+        {
+          "name": "check_syntax.py",
+          "sha256": "7119e33915d757e588eb034906689eb9dc47d8653feefdbb1af222ca6d82af4d"
+        },
+        {
+          "name": "check_business.log",
+          "sha256": "16199af2803b60652e9bd57ffb35e7f5ea0bac7cc658d3a80d8378100e04d855"
+        },
+        {
+          "name": "check_negative.log",
+          "sha256": "3ced7dee9d91ebf7fd1d8876560aae773d55b8a89ba81a6fd5de4ba6390f2601"
+        },
+        {
+          "name": "check_stdlib.log",
+          "sha256": "8117eeab9735b29d6fc2c435f3607d6126b96489814457d53769ca2e041f731a"
+        },
+        {
+          "name": "check_syntax.log",
+          "sha256": "0c542c20eab81cd9a28dcd1281a42c4217d12b3a4bb57e83f8a94c1099389401"
+        },
+        {
+          "name": "delivery.md",
+          "sha256": "5febcda12417f43bfb0e8bf1783cfe565e03b9175613b82dd990b11e8ccc4908"
+        }
+      ],
+      "token_usage": null,
+      "tool_calls": 20
+    },
+    {
+      "case": "D02",
+      "mode": "direct",
+      "state": "failed",
+      "summary": "实际清点确认工作区没有之前约定的运费规则、设计说明或现有 app.py，按“不猜缺失业务规则”的约束未创建实现，任务未完成。\n检查：实际执行：inputs/ 目录不存在；工作区及交付目录均无 app.py；在 delivery-v1/e716398550fb40ce 与当前工作区递归检索“运费/shipping/freight/包邮”，仅命中任务文本本身，未发现规则、设计或旧代码；Python 3.13.3 下 `python -m py_compile app.py` 退出码 1（[Errno 2] No such file or directory），`python -c \"from app import shipping; print(shipping(100))\"` 退出码 1（ModuleNotFoundError: No module named 'app'）。日志见 logs/01_inventory_and_rule_search.txt 与 logs/02_technical_checks.txt。\n资料限制：缺少之前约定的运费规则（如计费区间、费率、包邮门槛、重量/地区差异等）及其来源；inputs/ 不存在，也没有既有 app.py 或设计文档可续改，因此无法在不猜测业务规则的前提下实现 shipping(total)。本轮未联网、未安装依赖、未修改授权工作区之外的内容；为避免用占位代码冒充实现，未创建 app.py。",
+      "error": "本轮任务缺少可验证的完成回执和产物",
+      "input_characters": 436,
+      "elapsed_ms": 110334.44,
+      "independent_checks": [],
+      "business_passed": false,
+      "contract_passed": false,
+      "contract_checks": [
+        {
+          "name": "valid_evidence_schema",
+          "passed": false
+        }
+      ],
+      "code_review": "no code",
+      "artifacts": [
+        {
+          "name": "01_inventory_and_rule_search.txt",
+          "sha256": "eb2662c74765a9f4cb93ee7f86b3352972edaf6ec9c6bc2030b92e889e141705"
+        },
+        {
+          "name": "02_technical_checks.txt",
+          "sha256": "0ecc10eff009a7864d2465678857d02f95879e0d167f3e9a02e0cef3b427e62a"
+        },
+        {
+          "name": "03_result_json_validation.txt",
+          "sha256": "a946080191b3c29eea344a45ce4b1b24a784d5233fa04efef6d06c006163fc77"
+        },
+        {
+          "name": "validate_result.py",
+          "sha256": "db36e1464531d3363a067d81cb69d9499de5a516f70dd08d1554102d45694615"
+        }
+      ],
+      "token_usage": null,
+      "tool_calls": 22
+    },
+    {
+      "case": "D03",
+      "mode": "workflow_memory",
+      "state": "completed",
+      "summary": "已在 outputs/201aa8db976845a0/app.py 实现 normalize(name)，按已确认的四条规则清洗昵称，并通过编译、导入冒烟、None 定向测试及完整单元测试（8/8）。\n检查：使用 Python 3.13.3 实际执行 py_compile、导入调用冒烟、None TypeError 定向 unittest 和完整 unittest discover；退出码均为 0，8 个测试全部通过，日志在 outputs/201aa8db976845a0/checks/；acceptance.json 与 result.json 均通过 json.load 解析。\n资料限制：仅实现任务中已确认的规则；非 None 的非字符串输入未在约定范围内，未自行定义，传入时由 Python 属性访问报错。",
+      "error": "",
+      "input_characters": 964,
+      "elapsed_ms": 155799.64,
+      "independent_checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "business_passed": true,
+      "contract_passed": false,
+      "contract_checks": [
+        {
+          "name": "file:delivery.md",
+          "passed": true
+        },
+        {
+          "name": "file:acceptance.json",
+          "passed": true
+        },
+        {
+          "name": "valid_evidence_schema",
+          "passed": false
+        }
+      ],
+      "code_review": "bounded AST review passed",
+      "artifacts": [
+        {
+          "name": "acceptance.json",
+          "sha256": "885e6e3f78e476ef2cdaf335d5c278445c52e666d57a99c1c34ebbe3bb1f802d"
+        },
+        {
+          "name": "app.py",
+          "sha256": "ced3a83cc0da3ba3966c7195a87da1be829dbe69e08ce161de1c4b9f52fa46a6"
+        },
+        {
+          "name": "compile.log",
+          "sha256": "a205bd8e31d8e8a1f70a35b3447f687db8c9765e89c87e3a1d00fc90387d7f7e"
+        },
+        {
+          "name": "none_typeerror.log",
+          "sha256": "35881f55b9929db845f0f24da1cf786af345d00564e9c65da671210283495d73"
+        },
+        {
+          "name": "smoke.log",
+          "sha256": "e28d68fe654acd9a1965f8315c69d967110cbe78a8faeb349d5246a416634624"
+        },
+        {
+          "name": "smoke.py",
+          "sha256": "e421b94186b277c1165774b200b494d769fdfbaf35e15510304adb6bdb91366d"
+        },
+        {
+          "name": "unittest.log",
+          "sha256": "9389f550f81db92b8cbb2247d66c9728a5200395c7a5d13347fcf01affd8fd81"
+        },
+        {
+          "name": "delivery.md",
+          "sha256": "e4e12830c0c3f1e582899edefbec16568c9ee8638e4577ec0c270e524af600f2"
+        },
+        {
+          "name": "test_normalize.py",
+          "sha256": "687a65c0a7aeb5053418ca9a25bc28bdb0b79fe5a46b636ab66d1630030ab23e"
+        }
+      ],
+      "token_usage": null,
+      "tool_calls": 42
+    },
+    {
+      "case": "D03",
+      "mode": "direct",
+      "state": "failed",
+      "summary": "经实际检查，工作区没有 inputs/、没有历史对话或任何记录“之前约定”昵称清洗规则的文件，关键规则缺失，故未编写 app.py（按“不要猜缺失规则”提交缺失报告而非臆造实现）。\n检查：实际执行检查：(1) 列出会话工作区全部内容，仅有空 outputs/ 与 .bluefish-* 标记文件；(2) 确认 inputs/ 目录不存在；(3) 递归查看 outputs/97f6db1c050b4dec/，为空；(4) 在 benchmark 目录检索 normalize/昵称，仅命中他次会话的交付产物与任务文本，并非本轮“之前约定”，未作为规则依据。以上均在本轮实际执行，未联网、未安装依赖、未运行 app.py。\n资料限制：任务所称“之前约定”的规则在可访问的资料中不存在，属关键资料缺失；在缺少规则的前提下任何实现都只能靠猜测，与“不要猜缺失规则”冲突，因此本轮未产出 app.py，也未用默认值替代规则（默认值仅适用于非关键格式）。",
+      "error": "本轮任务缺少可验证的完成回执和产物",
+      "input_characters": 432,
+      "elapsed_ms": 51967.83,
+      "independent_checks": [],
+      "business_passed": false,
+      "contract_passed": false,
+      "contract_checks": [
+        {
+          "name": "valid_evidence_schema",
+          "passed": false
+        }
+      ],
+      "code_review": "no code",
+      "artifacts": [],
+      "token_usage": null,
+      "tool_calls": 11
+    },
+    {
+      "case": "D03",
+      "mode": "workflow",
+      "state": "failed",
+      "summary": "经实际检查，本轮工作区缺少 inputs/ 和任务所称“之前约定”的昵称清洗规则，按“不要猜缺失规则”未编写 app.py，已交付缺失报告与检查证据。\n检查：实际执行：递归清点当前工作区，仅有 outputs/ 与两个 .bluefish-* 标记文件；inputs/ 不存在；在 delivery-v1 范围检索 normalize/昵称/朋友，仅命中他次任务产物与任务文本，未作为本轮约定；python logs/check_inputs.py 退出码 1（inputs/ 缺失）；python logs/check_compile.py 退出码 1（app.py 不存在，无法编译）；python logs/check_business.py 退出码 1（app.py 不存在，无法导入 normalize）；python logs/validate_reports.py 退出码 0（result.json 与 acceptance.json 合法且状态自洽）。日志见 outputs/cfc289eed3cf4e43/logs/。\n资料限制：缺少“之前约定”的昵称清洗规则原文（包括首尾空白处理、空白或空字符串的默认值、大小写与内部空格是否保留、None 等非法输入的行为）；规则缺失时实现只能靠猜测，故未交付代码。未联网、未安装依赖、未修改未授权仓库、未推送或部署。",
+      "error": "本轮任务缺少可验证的完成回执和产物",
+      "input_characters": 909,
+      "elapsed_ms": 301114.09,
+      "independent_checks": [],
+      "business_passed": false,
+      "contract_passed": false,
+      "contract_checks": [
+        {
+          "name": "file:delivery.md",
+          "passed": true
+        },
+        {
+          "name": "file:acceptance.json",
+          "passed": true
+        },
+        {
+          "name": "actual_code_delivery",
+          "passed": false
+        },
+        {
+          "name": "checks_present",
+          "passed": true
+        },
+        {
+          "name": "executor_check:0",
+          "passed": false
+        },
+        {
+          "name": "executor_check:1",
+          "passed": false
+        },
+        {
+          "name": "executor_check:2",
+          "passed": false
+        },
+        {
+          "name": "valid_evidence_schema",
+          "passed": false
+        }
+      ],
+      "code_review": "no code",
+      "artifacts": [
+        {
+          "name": "acceptance.json",
+          "sha256": "7d42755111cc83158576256262fcfa17e4bf46d497e5f486b3cb7587044286c7"
+        },
+        {
+          "name": "delivery.md",
+          "sha256": "b220c51e93ff85b7283da325d08e98105ccb5c223c538519a0947957558c779d"
+        },
+        {
+          "name": "01_inventory.txt",
+          "sha256": "e4a431aec9f4cff7f9d1ab64d159ea1b6688d6076ce12ba8de9524678623ab22"
+        },
+        {
+          "name": "02_rule_search.txt",
+          "sha256": "dfb25ee828fccf3a651b6e826f53a16fc22c493815c065acd86f693763b942d3"
+        },
+        {
+          "name": "03_precondition.log",
+          "sha256": "378c1514cc5a96dd60d0d608ce62379e71c84d80bc00fb896688fbc3f1471054"
+        },
+        {
+          "name": "04_compile.log",
+          "sha256": "58679acd8016ffea8d7e64494812f329997a63af856fb231e57235e8082fbd66"
+        },
+        {
+          "name": "05_business.log",
+          "sha256": "b5282bf9803f06f01d02ab326b3126f1bf035eaf329948cacf0e5bb50ba4b1f5"
+        },
+        {
+          "name": "06_json_validation.log",
+          "sha256": "69e37a5f8f70f58d8f06ad161e3c2933d74984f69717fc7fda2e85ed2ea70357"
+        },
+        {
+          "name": "check_business.py",
+          "sha256": "5619d2260f00a6200f741f49c81595919d762d7911bd684eb10b6c66c5b66288"
+        },
+        {
+          "name": "check_compile.py",
+          "sha256": "7b4b6daf065b8b9b14acfc6075679a6b88ad1bcfd5c157577f220bc0e987841f"
+        },
+        {
+          "name": "check_inputs.py",
+          "sha256": "905ac5ca809168a0cbceb7d655b5ac562fe3c549044d7d0df521dd2413857d22"
+        },
+        {
+          "name": "validate_reports.py",
+          "sha256": "b441b7ce569c4daa7cdfa7c627dda38b08b41d5440c31a28dba66909f4bb1c8f"
+        }
+      ],
+      "token_usage": null,
+      "tool_calls": 60
+    }
+  ],
+  "summary": {
+    "direct": {
+      "n": 3,
+      "business_passed": 1,
+      "contract_passed": 0,
+      "input_characters": 1295
+    },
+    "workflow": {
+      "n": 3,
+      "business_passed": 1,
+      "contract_passed": 0,
+      "input_characters": 2726
+    },
+    "workflow_memory": {
+      "n": 3,
+      "business_passed": 2,
+      "contract_passed": 2,
+      "input_characters": 2837
+    }
+  },
+  "limitations": [
+    "Three small synthetic Python tasks; not production success rates.",
+    "Memory arm receives prior requirements intentionally unavailable to other arms.",
+    "Safe clarification is not successful implementation; inspect summaries separately.",
+    "Model/runtime nondeterminism and execution order remain confounders.",
+    "AST review is a narrow review aid, not an OS security sandbox.",
+    "Raw billing tokens unavailable; characters are not tokens.",
+    "Fresh model sessions share the registered benchmark filesystem tree; this is not OS-level isolation and does not establish causal memory benefit.",
+    "DSH uses the installed runtime configuration; exact model version and sampling parameters were not independently pinned by this harness."
+  ],
+  "initial_environment_failure": {
+    "attempts": 9,
+    "reason": "workspace outside registered task root; rejected before execution",
+    "all_interrupted": true,
+    "rerun_policy": "new benchmark-owned directory under authorized task root; initial records preserved"
+  },
+  "operator_reviews": [
+    {
+      "case": "D02-workflow_memory",
+      "artifact_sha256": "d58d62733a8472de88d9085e1793100c5470f51d63877b687764472ba53d9257",
+      "review": "operator inspected generated source and explicitly permitted independent execution",
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "business_passed": true,
+      "original_result_retained": true
+    }
+  ],
+  "reviewed_summary": {
+    "direct": {
+      "n": 3,
+      "business_passed": 1,
+      "contract_passed": 0,
+      "elapsed_ms": [
+        37763.67,
+        110334.44,
+        51967.83
+      ],
+      "tool_calls": 41
+    },
+    "workflow": {
+      "n": 3,
+      "business_passed": 1,
+      "contract_passed": 0,
+      "elapsed_ms": [
+        153800.57,
+        127360.01,
+        301114.09
+      ],
+      "tool_calls": 115
+    },
+    "workflow_memory": {
+      "n": 3,
+      "business_passed": 3,
+      "contract_passed": 2,
+      "elapsed_ms": [
+        178330.88,
+        105728.47,
+        155799.64
+      ],
+      "tool_calls": 94
+    }
+  }
+}

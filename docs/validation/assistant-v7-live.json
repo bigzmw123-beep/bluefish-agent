@@ -1,0 +1,65 @@
+{
+  "cases": [
+    {
+      "case": "direct",
+      "state": "completed",
+      "executor": "dialogue",
+      "route": "reply",
+      "artifacts": 0
+    },
+    {
+      "case": "isolation",
+      "state": "completed",
+      "executor": "dialogue",
+      "route": "reply",
+      "artifacts": 0
+    },
+    {
+      "case": "recall",
+      "state": "completed",
+      "executor": "dialogue",
+      "route": "reply",
+      "artifacts": 0
+    },
+    {
+      "case": "tool",
+      "state": "completed",
+      "executor": "dialogue",
+      "route": "software",
+      "artifacts": 0
+    },
+    {
+      "case": "computer",
+      "state": "completed",
+      "executor": "dialogue",
+      "route": "computer",
+      "artifacts": 1
+    }
+  ],
+  "existing_dsh_memory_includes_core_archive": true,
+  "computer_received_core_context": true,
+  "date": "2026-12-07",
+  "version": "0.7.0",
+  "injection": "authenticated control API using actual configured model; not new native QQ inbound",
+  "python_tests": 93,
+  "installed_mock_assistant_checks": 19,
+  "installed_mock_reliability_checks": 12,
+  "installed_checks": {
+    "five_real_cases_completed": true,
+    "all_new_notification_events_confirmed": true,
+    "panel_projects_available": true,
+    "new_artifact_download_sha256_matches": true,
+    "new_artifact_contains_core_context": true,
+    "context_api_available": true,
+    "original_conversation_restored": true
+  },
+  "project_context_survived_host_restart": true,
+  "completed_cases_not_replayed_on_restart": true,
+  "first_failure": "Missing llm.generate manifest declaration caused RPC denial before execution; retained interrupted job, fixed declaration and used new validation requests.",
+  "limits": [
+    "Five real integration cases are not production success-rate evidence.",
+    "No long-term autonomous goal scheduler added.",
+    "Project archive lookup is bounded lexical search; existing long-term RAG remains separate.",
+    "Notifications indicate QQ interface receipts, not human read receipts."
+  ]
+}

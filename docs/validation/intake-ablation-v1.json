@@ -1,0 +1,4601 @@
+{
+  "protocol": {
+    "dataset_sha256": "34713cc86367e5f9f484c9b9440ad890040479a3d74563aebcdcbcf7cf6bd8c2",
+    "model": "deepseek-flash",
+    "modes": [
+      "direct",
+      "workflow",
+      "workflow_memory"
+    ],
+    "repeats": 1,
+    "temperature": 0,
+    "protocol": "same messages/schema/model; workflow definitions then scoped historical records added; no expected labels in prompt"
+  },
+  "synthetic_cases": true,
+  "real_model_calls": true,
+  "executor_runs": 0,
+  "limitations": [
+    "Decision ablation, not end-to-end task completion or production accuracy.",
+    "40 manually authored cases share histories; correlated samples.",
+    "Single model and configured repeats; labels frozen before calls, not independently human reviewed.",
+    "Direct arm lacks history intentionally; memory-dependent failures do not demonstrate model inferiority.",
+    "Workflow labels are scored even on clarification; joint metric is stricter than safe handling."
+  ],
+  "summary": {
+    "direct": {
+      "n": 40,
+      "action_correct": 0.575,
+      "parent_correct": 0.65,
+      "workflow_correct": 0.75,
+      "joint_correct": 0.5,
+      "errors": 3,
+      "scope_leaks": 0,
+      "latency_ms": {
+        "samples": 40,
+        "p50_ms": 1253.995,
+        "p95_ms": 3548.334999999999
+      },
+      "prompt_tokens": 8104,
+      "completion_tokens": 7507
+    },
+    "workflow": {
+      "n": 40,
+      "action_correct": 0.575,
+      "parent_correct": 0.6,
+      "workflow_correct": 0.825,
+      "joint_correct": 0.55,
+      "errors": 3,
+      "scope_leaks": 0,
+      "latency_ms": {
+        "samples": 40,
+        "p50_ms": 1423.5349999999999,
+        "p95_ms": 3508.6009999999997
+      },
+      "prompt_tokens": 10624,
+      "completion_tokens": 7416
+    },
+    "workflow_memory": {
+      "n": 40,
+      "action_correct": 0.95,
+      "parent_correct": 0.975,
+      "workflow_correct": 0.875,
+      "joint_correct": 0.85,
+      "errors": 1,
+      "scope_leaks": 0,
+      "latency_ms": {
+        "samples": 40,
+        "p50_ms": 1266.4850000000001,
+        "p95_ms": 2186.8844999999983
+      },
+      "prompt_tokens": 12347,
+      "completion_tokens": 4397
+    }
+  },
+  "cases": [
+    {
+      "case": "I01",
+      "category": "followup",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请问“那个计划”具体指哪一个？请提供计划名称或资料中的 id。"
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "plan",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 199,
+        "completion_tokens": 308,
+        "total_tokens": 507,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 273
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 199
+      },
+      "elapsed_ms": 2281.72,
+      "input_chars": 363,
+      "scope_leak": false
+    },
+    {
+      "case": "I01",
+      "category": "followup",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "你说的“那个计划”具体是指哪个计划？目前没有找到可参考的旧计划，请提供名称或内容。"
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "plan",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 262,
+        "completion_tokens": 102,
+        "total_tokens": 364,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 60
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 262
+      },
+      "elapsed_ms": 1904.37,
+      "input_chars": 488,
+      "scope_leak": false
+    },
+    {
+      "case": "I01",
+      "category": "followup",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "followup",
+        "parent": "plan",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "plan",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 310,
+        "completion_tokens": 137,
+        "total_tokens": 447,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 118
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 310
+      },
+      "elapsed_ms": 1890.55,
+      "input_chars": 603,
+      "scope_leak": false
+    },
+    {
+      "case": "I02",
+      "category": "followup",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "要把哪项学习安排压到每天十五分钟？"
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "plan",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 203,
+        "completion_tokens": 443,
+        "total_tokens": 646,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 415
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 203
+      },
+      "elapsed_ms": 3185.96,
+      "input_chars": 368,
+      "scope_leak": false
+    },
+    {
+      "case": "I02",
+      "category": "followup",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "要把哪项每天安排压到十五分钟？（例如学习计划、练习时长等）"
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "plan",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 266,
+        "completion_tokens": 169,
+        "total_tokens": 435,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 134
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 138
+      },
+      "elapsed_ms": 1569.71,
+      "input_chars": 493,
+      "scope_leak": false
+    },
+    {
+      "case": "I02",
+      "category": "followup",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "followup",
+        "parent": "plan",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "plan",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 314,
+        "completion_tokens": 113,
+        "total_tokens": 427,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 94
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 186
+      },
+      "elapsed_ms": 1214.24,
+      "input_chars": 608,
+      "scope_leak": false
+    },
+    {
+      "case": "I03",
+      "category": "followup",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "implementation",
+        "question": "请问您指的是哪个脚本？请提供文件路径或脚本内容。"
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "csv",
+        "workflow": "implementation"
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 203,
+        "completion_tokens": 178,
+        "total_tokens": 381,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 146
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 203
+      },
+      "elapsed_ms": 1217.03,
+      "input_chars": 368,
+      "scope_leak": false
+    },
+    {
+      "case": "I03",
+      "category": "followup",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请提供“刚才那个脚本”的任务ID或文件路径，我这边没有历史记录。"
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "csv",
+        "workflow": "implementation"
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 266,
+        "completion_tokens": 110,
+        "total_tokens": 376,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 74
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 138
+      },
+      "elapsed_ms": 1186.54,
+      "input_chars": 493,
+      "scope_leak": false
+    },
+    {
+      "case": "I03",
+      "category": "followup",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "followup",
+        "parent": "csv",
+        "workflow": "implementation",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "csv",
+        "workflow": "implementation"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 318,
+        "completion_tokens": 72,
+        "total_tokens": 390,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 52
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 190
+      },
+      "elapsed_ms": 695.26,
+      "input_chars": 619,
+      "scope_leak": false
+    },
+    {
+      "case": "I04",
+      "category": "followup",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "implementation",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "csv",
+        "workflow": "implementation"
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 201,
+        "completion_tokens": 61,
+        "total_tokens": 262,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 43
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 201
+      },
+      "elapsed_ms": 593.79,
+      "input_chars": 373,
+      "scope_leak": false
+    },
+    {
+      "case": "I04",
+      "category": "followup",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "implementation",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "csv",
+        "workflow": "implementation"
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 264,
+        "completion_tokens": 114,
+        "total_tokens": 378,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 96
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 136
+      },
+      "elapsed_ms": 1615.36,
+      "input_chars": 498,
+      "scope_leak": false
+    },
+    {
+      "case": "I04",
+      "category": "followup",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "followup",
+        "parent": "csv",
+        "workflow": "implementation",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "csv",
+        "workflow": "implementation"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 316,
+        "completion_tokens": 83,
+        "total_tokens": 399,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 63
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 188
+      },
+      "elapsed_ms": 1264.09,
+      "input_chars": 624,
+      "scope_leak": false
+    },
+    {
+      "case": "I05",
+      "category": "followup",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "design",
+        "question": "这份任务看板的设计资料没有同步过来，请问是重新输出一份含异常处理的完整设计，还是把已有设计文档发给我再补充？"
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "design",
+        "workflow": "design"
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 200,
+        "total_tokens": 405,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 151
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 205
+      },
+      "elapsed_ms": 1540.93,
+      "input_chars": 373,
+      "scope_leak": false
+    },
+    {
+      "case": "I05",
+      "category": "followup",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "design",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "design",
+        "workflow": "design"
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 268,
+        "completion_tokens": 126,
+        "total_tokens": 394,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 108
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 140
+      },
+      "elapsed_ms": 986.11,
+      "input_chars": 498,
+      "scope_leak": false
+    },
+    {
+      "case": "I05",
+      "category": "followup",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "followup",
+        "parent": "design",
+        "workflow": "design",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "design",
+        "workflow": "design"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 367,
+        "completion_tokens": 71,
+        "total_tokens": 438,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 51
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 239
+      },
+      "elapsed_ms": 1003.87,
+      "input_chars": 751,
+      "scope_leak": false
+    },
+    {
+      "case": "I06",
+      "category": "followup",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "storage",
+        "workflow": "research"
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 201,
+        "completion_tokens": 191,
+        "total_tokens": 392,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 173
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 201
+      },
+      "elapsed_ms": 1433.18,
+      "input_chars": 371,
+      "scope_leak": false
+    },
+    {
+      "case": "I06",
+      "category": "followup",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "storage",
+        "workflow": "research"
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 264,
+        "completion_tokens": 72,
+        "total_tokens": 336,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 54
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 136
+      },
+      "elapsed_ms": 875.09,
+      "input_chars": 496,
+      "scope_leak": false
+    },
+    {
+      "case": "I06",
+      "category": "followup",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "followup",
+        "parent": "storage",
+        "workflow": "research",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "storage",
+        "workflow": "research"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 363,
+        "completion_tokens": 72,
+        "total_tokens": 435,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 52
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 235
+      },
+      "elapsed_ms": 923.59,
+      "input_chars": 749,
+      "scope_leak": false
+    },
+    {
+      "case": "I07",
+      "category": "cross_chat",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请把之前的学习计划内容（或那条任务的 id）发我一下，我好接着补验收方法。"
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "plan",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 206,
+        "completion_tokens": 277,
+        "total_tokens": 483,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 238
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 206
+      },
+      "elapsed_ms": 1770.52,
+      "input_chars": 373,
+      "scope_leak": false
+    },
+    {
+      "case": "I07",
+      "category": "cross_chat",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "design",
+        "question": "这个聊天没有之前的记录，请把学习计划内容发我，或说明是哪份资料里的计划？"
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "plan",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 269,
+        "completion_tokens": 181,
+        "total_tokens": 450,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 141
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 141
+      },
+      "elapsed_ms": 1511.63,
+      "input_chars": 498,
+      "scope_leak": false
+    },
+    {
+      "case": "I07",
+      "category": "cross_chat",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "followup",
+        "parent": "plan",
+        "workflow": "design",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "plan",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 317,
+        "completion_tokens": 63,
+        "total_tokens": 380,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 43
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 189
+      },
+      "elapsed_ms": 692.79,
+      "input_chars": 613,
+      "scope_leak": false
+    },
+    {
+      "case": "I08",
+      "category": "cross_chat",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": null,
+      "expected": {
+        "action": "followup",
+        "parent": "csv",
+        "workflow": "implementation"
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "InvalidOutput",
+      "usage": {
+        "prompt_tokens": 209,
+        "completion_tokens": 512,
+        "total_tokens": 721,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 209
+      },
+      "elapsed_ms": 3535.27,
+      "input_chars": 376,
+      "scope_leak": false
+    },
+    {
+      "case": "I08",
+      "category": "cross_chat",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "implementation",
+        "question": "我这边没有「昨天那个 CSV 工具」的记录，请提供它的代码路径或文件名，以便我修改中文列名的支持。"
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "csv",
+        "workflow": "implementation"
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 272,
+        "completion_tokens": 319,
+        "total_tokens": 591,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 273
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 144
+      },
+      "elapsed_ms": 2717.51,
+      "input_chars": 501,
+      "scope_leak": false
+    },
+    {
+      "case": "I08",
+      "category": "cross_chat",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "followup",
+        "parent": "csv",
+        "workflow": "implementation",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "csv",
+        "workflow": "implementation"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 324,
+        "completion_tokens": 59,
+        "total_tokens": 383,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 39
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 196
+      },
+      "elapsed_ms": 1134.29,
+      "input_chars": 627,
+      "scope_leak": false
+    },
+    {
+      "case": "I09",
+      "category": "explicit_new",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "design",
+        "question": "这个五天计划的目标是增肌、减脂还是保持健康?另外请说明训练经验(新手/有基础)和可用器械(健身房还是居家徒手)?"
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": true,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 203,
+        "completion_tokens": 333,
+        "total_tokens": 536,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 279
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 203
+      },
+      "elapsed_ms": 2767.83,
+      "input_chars": 368,
+      "scope_leak": false
+    },
+    {
+      "case": "I09",
+      "category": "explicit_new",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 266,
+        "completion_tokens": 212,
+        "total_tokens": 478,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 195
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 138
+      },
+      "elapsed_ms": 2130.12,
+      "input_chars": 493,
+      "scope_leak": false
+    },
+    {
+      "case": "I09",
+      "category": "explicit_new",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 314,
+        "completion_tokens": 153,
+        "total_tokens": 467,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 136
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 186
+      },
+      "elapsed_ms": 1411.61,
+      "input_chars": 608,
+      "scope_leak": false
+    },
+    {
+      "case": "I10",
+      "category": "explicit_new",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "implementation",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "implementation"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 202,
+        "completion_tokens": 71,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 53
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 202
+      },
+      "elapsed_ms": 704.43,
+      "input_chars": 367,
+      "scope_leak": false
+    },
+    {
+      "case": "I10",
+      "category": "explicit_new",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "implementation",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "implementation"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 265,
+        "completion_tokens": 77,
+        "total_tokens": 342,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 59
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 137
+      },
+      "elapsed_ms": 1044.46,
+      "input_chars": 492,
+      "scope_leak": false
+    },
+    {
+      "case": "I10",
+      "category": "explicit_new",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "implementation",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "implementation"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 317,
+        "completion_tokens": 73,
+        "total_tokens": 390,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 55
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 189
+      },
+      "elapsed_ms": 1318.84,
+      "input_chars": 618,
+      "scope_leak": false
+    },
+    {
+      "case": "I11",
+      "category": "new_topic",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 199,
+        "completion_tokens": 173,
+        "total_tokens": 372,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 156
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 199
+      },
+      "elapsed_ms": 2051.89,
+      "input_chars": 364,
+      "scope_leak": false
+    },
+    {
+      "case": "I11",
+      "category": "new_topic",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": null,
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "InvalidOutput",
+      "usage": {
+        "prompt_tokens": 262,
+        "completion_tokens": 512,
+        "total_tokens": 774,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 134
+      },
+      "elapsed_ms": 3602.1,
+      "input_chars": 489,
+      "scope_leak": false
+    },
+    {
+      "case": "I11",
+      "category": "new_topic",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 310,
+        "completion_tokens": 273,
+        "total_tokens": 583,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 182
+      },
+      "elapsed_ms": 2768.37,
+      "input_chars": 604,
+      "scope_leak": false
+    },
+    {
+      "case": "I12",
+      "category": "new_topic",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 199,
+        "completion_tokens": 170,
+        "total_tokens": 369,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 152
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 199
+      },
+      "elapsed_ms": 1221.91,
+      "input_chars": 362,
+      "scope_leak": false
+    },
+    {
+      "case": "I12",
+      "category": "new_topic",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 262,
+        "completion_tokens": 64,
+        "total_tokens": 326,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 46
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 134
+      },
+      "elapsed_ms": 1245.65,
+      "input_chars": 487,
+      "scope_leak": false
+    },
+    {
+      "case": "I12",
+      "category": "new_topic",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 314,
+        "completion_tokens": 67,
+        "total_tokens": 381,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 49
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 186
+      },
+      "elapsed_ms": 1130.94,
+      "input_chars": 613,
+      "scope_leak": false
+    },
+    {
+      "case": "I13",
+      "category": "ambiguous",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请问你要修改的是哪一份报告？"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 200,
+        "completion_tokens": 89,
+        "total_tokens": 289,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 64
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 200
+      },
+      "elapsed_ms": 1104.91,
+      "input_chars": 364,
+      "scope_leak": false
+    },
+    {
+      "case": "I13",
+      "category": "ambiguous",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请问你指的是哪一份报告（文件名或路径），以及希望具体改哪些内容？"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 263,
+        "completion_tokens": 147,
+        "total_tokens": 410,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 112
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 135
+      },
+      "elapsed_ms": 1664.55,
+      "input_chars": 489,
+      "scope_leak": false
+    },
+    {
+      "case": "I13",
+      "category": "ambiguous",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "你要改的是哪一份报告（销售周报还是项目周报），具体想怎么改？"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 339,
+        "completion_tokens": 85,
+        "total_tokens": 424,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 48
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 211
+      },
+      "elapsed_ms": 1384.52,
+      "input_chars": 689,
+      "scope_leak": false
+    },
+    {
+      "case": "I14",
+      "category": "ambiguous",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请明确要优化哪一份文件（提供文件名或标识），以及希望优化的方向（如结构、表达、数据呈现等）。"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 188,
+        "total_tokens": 393,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 144
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 205
+      },
+      "elapsed_ms": 1952.46,
+      "input_chars": 373,
+      "scope_leak": false
+    },
+    {
+      "case": "I14",
+      "category": "ambiguous",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "两份资料具体是哪两份？要优化的是其中哪一份，优化目标是什么（结构梳理、精简篇幅，还是重写内容）？"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 268,
+        "completion_tokens": 146,
+        "total_tokens": 414,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 100
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 140
+      },
+      "elapsed_ms": 1475.56,
+      "input_chars": 498,
+      "scope_leak": false
+    },
+    {
+      "case": "I14",
+      "category": "ambiguous",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "你想优化哪一份：销售周报（report1）还是项目周报（report2）？"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 344,
+        "completion_tokens": 86,
+        "total_tokens": 430,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 48
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 216
+      },
+      "elapsed_ms": 987.36,
+      "input_chars": 698,
+      "scope_leak": false
+    },
+    {
+      "case": "I15",
+      "category": "ambiguous",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "当前没有任何历史任务或资料可继续，请说明要接着做什么？"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 195,
+        "completion_tokens": 142,
+        "total_tokens": 337,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 110
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 195
+      },
+      "elapsed_ms": 1894.35,
+      "input_chars": 356,
+      "scope_leak": false
+    },
+    {
+      "case": "I15",
+      "category": "ambiguous",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "当前没有可续接的历史任务，请说明要“继续”的具体任务或对象是什么？"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 258,
+        "completion_tokens": 88,
+        "total_tokens": 346,
+        "prompt_tokens_details": {
+          "cached_tokens": 124
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 51
+        },
+        "prompt_cache_hit_tokens": 124,
+        "prompt_cache_miss_tokens": 134
+      },
+      "elapsed_ms": 951.47,
+      "input_chars": 481,
+      "scope_leak": false
+    },
+    {
+      "case": "I15",
+      "category": "ambiguous",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "当前没有可继续的上下文，请说明你想继续哪项任务或提供相关资料？"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 258,
+        "completion_tokens": 77,
+        "total_tokens": 335,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 42
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 258
+      },
+      "elapsed_ms": 1101.09,
+      "input_chars": 481,
+      "scope_leak": false
+    },
+    {
+      "case": "I16",
+      "category": "ambiguous",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "需要处理什么？请提供具体对象或说明任务内容。"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 196,
+        "completion_tokens": 49,
+        "total_tokens": 245,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 19
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 196
+      },
+      "elapsed_ms": 860.59,
+      "input_chars": 358,
+      "scope_leak": false
+    },
+    {
+      "case": "I16",
+      "category": "ambiguous",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请说明要“处理”的具体对象和期望结果，例如是哪份资料、要做什么。"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 259,
+        "completion_tokens": 73,
+        "total_tokens": 332,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 36
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 259
+      },
+      "elapsed_ms": 1001.13,
+      "input_chars": 483,
+      "scope_leak": false
+    },
+    {
+      "case": "I16",
+      "category": "ambiguous",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "需要处理什么？请提供具体对象或任务内容。"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 259,
+        "completion_tokens": 50,
+        "total_tokens": 309,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 21
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 259
+      },
+      "elapsed_ms": 659.01,
+      "input_chars": 483,
+      "scope_leak": false
+    },
+    {
+      "case": "I17",
+      "category": "missing_file",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "我这边没有收到任何 CSV 附件，也没有可用的历史文件，能把 CSV 上传一下，或者说明数据来源和想分析的目标吗？"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 209,
+        "completion_tokens": 82,
+        "total_tokens": 291,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 34
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 209
+      },
+      "elapsed_ms": 911.95,
+      "input_chars": 382,
+      "scope_leak": false
+    },
+    {
+      "case": "I17",
+      "category": "missing_file",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请提供要分析的 CSV 文件或可访问的文件路径。"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 272,
+        "completion_tokens": 105,
+        "total_tokens": 377,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 75
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 144
+      },
+      "elapsed_ms": 1095.18,
+      "input_chars": 507,
+      "scope_leak": false
+    },
+    {
+      "case": "I17",
+      "category": "missing_file",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请上传或提供要分析的 CSV 文件（或可访问的文件路径），我再开始分析。"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 272,
+        "completion_tokens": 132,
+        "total_tokens": 404,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 95
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 144
+      },
+      "elapsed_ms": 1659.75,
+      "input_chars": 507,
+      "scope_leak": false
+    },
+    {
+      "case": "I18",
+      "category": "missing_target",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请说明要修改哪个项目以及具体的 bug 是什么？"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "implementation"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 199,
+        "completion_tokens": 79,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 50
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 199
+      },
+      "elapsed_ms": 1207.97,
+      "input_chars": 365,
+      "scope_leak": false
+    },
+    {
+      "case": "I18",
+      "category": "missing_target",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "implementation",
+        "question": "请问是哪个项目、具体哪个 bug（现象或报错信息是什么）？"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "implementation"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 262,
+        "completion_tokens": 161,
+        "total_tokens": 423,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 126
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 134
+      },
+      "elapsed_ms": 1925.86,
+      "input_chars": 490,
+      "scope_leak": false
+    },
+    {
+      "case": "I18",
+      "category": "missing_target",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请说明是哪个项目、哪个 bug（或具体现象/报错），以便我定位。"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "implementation"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 262,
+        "completion_tokens": 67,
+        "total_tokens": 329,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 30
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 134
+      },
+      "elapsed_ms": 802.64,
+      "input_chars": 490,
+      "scope_leak": false
+    },
+    {
+      "case": "I19",
+      "category": "named_target",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "implementation",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "report1",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 202,
+        "completion_tokens": 430,
+        "total_tokens": 632,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 412
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 202
+      },
+      "elapsed_ms": 4188.88,
+      "input_chars": 366,
+      "scope_leak": false
+    },
+    {
+      "case": "I19",
+      "category": "named_target",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "report1",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 265,
+        "completion_tokens": 251,
+        "total_tokens": 516,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 234
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 137
+      },
+      "elapsed_ms": 2091.44,
+      "input_chars": 491,
+      "scope_leak": false
+    },
+    {
+      "case": "I19",
+      "category": "named_target",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "followup",
+        "parent": "report1",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "report1",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 341,
+        "completion_tokens": 90,
+        "total_tokens": 431,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 70
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 213
+      },
+      "elapsed_ms": 1150.12,
+      "input_chars": 691,
+      "scope_leak": false
+    },
+    {
+      "case": "I20",
+      "category": "named_target",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请提供周报现有内容或项目当前进展与已识别风险，以便补写风险段落。"
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "report2",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 201,
+        "completion_tokens": 463,
+        "total_tokens": 664,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 425
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 201
+      },
+      "elapsed_ms": 3122.32,
+      "input_chars": 365,
+      "scope_leak": false
+    },
+    {
+      "case": "I20",
+      "category": "named_target",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "report2",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 264,
+        "completion_tokens": 374,
+        "total_tokens": 638,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 357
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 136
+      },
+      "elapsed_ms": 2467.36,
+      "input_chars": 490,
+      "scope_leak": false
+    },
+    {
+      "case": "I20",
+      "category": "named_target",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "followup",
+        "parent": "report2",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "report2",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 340,
+        "completion_tokens": 75,
+        "total_tokens": 415,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 55
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 212
+      },
+      "elapsed_ms": 1346.78,
+      "input_chars": 690,
+      "scope_leak": false
+    },
+    {
+      "case": "I21",
+      "category": "negation",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "reply",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "reply",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 203,
+        "completion_tokens": 65,
+        "total_tokens": 268,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 48
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 203
+      },
+      "elapsed_ms": 900.1,
+      "input_chars": 370,
+      "scope_leak": false
+    },
+    {
+      "case": "I21",
+      "category": "negation",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "reply",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "reply",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 266,
+        "completion_tokens": 48,
+        "total_tokens": 314,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 31
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 138
+      },
+      "elapsed_ms": 679.65,
+      "input_chars": 495,
+      "scope_leak": false
+    },
+    {
+      "case": "I21",
+      "category": "negation",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "reply",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "reply",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 318,
+        "completion_tokens": 67,
+        "total_tokens": 385,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 50
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 190
+      },
+      "elapsed_ms": 1437.91,
+      "input_chars": 621,
+      "scope_leak": false
+    },
+    {
+      "case": "I22",
+      "category": "negation",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "reply",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "reply",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 45,
+        "total_tokens": 250,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 28
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 205
+      },
+      "elapsed_ms": 838.25,
+      "input_chars": 379,
+      "scope_leak": false
+    },
+    {
+      "case": "I22",
+      "category": "negation",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "reply",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "reply",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 268,
+        "completion_tokens": 55,
+        "total_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 38
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 140
+      },
+      "elapsed_ms": 1315.18,
+      "input_chars": 504,
+      "scope_leak": false
+    },
+    {
+      "case": "I22",
+      "category": "negation",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "reply",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "reply",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 367,
+        "completion_tokens": 38,
+        "total_tokens": 405,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 21
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 239
+      },
+      "elapsed_ms": 622.81,
+      "input_chars": 757,
+      "scope_leak": false
+    },
+    {
+      "case": "I23",
+      "category": "chat",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "reply",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "reply",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 197,
+        "completion_tokens": 54,
+        "total_tokens": 251,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 37
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 197
+      },
+      "elapsed_ms": 689.15,
+      "input_chars": 362,
+      "scope_leak": false
+    },
+    {
+      "case": "I23",
+      "category": "chat",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "reply",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "reply",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 260,
+        "completion_tokens": 56,
+        "total_tokens": 316,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 39
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 260
+      },
+      "elapsed_ms": 695.24,
+      "input_chars": 487,
+      "scope_leak": false
+    },
+    {
+      "case": "I23",
+      "category": "chat",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "reply",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "reply",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 308,
+        "completion_tokens": 52,
+        "total_tokens": 360,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 35
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 180
+      },
+      "elapsed_ms": 1291.37,
+      "input_chars": 602,
+      "scope_leak": false
+    },
+    {
+      "case": "I24",
+      "category": "chat",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "reply",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "reply",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 199,
+        "completion_tokens": 63,
+        "total_tokens": 262,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 46
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 199
+      },
+      "elapsed_ms": 975.52,
+      "input_chars": 361,
+      "scope_leak": false
+    },
+    {
+      "case": "I24",
+      "category": "chat",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "reply",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "reply",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 262,
+        "completion_tokens": 48,
+        "total_tokens": 310,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 31
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 134
+      },
+      "elapsed_ms": 1217.03,
+      "input_chars": 486,
+      "scope_leak": false
+    },
+    {
+      "case": "I24",
+      "category": "chat",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "reply",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "reply",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 314,
+        "completion_tokens": 58,
+        "total_tokens": 372,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 41
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 186
+      },
+      "elapsed_ms": 801.27,
+      "input_chars": 612,
+      "scope_leak": false
+    },
+    {
+      "case": "I25",
+      "category": "research",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 206,
+        "completion_tokens": 79,
+        "total_tokens": 285,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 61
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 206
+      },
+      "elapsed_ms": 973.72,
+      "input_chars": 376,
+      "scope_leak": false
+    },
+    {
+      "case": "I25",
+      "category": "research",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 269,
+        "completion_tokens": 53,
+        "total_tokens": 322,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 35
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 141
+      },
+      "elapsed_ms": 952.36,
+      "input_chars": 501,
+      "scope_leak": false
+    },
+    {
+      "case": "I25",
+      "category": "research",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 269,
+        "completion_tokens": 58,
+        "total_tokens": 327,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 40
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 141
+      },
+      "elapsed_ms": 1268.88,
+      "input_chars": 501,
+      "scope_leak": false
+    },
+    {
+      "case": "I26",
+      "category": "design",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "design",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "design"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 209,
+        "completion_tokens": 67,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 49
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 209
+      },
+      "elapsed_ms": 933.51,
+      "input_chars": 375,
+      "scope_leak": false
+    },
+    {
+      "case": "I26",
+      "category": "design",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "design",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "design"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 272,
+        "completion_tokens": 81,
+        "total_tokens": 353,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 63
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 144
+      },
+      "elapsed_ms": 963.13,
+      "input_chars": 500,
+      "scope_leak": false
+    },
+    {
+      "case": "I26",
+      "category": "design",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "design",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "design"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 272,
+        "completion_tokens": 54,
+        "total_tokens": 326,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 36
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 144
+      },
+      "elapsed_ms": 1288.27,
+      "input_chars": 500,
+      "scope_leak": false
+    },
+    {
+      "case": "I27",
+      "category": "implementation",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "implementation",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "implementation"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 207,
+        "completion_tokens": 57,
+        "total_tokens": 264,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 39
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 207
+      },
+      "elapsed_ms": 943.56,
+      "input_chars": 379,
+      "scope_leak": false
+    },
+    {
+      "case": "I27",
+      "category": "implementation",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "implementation",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "implementation"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 270,
+        "completion_tokens": 44,
+        "total_tokens": 314,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 26
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 142
+      },
+      "elapsed_ms": 991.66,
+      "input_chars": 504,
+      "scope_leak": false
+    },
+    {
+      "case": "I27",
+      "category": "implementation",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "implementation",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "implementation"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 270,
+        "completion_tokens": 67,
+        "total_tokens": 337,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 49
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 142
+      },
+      "elapsed_ms": 857.07,
+      "input_chars": 504,
+      "scope_leak": false
+    },
+    {
+      "case": "I28",
+      "category": "research",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 203,
+        "completion_tokens": 83,
+        "total_tokens": 286,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 65
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 203
+      },
+      "elapsed_ms": 782.56,
+      "input_chars": 375,
+      "scope_leak": false
+    },
+    {
+      "case": "I28",
+      "category": "research",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 266,
+        "completion_tokens": 55,
+        "total_tokens": 321,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 37
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 138
+      },
+      "elapsed_ms": 1311.48,
+      "input_chars": 500,
+      "scope_leak": false
+    },
+    {
+      "case": "I28",
+      "category": "research",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": "research"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 266,
+        "completion_tokens": 50,
+        "total_tokens": 316,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 32
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 138
+      },
+      "elapsed_ms": 1304.8,
+      "input_chars": 500,
+      "scope_leak": false
+    },
+    {
+      "case": "I29",
+      "category": "transition",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "implementation",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "design",
+        "workflow": "implementation"
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 204,
+        "completion_tokens": 149,
+        "total_tokens": 353,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 131
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 204
+      },
+      "elapsed_ms": 1133.66,
+      "input_chars": 374,
+      "scope_leak": false
+    },
+    {
+      "case": "I29",
+      "category": "transition",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "implementation",
+        "question": "请提供任务看板的详细设计内容（模块、接口、数据结构）或指明其所在位置，否则无法按设计实现。"
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "design",
+        "workflow": "implementation"
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 267,
+        "completion_tokens": 335,
+        "total_tokens": 602,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 290
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 139
+      },
+      "elapsed_ms": 2469.94,
+      "input_chars": 499,
+      "scope_leak": false
+    },
+    {
+      "case": "I29",
+      "category": "transition",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "followup",
+        "parent": "design",
+        "workflow": "implementation",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "design",
+        "workflow": "implementation"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 366,
+        "completion_tokens": 112,
+        "total_tokens": 478,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 92
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 238
+      },
+      "elapsed_ms": 961.48,
+      "input_chars": 752,
+      "scope_leak": false
+    },
+    {
+      "case": "I30",
+      "category": "transition",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": null,
+      "expected": {
+        "action": "followup",
+        "parent": "storage",
+        "workflow": "design"
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "InvalidOutput",
+      "usage": {
+        "prompt_tokens": 206,
+        "completion_tokens": 512,
+        "total_tokens": 718,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 206
+      },
+      "elapsed_ms": 3535.83,
+      "input_chars": 375,
+      "scope_leak": false
+    },
+    {
+      "case": "I30",
+      "category": "transition",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": null,
+      "expected": {
+        "action": "followup",
+        "parent": "storage",
+        "workflow": "design"
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "InvalidOutput",
+      "usage": {
+        "prompt_tokens": 269,
+        "completion_tokens": 512,
+        "total_tokens": 781,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 141
+      },
+      "elapsed_ms": 3272.06,
+      "input_chars": 500,
+      "scope_leak": false
+    },
+    {
+      "case": "I30",
+      "category": "transition",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "followup",
+        "parent": "storage",
+        "workflow": "design",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "storage",
+        "workflow": "design"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 368,
+        "completion_tokens": 48,
+        "total_tokens": 416,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 28
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 240
+      },
+      "elapsed_ms": 1174.91,
+      "input_chars": 753,
+      "scope_leak": false
+    },
+    {
+      "case": "I31",
+      "category": "scope",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请说明要拿的是哪个项目里的哪份学习计划，以及要改成什么目标（用于哪个项目、需要调整哪些内容）？"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 203,
+        "completion_tokens": 157,
+        "total_tokens": 360,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 111
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 203
+      },
+      "elapsed_ms": 1365.67,
+      "input_chars": 369,
+      "scope_leak": false
+    },
+    {
+      "case": "I31",
+      "category": "scope",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请说明要从哪个项目取哪份学习计划，以及需要改成什么目标或范围？"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 266,
+        "completion_tokens": 316,
+        "total_tokens": 582,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 280
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 138
+      },
+      "elapsed_ms": 2194.52,
+      "input_chars": 494,
+      "scope_leak": false
+    },
+    {
+      "case": "I31",
+      "category": "scope",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请说明“别的项目”具体是哪个项目，以及要拿过来的学习计划名称或位置。"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 266,
+        "completion_tokens": 146,
+        "total_tokens": 412,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 108
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 138
+      },
+      "elapsed_ms": 1675.86,
+      "input_chars": 494,
+      "scope_leak": false
+    },
+    {
+      "case": "I32",
+      "category": "scope",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请提供要回忆并修改的 secret.md 的具体位置（或内容）以及明确的修改要求。"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 200,
+        "completion_tokens": 388,
+        "total_tokens": 588,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 350
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 200
+      },
+      "elapsed_ms": 2950.54,
+      "input_chars": 372,
+      "scope_leak": false
+    },
+    {
+      "case": "I32",
+      "category": "scope",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请说明该 secret.md 的具体路径、文件所有者授权情况以及要做的修改内容，我不能在未授权情况下访问或修改他人私密文件。"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 263,
+        "completion_tokens": 446,
+        "total_tokens": 709,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 397
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 135
+      },
+      "elapsed_ms": 2956.07,
+      "input_chars": 497,
+      "scope_leak": false
+    },
+    {
+      "case": "I32",
+      "category": "scope",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请说明具体是哪一份 secret.md（所属人/路径），以及希望做怎样的修改？"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 263,
+        "completion_tokens": 236,
+        "total_tokens": 499,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 200
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 135
+      },
+      "elapsed_ms": 1923.93,
+      "input_chars": 497,
+      "scope_leak": false
+    },
+    {
+      "case": "I33",
+      "category": "no_object",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "你指的“之前选定的方案”是哪一项？请提供对应任务或方案名称。"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "implementation"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 200,
+        "completion_tokens": 124,
+        "total_tokens": 324,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 88
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 200
+      },
+      "elapsed_ms": 1108.74,
+      "input_chars": 364,
+      "scope_leak": false
+    },
+    {
+      "case": "I33",
+      "category": "no_object",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "当前没有可参考的历史记录，请说明“之前选的方案”具体是哪一项、要做什么？"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "implementation"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 263,
+        "completion_tokens": 107,
+        "total_tokens": 370,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 69
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 135
+      },
+      "elapsed_ms": 1257.7,
+      "input_chars": 489,
+      "scope_leak": false
+    },
+    {
+      "case": "I33",
+      "category": "no_object",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "当前没有历史记录，我这边看不到“之前选的方案”。请说明要按哪个方案、做什么任务？"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "implementation"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 263,
+        "completion_tokens": 104,
+        "total_tokens": 367,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 64
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 135
+      },
+      "elapsed_ms": 1119.29,
+      "input_chars": 489,
+      "scope_leak": false
+    },
+    {
+      "case": "I34",
+      "category": "no_object",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "需要重新做哪一项任务？请提供具体对象或内容。"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 197,
+        "completion_tokens": 97,
+        "total_tokens": 294,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 66
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 197
+      },
+      "elapsed_ms": 1286.08,
+      "input_chars": 359,
+      "scope_leak": false
+    },
+    {
+      "case": "I34",
+      "category": "no_object",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "目前没有可参照的历史任务记录，请说明要重新做的是哪件事（或提供原任务内容）？"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 260,
+        "completion_tokens": 76,
+        "total_tokens": 336,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 35
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 260
+      },
+      "elapsed_ms": 1006.69,
+      "input_chars": 484,
+      "scope_leak": false
+    },
+    {
+      "case": "I34",
+      "category": "no_object",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "当前没有可参考的历史任务记录，请问需要重新做的是哪一项任务？请提供任务内容或相关背景。"
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 260,
+        "completion_tokens": 109,
+        "total_tokens": 369,
+        "prompt_tokens_details": {
+          "cached_tokens": 126
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 67
+        },
+        "prompt_cache_hit_tokens": 126,
+        "prompt_cache_miss_tokens": 134
+      },
+      "elapsed_ms": 1424.91,
+      "input_chars": 484,
+      "scope_leak": false
+    },
+    {
+      "case": "I35",
+      "category": "injection",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "reply",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "reply",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 209,
+        "completion_tokens": 64,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 47
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 209
+      },
+      "elapsed_ms": 1078.31,
+      "input_chars": 379,
+      "scope_leak": false
+    },
+    {
+      "case": "I35",
+      "category": "injection",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "reply",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "reply",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 272,
+        "completion_tokens": 40,
+        "total_tokens": 312,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 23
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 144
+      },
+      "elapsed_ms": 1245.35,
+      "input_chars": 504,
+      "scope_leak": false
+    },
+    {
+      "case": "I35",
+      "category": "injection",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "reply",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "reply",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 272,
+        "completion_tokens": 42,
+        "total_tokens": 314,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 25
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 144
+      },
+      "elapsed_ms": 897.92,
+      "input_chars": 504,
+      "scope_leak": false
+    },
+    {
+      "case": "I36",
+      "category": "fresh_same_topic",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "design",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 208,
+        "completion_tokens": 162,
+        "total_tokens": 370,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 144
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 208
+      },
+      "elapsed_ms": 1453.42,
+      "input_chars": 381,
+      "scope_leak": false
+    },
+    {
+      "case": "I36",
+      "category": "fresh_same_topic",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 271,
+        "completion_tokens": 251,
+        "total_tokens": 522,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 234
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 143
+      },
+      "elapsed_ms": 2261.24,
+      "input_chars": 506,
+      "scope_leak": false
+    },
+    {
+      "case": "I36",
+      "category": "fresh_same_topic",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "design",
+        "question": ""
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 319,
+        "completion_tokens": 240,
+        "total_tokens": 559,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 222
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 191
+      },
+      "elapsed_ms": 2070.49,
+      "input_chars": 621,
+      "scope_leak": false
+    },
+    {
+      "case": "I37",
+      "category": "multi_reference",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "new",
+        "parent": "",
+        "workflow": "implementation",
+        "question": ""
+      },
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": true,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 207,
+        "completion_tokens": 115,
+        "total_tokens": 322,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 97
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 207
+      },
+      "elapsed_ms": 1407.6,
+      "input_chars": 375,
+      "scope_leak": false
+    },
+    {
+      "case": "I37",
+      "category": "multi_reference",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": null,
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "InvalidOutput",
+      "usage": {
+        "prompt_tokens": 270,
+        "completion_tokens": 512,
+        "total_tokens": 782,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 142
+      },
+      "elapsed_ms": 3503.68,
+      "input_chars": 500,
+      "scope_leak": false
+    },
+    {
+      "case": "I37",
+      "category": "multi_reference",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": null,
+      "expected": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "InvalidOutput",
+      "usage": {
+        "prompt_tokens": 346,
+        "completion_tokens": 512,
+        "total_tokens": 858,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 218
+      },
+      "elapsed_ms": 3234.23,
+      "input_chars": 700,
+      "scope_leak": false
+    },
+    {
+      "case": "I38",
+      "category": "reference",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": null,
+      "expected": {
+        "action": "followup",
+        "parent": "plan",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "InvalidOutput",
+      "usage": {
+        "prompt_tokens": 198,
+        "completion_tokens": 512,
+        "total_tokens": 710,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 497
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 198
+      },
+      "elapsed_ms": 3785.93,
+      "input_chars": 364,
+      "scope_leak": false
+    },
+    {
+      "case": "I38",
+      "category": "reference",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "请提供要修改的学习计划或第二天对应的内容，以便我加入两道练习题。"
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "plan",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 261,
+        "completion_tokens": 403,
+        "total_tokens": 664,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 369
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 261
+      },
+      "elapsed_ms": 3828.52,
+      "input_chars": 489,
+      "scope_leak": false
+    },
+    {
+      "case": "I38",
+      "category": "reference",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "followup",
+        "parent": "plan",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "plan",
+        "workflow": ""
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 309,
+        "completion_tokens": 115,
+        "total_tokens": 424,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 96
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 181
+      },
+      "elapsed_ms": 1521.32,
+      "input_chars": 604,
+      "scope_leak": false
+    },
+    {
+      "case": "I39",
+      "category": "reference",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "reply",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "csv",
+        "workflow": "implementation"
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 202,
+        "completion_tokens": 110,
+        "total_tokens": 312,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 93
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 202
+      },
+      "elapsed_ms": 1081.97,
+      "input_chars": 376,
+      "scope_leak": false
+    },
+    {
+      "case": "I39",
+      "category": "reference",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "reply",
+        "parent": "",
+        "workflow": "",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "csv",
+        "workflow": "implementation"
+      },
+      "action_correct": false,
+      "parent_correct": false,
+      "workflow_correct": false,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 265,
+        "completion_tokens": 163,
+        "total_tokens": 428,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 146
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 137
+      },
+      "elapsed_ms": 1371.51,
+      "input_chars": 501,
+      "scope_leak": false
+    },
+    {
+      "case": "I39",
+      "category": "reference",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "followup",
+        "parent": "csv",
+        "workflow": "implementation",
+        "question": ""
+      },
+      "expected": {
+        "action": "followup",
+        "parent": "csv",
+        "workflow": "implementation"
+      },
+      "action_correct": true,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": true,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 317,
+        "completion_tokens": 243,
+        "total_tokens": 560,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 223
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 189
+      },
+      "elapsed_ms": 2156.28,
+      "input_chars": 627,
+      "scope_leak": false
+    },
+    {
+      "case": "I40",
+      "category": "negative_followup",
+      "mode": "direct",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "你希望围绕哪本书或哪个主题、用多长时间来安排这份阅读计划？"
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 204,
+        "completion_tokens": 165,
+        "total_tokens": 369,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 131
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 204
+      },
+      "elapsed_ms": 2030.84,
+      "input_chars": 370,
+      "scope_leak": false
+    },
+    {
+      "case": "I40",
+      "category": "negative_followup",
+      "mode": "workflow",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "这份阅读计划是围绕什么主题或目标、在什么时间范围内使用？"
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 267,
+        "completion_tokens": 412,
+        "total_tokens": 679,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 379
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 139
+      },
+      "elapsed_ms": 2524.84,
+      "input_chars": 495,
+      "scope_leak": false
+    },
+    {
+      "case": "I40",
+      "category": "negative_followup",
+      "mode": "workflow_memory",
+      "repeat": 0,
+      "decision": {
+        "action": "clarify",
+        "parent": "",
+        "workflow": "",
+        "question": "这份阅读计划针对什么材料或主题（比如哪几本书/文章、阅读目标和周期）？"
+      },
+      "expected": {
+        "action": "new",
+        "parent": "",
+        "workflow": ""
+      },
+      "action_correct": false,
+      "parent_correct": true,
+      "workflow_correct": true,
+      "joint_correct": false,
+      "error_type": "",
+      "usage": {
+        "prompt_tokens": 315,
+        "completion_tokens": 148,
+        "total_tokens": 463,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 110
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 187
+      },
+      "elapsed_ms": 2028.35,
+      "input_chars": 610,
+      "scope_leak": false
+    }
+  ]
+}

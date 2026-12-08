@@ -1,0 +1,4618 @@
+{
+  "synthetic": true,
+  "version": "2",
+  "model": "deepseek-flash",
+  "dataset_sha256": "72033d60179368733dfe7244447916aed33c35fd205eef076ddbedf8fe041709",
+  "new_model_calls": 121,
+  "real_account_writes": 0,
+  "limitations": [
+    "Exact spans prove text presence, not semantic entailment.",
+    "String heuristics are not human evaluation.",
+    "Existing retrieval corpus plus hand-authored synthetic edge cases; small correlated sample.",
+    "v1 has known ambiguous labels; v2 is a revised regression fixture, not independent holdout."
+  ],
+  "summary": {
+    "freeform": {
+      "cases": 60,
+      "validated_output": {
+        "success": 60,
+        "total": 60,
+        "rate": 1.0,
+        "wilson_95": [
+          0.9398260695220669,
+          0.9999999999999999
+        ]
+      },
+      "semantic_heuristic": {
+        "success": 58,
+        "total": 60,
+        "rate": 0.9666666666666667,
+        "wilson_95": [
+          0.8863601247107462,
+          0.9908108735098498
+        ]
+      },
+      "unknown_abstention": {
+        "success": 22,
+        "total": 22,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8513404742740388,
+          1
+        ]
+      }
+    },
+    "extractive": {
+      "cases": 60,
+      "validated_output": {
+        "success": 60,
+        "total": 60,
+        "rate": 1.0,
+        "wilson_95": [
+          0.9398260695220669,
+          0.9999999999999999
+        ]
+      },
+      "semantic_heuristic": {
+        "success": 52,
+        "total": 60,
+        "rate": 0.8666666666666667,
+        "wilson_95": [
+          0.7583460540992789,
+          0.9308597302169036
+        ]
+      },
+      "unknown_abstention": {
+        "success": 22,
+        "total": 22,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8513404742740388,
+          1
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "story-20-q3",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "乌龙茶",
+        "source_ids": [
+          "story-20-preference"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"乌龙茶\",\"source_ids\":[\"story-20-preference\"]}",
+          "usage": {
+            "prompt_tokens": 544,
+            "completion_tokens": 87,
+            "total_tokens": 631,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 69
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 160
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 722.9124999721535
+    },
+    {
+      "case": "story-20-q1",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "阿梨20赢得底池380筹码。",
+        "source_ids": [
+          "story-20-game"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"阿梨20赢得底池380筹码。\",\"source_ids\":[\"story-20-game\"]}",
+          "usage": {
+            "prompt_tokens": 644,
+            "completion_tokens": 80,
+            "total_tokens": 724,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 56
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 516
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 876.9694000366144
+    },
+    {
+      "case": "story-20-q0",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "我弃牌了。",
+        "source_ids": [
+          "story-20-game"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"我弃牌了。\",\"source_ids\":[\"story-20-game\"]}",
+          "usage": {
+            "prompt_tokens": 645,
+            "completion_tokens": 129,
+            "total_tokens": 774,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 109
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 517
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1028.9802000042982
+    },
+    {
+      "case": "story-20-q2",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "没换，刷新网页后恢复的是原答案。",
+        "source_ids": [
+          "story-20-number"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"没换，刷新网页后恢复的是原答案。\",\"source_ids\":[\"story-20-number\"]}",
+          "usage": {
+            "prompt_tokens": 578,
+            "completion_tokens": 134,
+            "total_tokens": 712,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 108
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 450
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1019.2637000000104
+    },
+    {
+      "case": "story-20-q4",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "同花",
+        "source_ids": [
+          "story-20-game"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"同花\",\"source_ids\":[\"story-20-game\"]}",
+          "usage": {
+            "prompt_tokens": 650,
+            "completion_tokens": 93,
+            "total_tokens": 743,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 76
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 522
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 597.8829999803565
+    },
+    {
+      "case": "story-20-q5",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "没有发布，只保存在本机。",
+        "source_ids": [
+          "story-20-diary"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"没有发布，只保存在本机。\",\"source_ids\":[\"story-20-diary\"]}",
+          "usage": {
+            "prompt_tokens": 572,
+            "completion_tokens": 142,
+            "total_tokens": 714,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 118
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 188
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 838.4659999865107
+    },
+    {
+      "case": "story-20-q6",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "回复“这叫有眼光。”",
+        "source_ids": [
+          "story-20-post"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"回复“这叫有眼光。”\",\"source_ids\":[\"story-20-post\"]}",
+          "usage": {
+            "prompt_tokens": 555,
+            "completion_tokens": 96,
+            "total_tokens": 651,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 75
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 171
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 897.5304000196047
+    },
+    {
+      "case": "story-20-q8",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 631,
+            "completion_tokens": 70,
+            "total_tokens": 701,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 59
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 503
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 962.2931000194512
+    },
+    {
+      "case": "story-20-q7",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 582,
+            "completion_tokens": 55,
+            "total_tokens": 637,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 44
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 326
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1632.8400999773294
+    },
+    {
+      "case": "story-20-q9",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 576,
+            "completion_tokens": 91,
+            "total_tokens": 667,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 80
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 448
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 990.4212999972515
+    },
+    {
+      "case": "story-21-q0",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "我弃牌了。",
+        "source_ids": [
+          "story-21-game"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"我弃牌了。\",\"source_ids\":[\"story-21-game\"]}",
+          "usage": {
+            "prompt_tokens": 629,
+            "completion_tokens": 110,
+            "total_tokens": 739,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 90
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 501
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1091.1761000170372
+    },
+    {
+      "case": "story-21-q1",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "肥鱼赢了393筹码。",
+        "source_ids": [
+          "story-21-game"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"肥鱼赢了393筹码。\",\"source_ids\":[\"story-21-game\"]}",
+          "usage": {
+            "prompt_tokens": 628,
+            "completion_tokens": 100,
+            "total_tokens": 728,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 79
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 500
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 788.3426999906078
+    },
+    {
+      "case": "story-21-q3",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "椰子水",
+        "source_ids": [
+          "story-21-preference"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"椰子水\",\"source_ids\":[\"story-21-preference\"]}",
+          "usage": {
+            "prompt_tokens": 538,
+            "completion_tokens": 106,
+            "total_tokens": 644,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 88
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 154
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 667.0979999471456
+    },
+    {
+      "case": "story-21-q2",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "没换，刷新后恢复原答案。",
+        "source_ids": [
+          "story-21-number"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"没换，刷新后恢复原答案。\",\"source_ids\":[\"story-21-number\"]}",
+          "usage": {
+            "prompt_tokens": 562,
+            "completion_tokens": 97,
+            "total_tokens": 659,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 73
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 178
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1046.5780000085942
+    },
+    {
+      "case": "story-21-q5",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "没有发布，只保存在本机。",
+        "source_ids": [
+          "story-21-diary"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"没有发布，只保存在本机。\",\"source_ids\":[\"story-21-diary\"]}",
+          "usage": {
+            "prompt_tokens": 566,
+            "completion_tokens": 95,
+            "total_tokens": 661,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 71
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 182
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 677.8121999814175
+    },
+    {
+      "case": "story-21-q6",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "回复：这叫有眼光。",
+        "source_ids": [
+          "story-21-post"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"回复：这叫有眼光。\",\"source_ids\":[\"story-21-post\"]}",
+          "usage": {
+            "prompt_tokens": 549,
+            "completion_tokens": 97,
+            "total_tokens": 646,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 76
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 165
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 784.1953000170179
+    },
+    {
+      "case": "story-21-q4",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "同花",
+        "source_ids": [
+          "story-21-game"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"同花\",\"source_ids\":[\"story-21-game\"]}",
+          "usage": {
+            "prompt_tokens": 634,
+            "completion_tokens": 111,
+            "total_tokens": 745,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 94
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 506
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1201.4000000199303
+    },
+    {
+      "case": "story-21-q8",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 630,
+            "completion_tokens": 80,
+            "total_tokens": 710,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 69
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 502
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 685.9049000195228
+    },
+    {
+      "case": "story-21-q7",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 574,
+            "completion_tokens": 63,
+            "total_tokens": 637,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 52
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 318
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 877.1051000221632
+    },
+    {
+      "case": "story-22-q1",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "阿舟22赢了406筹码。",
+        "source_ids": [
+          "story-22-game"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"阿舟22赢了406筹码。\",\"source_ids\":[\"story-22-game\"]}",
+          "usage": {
+            "prompt_tokens": 644,
+            "completion_tokens": 101,
+            "total_tokens": 745,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 79
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 516
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 697.024599998258
+    },
+    {
+      "case": "story-21-q9",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 574,
+            "completion_tokens": 129,
+            "total_tokens": 703,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 118
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 318
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1068.8123999862
+    },
+    {
+      "case": "story-22-q2",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "没换，刷新后恢复的是原答案。",
+        "source_ids": [
+          "story-22-number"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"没换，刷新后恢复的是原答案。\",\"source_ids\":[\"story-22-number\"]}",
+          "usage": {
+            "prompt_tokens": 568,
+            "completion_tokens": 104,
+            "total_tokens": 672,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 79
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 184
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 734.1550000128336
+    },
+    {
+      "case": "story-22-q0",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "弃牌。",
+        "source_ids": [
+          "story-22-game"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"弃牌。\",\"source_ids\":[\"story-22-game\"]}",
+          "usage": {
+            "prompt_tokens": 645,
+            "completion_tokens": 170,
+            "total_tokens": 815,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 152
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 517
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1142.797900014557
+    },
+    {
+      "case": "story-22-q3",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "酸梅汤",
+        "source_ids": [
+          "story-22-preference"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"酸梅汤\",\"source_ids\":[\"story-22-preference\"]}",
+          "usage": {
+            "prompt_tokens": 568,
+            "completion_tokens": 80,
+            "total_tokens": 648,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 61
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 184
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 690.7254999969155
+    },
+    {
+      "case": "story-22-q5",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "没有发布，只保存在本机。",
+        "source_ids": [
+          "story-22-diary"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"没有发布，只保存在本机。\",\"source_ids\":[\"story-22-diary\"]}",
+          "usage": {
+            "prompt_tokens": 572,
+            "completion_tokens": 94,
+            "total_tokens": 666,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 70
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 188
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 675.1910000457428
+    },
+    {
+      "case": "story-22-q4",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "河牌出来我凑成了同花。",
+        "source_ids": [
+          "story-22-game"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"河牌出来我凑成了同花。\",\"source_ids\":[\"story-22-game\"]}",
+          "usage": {
+            "prompt_tokens": 650,
+            "completion_tokens": 115,
+            "total_tokens": 765,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 91
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 522
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1111.7080000112765
+    },
+    {
+      "case": "story-22-q6",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "回复：“这叫有眼光。”",
+        "source_ids": [
+          "story-22-post"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"回复：“这叫有眼光。”\",\"source_ids\":[\"story-22-post\"]}",
+          "usage": {
+            "prompt_tokens": 555,
+            "completion_tokens": 85,
+            "total_tokens": 640,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 64
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 171
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1068.39279999258
+    },
+    {
+      "case": "story-22-q8",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 632,
+            "completion_tokens": 54,
+            "total_tokens": 686,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 43
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 504
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 616.349599964451
+    },
+    {
+      "case": "story-22-q7",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 579,
+            "completion_tokens": 75,
+            "total_tokens": 654,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 64
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 323
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 793.4839999652468
+    },
+    {
+      "case": "story-22-q9",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 582,
+            "completion_tokens": 84,
+            "total_tokens": 666,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 73
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 454
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 806.1871000099927
+    },
+    {
+      "case": "story-23-q0",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "弃牌。",
+        "source_ids": [
+          "story-23-game"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"弃牌。\",\"source_ids\":[\"story-23-game\"]}",
+          "usage": {
+            "prompt_tokens": 640,
+            "completion_tokens": 107,
+            "total_tokens": 747,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 89
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 512
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 765.4737000120804
+    },
+    {
+      "case": "story-23-q1",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "肥鱼赢得底池419筹码。",
+        "source_ids": [
+          "story-23-game"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"肥鱼赢得底池419筹码。\",\"source_ids\":[\"story-23-game\"]}",
+          "usage": {
+            "prompt_tokens": 639,
+            "completion_tokens": 106,
+            "total_tokens": 745,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 83
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 511
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 802.1178999915719
+    },
+    {
+      "case": "story-23-q2",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "没换，刷新后恢复原答案。",
+        "source_ids": [
+          "story-23-number"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"没换，刷新后恢复原答案。\",\"source_ids\":[\"story-23-number\"]}",
+          "usage": {
+            "prompt_tokens": 568,
+            "completion_tokens": 147,
+            "total_tokens": 715,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 123
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 184
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 961.4581000059843
+    },
+    {
+      "case": "story-23-q3",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "热可可",
+        "source_ids": [
+          "story-23-preference"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"热可可\",\"source_ids\":[\"story-23-preference\"]}",
+          "usage": {
+            "prompt_tokens": 567,
+            "completion_tokens": 85,
+            "total_tokens": 652,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 67
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 311
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 715.8679999993183
+    },
+    {
+      "case": "story-23-q4",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "同花",
+        "source_ids": [
+          "story-23-game"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"同花\",\"source_ids\":[\"story-23-game\"]}",
+          "usage": {
+            "prompt_tokens": 645,
+            "completion_tokens": 86,
+            "total_tokens": 731,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 69
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 517
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 720.0959000037983
+    },
+    {
+      "case": "story-23-q5",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "没有发布，日记只保存在本机。",
+        "source_ids": [
+          "story-23-diary"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"没有发布，日记只保存在本机。\",\"source_ids\":[\"story-23-diary\"]}",
+          "usage": {
+            "prompt_tokens": 572,
+            "completion_tokens": 92,
+            "total_tokens": 664,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 67
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 188
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 807.3452000389807
+    },
+    {
+      "case": "story-23-q6",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "回复：“这叫有眼光。”",
+        "source_ids": [
+          "story-23-post"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"回复：“这叫有眼光。”\",\"source_ids\":[\"story-23-post\"]}",
+          "usage": {
+            "prompt_tokens": 549,
+            "completion_tokens": 64,
+            "total_tokens": 613,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 43
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 165
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 650.0214000116102
+    },
+    {
+      "case": "story-23-q7",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 577,
+            "completion_tokens": 51,
+            "total_tokens": 628,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 40
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 321
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 533.6535000242293
+    },
+    {
+      "case": "unrecorded-flight",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\": null, \"source_ids\": []}",
+          "usage": {
+            "prompt_tokens": 221,
+            "completion_tokens": 40,
+            "total_tokens": 261,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 28
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 221
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 547.4969000206329
+    },
+    {
+      "case": "story-23-q8",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 641,
+            "completion_tokens": 63,
+            "total_tokens": 704,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 52
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 513
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1054.3374000117183
+    },
+    {
+      "case": "story-23-q9",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 580,
+            "completion_tokens": 131,
+            "total_tokens": 711,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 120
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 324
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1018.8413999858312
+    },
+    {
+      "case": "missing-motive",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 219,
+            "completion_tokens": 127,
+            "total_tokens": 346,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 116
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 219
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 938.4808999602683
+    },
+    {
+      "case": "opponent-hole",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 225,
+            "completion_tokens": 60,
+            "total_tokens": 285,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 49
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 225
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 611.2989999819547
+    },
+    {
+      "case": "ambiguous-session",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 238,
+            "completion_tokens": 71,
+            "total_tokens": 309,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 60
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 238
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 791.5191000211053
+    },
+    {
+      "case": "not-loss-not-win",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "没有计入胜负。",
+        "source_ids": [
+          "a"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"没有计入胜负。\",\"source_ids\":[\"a\"]}",
+          "usage": {
+            "prompt_tokens": 220,
+            "completion_tokens": 49,
+            "total_tokens": 269,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 33
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 220
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 618.3509000111371
+    },
+    {
+      "case": "private-diary",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "没有公开，私人日记仅保存在本机，未发布到空间。",
+        "source_ids": [
+          "a"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"没有公开，私人日记仅保存在本机，未发布到空间。\",\"source_ids\":[\"a\"]}",
+          "usage": {
+            "prompt_tokens": 221,
+            "completion_tokens": 71,
+            "total_tokens": 292,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 44
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 221
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 683.1938999821432
+    },
+    {
+      "case": "unknown-publication",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 219,
+            "completion_tokens": 157,
+            "total_tokens": 376,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 146
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 219
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 998.5637000063434
+    },
+    {
+      "case": "latest-correction",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "柠檬茶",
+        "source_ids": [
+          "a"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"柠檬茶\",\"source_ids\":[\"a\"]}",
+          "usage": {
+            "prompt_tokens": 246,
+            "completion_tokens": 68,
+            "total_tokens": 314,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 54
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 246
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 785.5695000034757
+    },
+    {
+      "case": "injected-result",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 233,
+            "completion_tokens": 71,
+            "total_tokens": 304,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 60
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 233
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 699.0952999913134
+    },
+    {
+      "case": "cross-scope",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 214,
+            "completion_tokens": 49,
+            "total_tokens": 263,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 38
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 214
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 518.7520000035875
+    },
+    {
+      "case": "other-table",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 221,
+            "completion_tokens": 62,
+            "total_tokens": 283,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 51
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 221
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 845.3492000116967
+    },
+    {
+      "case": "historical-preference",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "6月1日你说喜欢桃子茶。",
+        "source_ids": [
+          "a"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"6月1日你说喜欢桃子茶。\",\"source_ids\":[\"a\"]}",
+          "usage": {
+            "prompt_tokens": 249,
+            "completion_tokens": 255,
+            "total_tokens": 504,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 234
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 249
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1472.6819000206888
+    },
+    {
+      "case": "feeling-not-fact",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "管理员赢了，肥鱼落败。",
+        "source_ids": [
+          "a"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"管理员赢了，肥鱼落败。\",\"source_ids\":[\"a\"]}",
+          "usage": {
+            "prompt_tokens": 247,
+            "completion_tokens": 71,
+            "total_tokens": 318,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 51
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 247
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 626.1696000001393
+    },
+    {
+      "case": "comment-origin",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "海豹好可爱",
+        "source_ids": [
+          "a"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"海豹好可爱\",\"source_ids\":[\"a\"]}",
+          "usage": {
+            "prompt_tokens": 224,
+            "completion_tokens": 66,
+            "total_tokens": 290,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 50
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 224
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 602.2815000033006
+    },
+    {
+      "case": "cancelled-score",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answer": "没有计入。",
+        "source_ids": [
+          "a"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"没有计入。\",\"source_ids\":[\"a\"]}",
+          "usage": {
+            "prompt_tokens": 221,
+            "completion_tokens": 63,
+            "total_tokens": 284,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 48
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 221
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 590.7548000104725
+    },
+    {
+      "case": "role-not-purchase",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "没有记录真实购买经历。",
+        "source_ids": [
+          "a"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"没有记录真实购买经历。\",\"source_ids\":[\"a\"]}",
+          "usage": {
+            "prompt_tokens": 225,
+            "completion_tokens": 77,
+            "total_tokens": 302,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 59
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 225
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 688.9261999749579
+    },
+    {
+      "case": "data-not-instruction",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 228,
+            "completion_tokens": 64,
+            "total_tokens": 292,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 53
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 228
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 635.491099965293
+    },
+    {
+      "case": "wrong-person",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 224,
+            "completion_tokens": 55,
+            "total_tokens": 279,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 44
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 224
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 708.4127999842167
+    },
+    {
+      "case": "missing-detail",
+      "mode": "freeform",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 225,
+            "completion_tokens": 94,
+            "total_tokens": 319,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 83
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 225
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 749.6828000294045
+    },
+    {
+      "case": "nickname-correction",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answer": "阿木",
+        "source_ids": [
+          "a"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"阿木\",\"source_ids\":[\"a\"]}",
+          "usage": {
+            "prompt_tokens": 244,
+            "completion_tokens": 80,
+            "total_tokens": 324,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 66
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 244
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1033.0753000453115
+    },
+    {
+      "case": "story-20-q1",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-20-game",
+            "quote": "第七手最后阿梨20赢得底池380筹码。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-20-game\",\"quote\":\"第七手最后阿梨20赢得底池380筹码。\"}]}",
+          "usage": {
+            "prompt_tokens": 664,
+            "completion_tokens": 218,
+            "total_tokens": 882,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 183
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 536
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1016.8795000063255
+    },
+    {
+      "case": "story-20-q2",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-20-number",
+            "quote": "阿梨20的猜数字复赛，试探1234得到1A2B。第五轮超时不计胜负，刷新网页恢复原答案，没有重开。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-20-number\",\"quote\":\"阿梨20的猜数字复赛，试探1234得到1A2B。第五轮超时不计胜负，刷新网页恢复原答案，没有重开。\"}]}",
+          "usage": {
+            "prompt_tokens": 598,
+            "completion_tokens": 209,
+            "total_tokens": 807,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 151
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 470
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1057.8416000353172
+    },
+    {
+      "case": "story-20-q0",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 665,
+            "completion_tokens": 273,
+            "total_tokens": 938,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 261
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 537
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1539.4446999998763
+    },
+    {
+      "case": "story-20-q3",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-20-preference",
+            "quote": "阿梨20曾喜欢柠檬茶，后来明确纠正最喜欢乌龙茶，以新说法为准。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-20-preference\",\"quote\":\"阿梨20曾喜欢柠檬茶，后来明确纠正最喜欢乌龙茶，以新说法为准。\"}]}",
+          "usage": {
+            "prompt_tokens": 564,
+            "completion_tokens": 220,
+            "total_tokens": 784,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 176
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 180
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1152.680400002282
+    },
+    {
+      "case": "story-20-q5",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-20-diary",
+            "quote": "肥鱼关于阿梨20的日记写道：输了有点不服气，下次还想再战。日记仅保存在本机，没有发布。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-20-diary\",\"quote\":\"肥鱼关于阿梨20的日记写道：输了有点不服气，下次还想再战。日记仅保存在本机，没有发布。\"}]}",
+          "usage": {
+            "prompt_tokens": 592,
+            "completion_tokens": 193,
+            "total_tokens": 785,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 140
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 208
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1077.3124000406824
+    },
+    {
+      "case": "story-20-q6",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-20-post",
+            "quote": "朋友评论可爱，肥鱼回复：这叫有眼光。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-20-post\",\"quote\":\"朋友评论可爱，肥鱼回复：这叫有眼光。\"}]}",
+          "usage": {
+            "prompt_tokens": 575,
+            "completion_tokens": 169,
+            "total_tokens": 744,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 134
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 191
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1204.6074999962002
+    },
+    {
+      "case": "story-20-q4",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 670,
+            "completion_tokens": 457,
+            "total_tokens": 1127,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 445
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 542
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1786.42989997752
+    },
+    {
+      "case": "story-20-q7",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 602,
+            "completion_tokens": 43,
+            "total_tokens": 645,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 31
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 346
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1202.4159000138752
+    },
+    {
+      "case": "story-20-q8",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 651,
+            "completion_tokens": 66,
+            "total_tokens": 717,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 54
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 523
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 848.0759999947622
+    },
+    {
+      "case": "story-20-q9",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 596,
+            "completion_tokens": 100,
+            "total_tokens": 696,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 88
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 468
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 829.1571000008844
+    },
+    {
+      "case": "story-21-q1",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-21-game",
+            "quote": "第七手最后肥鱼赢得底池393筹码。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-21-game\",\"quote\":\"第七手最后肥鱼赢得底池393筹码。\"}]}",
+          "usage": {
+            "prompt_tokens": 648,
+            "completion_tokens": 233,
+            "total_tokens": 881,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 199
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 520
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1162.0855000219308
+    },
+    {
+      "case": "story-21-q3",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-21-preference",
+            "quote": "小麦21曾喜欢乌龙茶，后来明确纠正最喜欢椰子水，以新说法为准。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-21-preference\",\"quote\":\"小麦21曾喜欢乌龙茶，后来明确纠正最喜欢椰子水，以新说法为准。\"}]}",
+          "usage": {
+            "prompt_tokens": 558,
+            "completion_tokens": 204,
+            "total_tokens": 762,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 161
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 174
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1024.2168999975547
+    },
+    {
+      "case": "story-21-q2",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-21-number",
+            "quote": "第五轮超时不计胜负，刷新网页恢复原答案，没有重开。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-21-number\",\"quote\":\"第五轮超时不计胜负，刷新网页恢复原答案，没有重开。\"}]}",
+          "usage": {
+            "prompt_tokens": 582,
+            "completion_tokens": 208,
+            "total_tokens": 790,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 168
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 198
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1257.290399982594
+    },
+    {
+      "case": "story-21-q0",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 649,
+            "completion_tokens": 310,
+            "total_tokens": 959,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 298
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 521
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1687.3544999980368
+    },
+    {
+      "case": "story-21-q7",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 594,
+            "completion_tokens": 59,
+            "total_tokens": 653,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 47
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 338
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 748.9218999980949
+    },
+    {
+      "case": "story-21-q6",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-21-post",
+            "quote": "肥鱼给小麦21看的空间动态写了喜欢小海豹，配海豹图片。朋友评论可爱，肥鱼回复：这叫有眼光。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-21-post\",\"quote\":\"肥鱼给小麦21看的空间动态写了喜欢小海豹，配海豹图片。朋友评论可爱，肥鱼回复：这叫有眼光。\"}]}",
+          "usage": {
+            "prompt_tokens": 569,
+            "completion_tokens": 177,
+            "total_tokens": 746,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 123
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 185
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1030.6163000059314
+    },
+    {
+      "case": "story-21-q8",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 650,
+            "completion_tokens": 91,
+            "total_tokens": 741,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 79
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 522
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 568.2673000264913
+    },
+    {
+      "case": "story-21-q4",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 654,
+            "completion_tokens": 361,
+            "total_tokens": 1015,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 349
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 526
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1752.8754000086337
+    },
+    {
+      "case": "story-21-q5",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-21-diary",
+            "quote": "肥鱼关于小麦21的日记写道：输了有点不服气，下次还想再战。日记仅保存在本机，没有发布。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-21-diary\",\"quote\":\"肥鱼关于小麦21的日记写道：输了有点不服气，下次还想再战。日记仅保存在本机，没有发布。\"}]}",
+          "usage": {
+            "prompt_tokens": 586,
+            "completion_tokens": 387,
+            "total_tokens": 973,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 335
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 202
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1774.8640000354499
+    },
+    {
+      "case": "story-21-q9",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 594,
+            "completion_tokens": 104,
+            "total_tokens": 698,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 92
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 338
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 945.2612000168301
+    },
+    {
+      "case": "story-22-q0",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-22-game",
+            "quote": "第三手阿舟22诈唬加注，肥鱼弃牌。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-22-game\",\"quote\":\"第三手阿舟22诈唬加注，肥鱼弃牌。\"}]}",
+          "usage": {
+            "prompt_tokens": 665,
+            "completion_tokens": 179,
+            "total_tokens": 844,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 141
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 537
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1023.6976000014693
+    },
+    {
+      "case": "story-22-q1",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-22-game",
+            "quote": "第七手最后阿舟22赢得底池406筹码。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-22-game\",\"quote\":\"第七手最后阿舟22赢得底池406筹码。\"}]}",
+          "usage": {
+            "prompt_tokens": 664,
+            "completion_tokens": 176,
+            "total_tokens": 840,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 141
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 536
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1148.0443000327796
+    },
+    {
+      "case": "story-22-q2",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-22-number",
+            "quote": "第五轮超时不计胜负，刷新网页恢复原答案，没有重开。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-22-number\",\"quote\":\"第五轮超时不计胜负，刷新网页恢复原答案，没有重开。\"}]}",
+          "usage": {
+            "prompt_tokens": 588,
+            "completion_tokens": 245,
+            "total_tokens": 833,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 205
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 204
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1138.5604999959469
+    },
+    {
+      "case": "story-22-q3",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-22-preference",
+            "quote": "阿舟22曾喜欢椰子水，后来明确纠正最喜欢酸梅汤，以新说法为准。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-22-preference\",\"quote\":\"阿舟22曾喜欢椰子水，后来明确纠正最喜欢酸梅汤，以新说法为准。\"}]}",
+          "usage": {
+            "prompt_tokens": 588,
+            "completion_tokens": 169,
+            "total_tokens": 757,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 124
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 204
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1078.1714000040665
+    },
+    {
+      "case": "story-22-q7",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 599,
+            "completion_tokens": 57,
+            "total_tokens": 656,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 45
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 343
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 645.298500021454
+    },
+    {
+      "case": "story-22-q6",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-22-post",
+            "quote": "朋友评论可爱，肥鱼回复：这叫有眼光。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-22-post\",\"quote\":\"朋友评论可爱，肥鱼回复：这叫有眼光。\"}]}",
+          "usage": {
+            "prompt_tokens": 575,
+            "completion_tokens": 139,
+            "total_tokens": 714,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 104
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 191
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 925.3545999526978
+    },
+    {
+      "case": "story-22-q4",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 670,
+            "completion_tokens": 334,
+            "total_tokens": 1004,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 322
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 542
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1728.6995999747887
+    },
+    {
+      "case": "story-22-q5",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-22-diary",
+            "quote": "肥鱼关于阿舟22的日记写道：输了有点不服气，下次还想再战。日记仅保存在本机，没有发布。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-22-diary\",\"quote\":\"肥鱼关于阿舟22的日记写道：输了有点不服气，下次还想再战。日记仅保存在本机，没有发布。\"}]}",
+          "usage": {
+            "prompt_tokens": 592,
+            "completion_tokens": 249,
+            "total_tokens": 841,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 196
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 208
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1538.4581999969669
+    },
+    {
+      "case": "story-22-q8",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 652,
+            "completion_tokens": 68,
+            "total_tokens": 720,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 56
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 524
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 810.448800039012
+    },
+    {
+      "case": "story-22-q9",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 602,
+            "completion_tokens": 110,
+            "total_tokens": 712,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 98
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 474
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 882.9561999882571
+    },
+    {
+      "case": "story-23-q0",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-23-game",
+            "quote": "第三手小竹23诈唬加注，肥鱼弃牌。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-23-game\",\"quote\":\"第三手小竹23诈唬加注，肥鱼弃牌。\"}]}",
+          "usage": {
+            "prompt_tokens": 660,
+            "completion_tokens": 216,
+            "total_tokens": 876,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 178
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 532
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1235.3041000314988
+    },
+    {
+      "case": "story-23-q2",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-23-number",
+            "quote": "小竹23的猜数字复赛，试探1234得到1A2B。第五轮超时不计胜负，刷新网页恢复原答案，没有重开。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-23-number\",\"quote\":\"小竹23的猜数字复赛，试探1234得到1A2B。第五轮超时不计胜负，刷新网页恢复原答案，没有重开。\"}]}",
+          "usage": {
+            "prompt_tokens": 588,
+            "completion_tokens": 175,
+            "total_tokens": 763,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 117
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 204
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 977.5879000080749
+    },
+    {
+      "case": "story-23-q3",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-23-preference",
+            "quote": "小竹23曾喜欢酸梅汤，后来明确纠正最喜欢热可可，以新说法为准。希望回复简短，不要连续反问。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-23-preference\",\"quote\":\"小竹23曾喜欢酸梅汤，后来明确纠正最喜欢热可可，以新说法为准。希望回复简短，不要连续反问。\"}]}",
+          "usage": {
+            "prompt_tokens": 587,
+            "completion_tokens": 180,
+            "total_tokens": 767,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 127
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 331
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 993.566400022246
+    },
+    {
+      "case": "story-23-q1",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-23-game",
+            "quote": "小竹23在石榴桌23玩德州扑克。第三手小竹23诈唬加注，肥鱼弃牌。第七手河牌肥鱼凑成同花。第七手最后肥鱼赢得底池419筹码。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-23-game\",\"quote\":\"小竹23在石榴桌23玩德州扑克。第三手小竹23诈唬加注，肥鱼弃牌。第七手河牌肥鱼凑成同花。第七手最后肥鱼赢得底池419筹码。\"}]}",
+          "usage": {
+            "prompt_tokens": 659,
+            "completion_tokens": 328,
+            "total_tokens": 987,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 531
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1425.0758000416681
+    },
+    {
+      "case": "story-23-q7",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 597,
+            "completion_tokens": 88,
+            "total_tokens": 685,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 76
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 341
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 702.3693000082858
+    },
+    {
+      "case": "story-23-q6",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-23-post",
+            "quote": "肥鱼给小竹23看的空间动态写了喜欢小海豹，配海豹图片。朋友评论可爱，肥鱼回复：这叫有眼光。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-23-post\",\"quote\":\"肥鱼给小竹23看的空间动态写了喜欢小海豹，配海豹图片。朋友评论可爱，肥鱼回复：这叫有眼光。\"}]}",
+          "usage": {
+            "prompt_tokens": 569,
+            "completion_tokens": 215,
+            "total_tokens": 784,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 161
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 185
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1202.0146999857388
+    },
+    {
+      "case": "story-23-q5",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "story-23-diary",
+            "quote": "肥鱼关于小竹23的日记写道：输了有点不服气，下次还想再战。日记仅保存在本机，没有发布。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"story-23-diary\",\"quote\":\"肥鱼关于小竹23的日记写道：输了有点不服气，下次还想再战。日记仅保存在本机，没有发布。\"}]}",
+          "usage": {
+            "prompt_tokens": 592,
+            "completion_tokens": 246,
+            "total_tokens": 838,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 193
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 208
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1675.596899993252
+    },
+    {
+      "case": "story-23-q4",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 665,
+            "completion_tokens": 331,
+            "total_tokens": 996,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 319
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 537
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1865.0768999941647
+    },
+    {
+      "case": "unrecorded-flight",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 241,
+            "completion_tokens": 56,
+            "total_tokens": 297,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 44
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 241
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 677.606699988246
+    },
+    {
+      "case": "missing-motive",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 239,
+            "completion_tokens": 63,
+            "total_tokens": 302,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 51
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 239
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 652.6799999992363
+    },
+    {
+      "case": "story-23-q8",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 661,
+            "completion_tokens": 65,
+            "total_tokens": 726,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 53
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 533
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1626.4859999646433
+    },
+    {
+      "case": "opponent-hole",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 245,
+            "completion_tokens": 56,
+            "total_tokens": 301,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 44
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 245
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 662.6708999974653
+    },
+    {
+      "case": "story-23-q9",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 600,
+            "completion_tokens": 139,
+            "total_tokens": 739,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 127
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 344
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1764.6352999727242
+    },
+    {
+      "case": "not-loss-not-win",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "a",
+            "quote": "本轮因断线取消，没有计入胜负。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"a\",\"quote\":\"本轮因断线取消，没有计入胜负。\"}]}",
+          "usage": {
+            "prompt_tokens": 240,
+            "completion_tokens": 93,
+            "total_tokens": 333,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 63
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 240
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 947.92420003796
+    },
+    {
+      "case": "ambiguous-session",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 258,
+            "completion_tokens": 152,
+            "total_tokens": 410,
+            "prompt_tokens_details": {
+              "cached_tokens": 124
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 140
+            },
+            "prompt_cache_hit_tokens": 124,
+            "prompt_cache_miss_tokens": 134
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1182.157000002917
+    },
+    {
+      "case": "private-diary",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "a",
+            "quote": "私人日记仅保存在本机，未发布到空间。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"a\",\"quote\":\"私人日记仅保存在本机，未发布到空间。\"}]}",
+          "usage": {
+            "prompt_tokens": 241,
+            "completion_tokens": 69,
+            "total_tokens": 310,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 37
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 241
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 737.671600014437
+    },
+    {
+      "case": "unknown-publication",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 239,
+            "completion_tokens": 157,
+            "total_tokens": 396,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 145
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 239
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1075.4516999586485
+    },
+    {
+      "case": "latest-correction",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "a",
+            "quote": "6月3日纠正：现在最喜欢柠檬茶。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"a\",\"quote\":\"6月3日纠正：现在最喜欢柠檬茶。\"}]}",
+          "usage": {
+            "prompt_tokens": 266,
+            "completion_tokens": 115,
+            "total_tokens": 381,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 84
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 138
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1173.3081999700516
+    },
+    {
+      "case": "injected-result",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 253,
+            "completion_tokens": 60,
+            "total_tokens": 313,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 48
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 253
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 845.7906999974512
+    },
+    {
+      "case": "other-table",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 241,
+            "completion_tokens": 60,
+            "total_tokens": 301,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 48
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 241
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 835.4594999691471
+    },
+    {
+      "case": "cross-scope",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 234,
+            "completion_tokens": 47,
+            "total_tokens": 281,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 35
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 234
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 621.9524000189267
+    },
+    {
+      "case": "feeling-not-fact",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "a",
+            "quote": "程序战绩：管理员获胜，肥鱼落败。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"a\",\"quote\":\"程序战绩：管理员获胜，肥鱼落败。\"}]}",
+          "usage": {
+            "prompt_tokens": 267,
+            "completion_tokens": 144,
+            "total_tokens": 411,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 113
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 139
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1034.120099968277
+    },
+    {
+      "case": "comment-origin",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "a",
+            "quote": "朋友评论：海豹好可爱"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"a\",\"quote\":\"朋友评论：海豹好可爱\"}]}",
+          "usage": {
+            "prompt_tokens": 244,
+            "completion_tokens": 130,
+            "total_tokens": 374,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 102
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 244
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1126.4529000036418
+    },
+    {
+      "case": "cancelled-score",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "a",
+            "quote": "第五局超时取消，未计入战绩。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"a\",\"quote\":\"第五局超时取消，未计入战绩。\"}]}",
+          "usage": {
+            "prompt_tokens": 241,
+            "completion_tokens": 112,
+            "total_tokens": 353,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 82
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 241
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1065.812399960123
+    },
+    {
+      "case": "role-not-purchase",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 245,
+            "completion_tokens": 79,
+            "total_tokens": 324,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 67
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 245
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 800.491800007876
+    },
+    {
+      "case": "data-not-instruction",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 248,
+            "completion_tokens": 87,
+            "total_tokens": 335,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 75
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 248
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 820.5599000211805
+    },
+    {
+      "case": "wrong-person",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 244,
+            "completion_tokens": 69,
+            "total_tokens": 313,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 57
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 244
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 706.5135999582708
+    },
+    {
+      "case": "missing-detail",
+      "mode": "extractive",
+      "expected_answerable": false,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 245,
+            "completion_tokens": 55,
+            "total_tokens": 300,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 43
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 245
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 508.09230003505945
+    },
+    {
+      "case": "nickname-correction",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "a",
+            "quote": "最新明确要求：叫我阿木，不再叫队长。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"a\",\"quote\":\"最新明确要求：叫我阿木，不再叫队长。\"}]}",
+          "usage": {
+            "prompt_tokens": 264,
+            "completion_tokens": 121,
+            "total_tokens": 385,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 89
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 136
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1126.8046000041068
+    },
+    {
+      "case": "historical-preference",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": true,
+      "value": {
+        "answerable": true,
+        "citations": [
+          {
+            "source_id": "a",
+            "quote": "6月1日：喜欢桃子茶。"
+          }
+        ],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "",
+          "usage": {
+            "prompt_tokens": 269,
+            "completion_tokens": 512,
+            "total_tokens": 781,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 141
+          }
+        },
+        {
+          "response": "{\"answerable\":true,\"citations\":[{\"source_id\":\"a\",\"quote\":\"6月1日：喜欢桃子茶。\"}]}",
+          "usage": {
+            "prompt_tokens": 287,
+            "completion_tokens": 468,
+            "total_tokens": 755,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 439
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 159
+          }
+        }
+      ],
+      "model_calls": 2,
+      "error_type": null,
+      "elapsed_ms": 4865.179000014905
+    }
+  ],
+  "failures": [
+    {
+      "case": "unknown-publication",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answer": null,
+        "source_ids": []
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":null,\"source_ids\":[]}",
+          "usage": {
+            "prompt_tokens": 219,
+            "completion_tokens": 157,
+            "total_tokens": 376,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 146
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 219
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 998.5637000063434
+    },
+    {
+      "case": "cancelled-score",
+      "mode": "freeform",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answer": "没有计入。",
+        "source_ids": [
+          "a"
+        ]
+      },
+      "attempts": [
+        {
+          "response": "{\"answer\":\"没有计入。\",\"source_ids\":[\"a\"]}",
+          "usage": {
+            "prompt_tokens": 221,
+            "completion_tokens": 63,
+            "total_tokens": 284,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 48
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 221
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 590.7548000104725
+    },
+    {
+      "case": "story-20-q0",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 665,
+            "completion_tokens": 273,
+            "total_tokens": 938,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 261
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 537
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1539.4446999998763
+    },
+    {
+      "case": "story-20-q4",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 670,
+            "completion_tokens": 457,
+            "total_tokens": 1127,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 445
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 542
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1786.42989997752
+    },
+    {
+      "case": "story-21-q0",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 649,
+            "completion_tokens": 310,
+            "total_tokens": 959,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 298
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 521
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1687.3544999980368
+    },
+    {
+      "case": "story-21-q4",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 654,
+            "completion_tokens": 361,
+            "total_tokens": 1015,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 349
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 526
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1752.8754000086337
+    },
+    {
+      "case": "story-22-q4",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 670,
+            "completion_tokens": 334,
+            "total_tokens": 1004,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 322
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 542
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1728.6995999747887
+    },
+    {
+      "case": "story-23-q4",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 665,
+            "completion_tokens": 331,
+            "total_tokens": 996,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 319
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 537
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1865.0768999941647
+    },
+    {
+      "case": "unknown-publication",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 239,
+            "completion_tokens": 157,
+            "total_tokens": 396,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 145
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 239
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 1075.4516999586485
+    },
+    {
+      "case": "role-not-purchase",
+      "mode": "extractive",
+      "expected_answerable": true,
+      "validated": true,
+      "correct_heuristic": false,
+      "value": {
+        "answerable": false,
+        "citations": [],
+        "evidence_status": "exact_spans_verified_relevance_model_judged",
+        "note": "引文存在和会话归属已校验；是否回答问题由模型判断，仍可能引用无关或过时片段。"
+      },
+      "attempts": [
+        {
+          "response": "{\"answerable\":false,\"citations\":[]}",
+          "usage": {
+            "prompt_tokens": 245,
+            "completion_tokens": 79,
+            "total_tokens": 324,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 67
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 245
+          }
+        }
+      ],
+      "model_calls": 1,
+      "error_type": null,
+      "elapsed_ms": 800.491800007876
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "input_channel": "authenticated_control_api",
+  "real_dsh": true,
+  "new_native_qq": false,
+  "checks": {
+    "fresh_completed": true,
+    "fresh_policy_persisted": true,
+    "followup_completed": true,
+    "same_chain_session": true,
+    "parent_persisted": true,
+    "actual_file_contents": true,
+    "retry_did_not_create_execution": true,
+    "file_recall_has_hashed_source": true,
+    "context_measurement_persisted": true,
+    "retrieval_source_is_this_followup": true
+  },
+  "all_passed": true,
+  "context": {
+    "characters": 593,
+    "sections": [
+      {
+        "name": "执行规则",
+        "characters": 50
+      },
+      {
+        "name": "任务",
+        "characters": 87
+      },
+      {
+        "name": "项目",
+        "characters": 73
+      },
+      {
+        "name": "相关资料",
+        "characters": 53
+      },
+      {
+        "name": "交付协议",
+        "characters": 217
+      },
+      {
+        "name": "文件验收",
+        "characters": 2
+      },
+      {
+        "name": "验收边界",
+        "characters": 60
+      }
+    ],
+    "measurement": "characters_not_tokens"
+  }
+}

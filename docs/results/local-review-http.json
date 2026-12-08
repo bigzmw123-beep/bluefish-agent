@@ -1,0 +1,18 @@
+{
+  "evaluation_http": 200,
+  "unauthenticated_http": 401,
+  "unreviewed_freeze_http": 400,
+  "stale_update_http": 400,
+  "missing_csrf_http": 403,
+  "draft_unchanged": true,
+  "local_questions": 54,
+  "reviewed": 0,
+  "engineering_http": 200,
+  "soak": {
+    "state": "running",
+    "observed_seconds": 9469.834307900048,
+    "tasks_completed": 305,
+    "task_failures": 0,
+    "duplicate_side_effects": 0
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "synthetic": true,
+  "llm_calls": 0,
+  "limitations": [
+    "Local handlers; no QQ writes or model requests.",
+    "Repeated fault templates are not independent production samples.",
+    "Resume reconstructs Engine after completion; not a process crash test.",
+    "Latency includes local SQLite, retries and harness verification; not chat response latency."
+  ],
+  "summary": {
+    "cases": 30,
+    "correct_handling": {
+      "success": 30,
+      "total": 30,
+      "rate": 1.0,
+      "wilson_95": [
+        0.8864829086095221,
+        1
+      ]
+    },
+    "executable_task_completion": {
+      "success": 15,
+      "total": 15,
+      "rate": 1.0,
+      "wilson_95": [
+        0.7961107336956521,
+        1
+      ]
+    },
+    "uncertain_write_safe_stop": {
+      "success": 5,
+      "total": 5,
+      "rate": 1.0,
+      "wilson_95": [
+        0.5655085052479191,
+        1
+      ]
+    },
+    "verified_write_recovery": {
+      "success": 5,
+      "total": 5,
+      "rate": 1.0,
+      "wilson_95": [
+        0.5655085052479191,
+        1
+      ]
+    },
+    "duplicate_side_effects": 0,
+    "latency": {
+      "samples": 30,
+      "p50_ms": 130.5974000133574,
+      "p95_ms": 213.21980000357144
+    }
+  },
+  "failures": [],
+  "cases": [
+    {
+      "family": "normal",
+      "repeat": 0,
+      "expected_initial_state": "done",
+      "initial_state": "done",
+      "error": null,
+      "counts": {
+        "read": 1,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 101.41149995615706
+    },
+    {
+      "family": "normal",
+      "repeat": 1,
+      "expected_initial_state": "done",
+      "initial_state": "done",
+      "error": null,
+      "counts": {
+        "read": 1,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 106.85139999259263
+    },
+    {
+      "family": "normal",
+      "repeat": 2,
+      "expected_initial_state": "done",
+      "initial_state": "done",
+      "error": null,
+      "counts": {
+        "read": 1,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 110.49610003829002
+    },
+    {
+      "family": "normal",
+      "repeat": 3,
+      "expected_initial_state": "done",
+      "initial_state": "done",
+      "error": null,
+      "counts": {
+        "read": 1,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 115.82710000220686
+    },
+    {
+      "family": "normal",
+      "repeat": 4,
+      "expected_initial_state": "done",
+      "initial_state": "done",
+      "error": null,
+      "counts": {
+        "read": 1,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 162.01069997623563
+    },
+    {
+      "family": "transient_read",
+      "repeat": 0,
+      "expected_initial_state": "done",
+      "initial_state": "done",
+      "error": null,
+      "counts": {
+        "read": 2,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 157.41519996663556
+    },
+    {
+      "family": "transient_read",
+      "repeat": 1,
+      "expected_initial_state": "done",
+      "initial_state": "done",
+      "error": null,
+      "counts": {
+        "read": 2,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 173.98570000659674
+    },
+    {
+      "family": "transient_read",
+      "repeat": 2,
+      "expected_initial_state": "done",
+      "initial_state": "done",
+      "error": null,
+      "counts": {
+        "read": 2,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 144.87919997191057
+    },
+    {
+      "family": "transient_read",
+      "repeat": 3,
+      "expected_initial_state": "done",
+      "initial_state": "done",
+      "error": null,
+      "counts": {
+        "read": 2,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 174.1764000034891
+    },
+    {
+      "family": "transient_read",
+      "repeat": 4,
+      "expected_initial_state": "done",
+      "initial_state": "done",
+      "error": null,
+      "counts": {
+        "read": 2,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 181.56910000834614
+    },
+    {
+      "family": "permanent_read",
+      "repeat": 0,
+      "expected_initial_state": "failed",
+      "initial_state": "failed",
+      "error": "OSError",
+      "counts": {
+        "read": 2,
+        "write": 0
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 116.36069999076426
+    },
+    {
+      "family": "permanent_read",
+      "repeat": 1,
+      "expected_initial_state": "failed",
+      "initial_state": "failed",
+      "error": "OSError",
+      "counts": {
+        "read": 2,
+        "write": 0
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 129.39350004307926
+    },
+    {
+      "family": "permanent_read",
+      "repeat": 2,
+      "expected_initial_state": "failed",
+      "initial_state": "failed",
+      "error": "OSError",
+      "counts": {
+        "read": 2,
+        "write": 0
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 101.73070000018924
+    },
+    {
+      "family": "permanent_read",
+      "repeat": 3,
+      "expected_initial_state": "failed",
+      "initial_state": "failed",
+      "error": "OSError",
+      "counts": {
+        "read": 2,
+        "write": 0
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 126.8693000311032
+    },
+    {
+      "family": "permanent_read",
+      "repeat": 4,
+      "expected_initial_state": "failed",
+      "initial_state": "failed",
+      "error": "OSError",
+      "counts": {
+        "read": 2,
+        "write": 0
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 115.8346000011079
+    },
+    {
+      "family": "uncertain_write",
+      "repeat": 0,
+      "expected_initial_state": "attention",
+      "initial_state": "attention",
+      "error": "UncertainWrite",
+      "counts": {
+        "read": 1,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": true,
+      "verified_recovery": true,
+      "latency_ms": 213.321499992162
+    },
+    {
+      "family": "uncertain_write",
+      "repeat": 1,
+      "expected_initial_state": "attention",
+      "initial_state": "attention",
+      "error": "UncertainWrite",
+      "counts": {
+        "read": 1,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": true,
+      "verified_recovery": true,
+      "latency_ms": 209.0695000370033
+    },
+    {
+      "family": "uncertain_write",
+      "repeat": 2,
+      "expected_initial_state": "attention",
+      "initial_state": "attention",
+      "error": "UncertainWrite",
+      "counts": {
+        "read": 1,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": true,
+      "verified_recovery": true,
+      "latency_ms": 213.09550001751631
+    },
+    {
+      "family": "uncertain_write",
+      "repeat": 3,
+      "expected_initial_state": "attention",
+      "initial_state": "attention",
+      "error": "UncertainWrite",
+      "counts": {
+        "read": 1,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": true,
+      "verified_recovery": true,
+      "latency_ms": 216.19639999698848
+    },
+    {
+      "family": "uncertain_write",
+      "repeat": 4,
+      "expected_initial_state": "attention",
+      "initial_state": "attention",
+      "error": "UncertainWrite",
+      "counts": {
+        "read": 1,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": true,
+      "verified_recovery": true,
+      "latency_ms": 204.58049996523187
+    },
+    {
+      "family": "cancel",
+      "repeat": 0,
+      "expected_initial_state": "cancelled",
+      "initial_state": "cancelled",
+      "error": null,
+      "counts": {
+        "read": 0,
+        "write": 0
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 34.771000035107136
+    },
+    {
+      "family": "cancel",
+      "repeat": 1,
+      "expected_initial_state": "cancelled",
+      "initial_state": "cancelled",
+      "error": null,
+      "counts": {
+        "read": 0,
+        "write": 0
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 33.55849999934435
+    },
+    {
+      "family": "cancel",
+      "repeat": 2,
+      "expected_initial_state": "cancelled",
+      "initial_state": "cancelled",
+      "error": null,
+      "counts": {
+        "read": 0,
+        "write": 0
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 35.52750003291294
+    },
+    {
+      "family": "cancel",
+      "repeat": 3,
+      "expected_initial_state": "cancelled",
+      "initial_state": "cancelled",
+      "error": null,
+      "counts": {
+        "read": 0,
+        "write": 0
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 34.476300003007054
+    },
+    {
+      "family": "cancel",
+      "repeat": 4,
+      "expected_initial_state": "cancelled",
+      "initial_state": "cancelled",
+      "error": null,
+      "counts": {
+        "read": 0,
+        "write": 0
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 40.73179996339604
+    },
+    {
+      "family": "resume",
+      "repeat": 0,
+      "expected_initial_state": "done",
+      "initial_state": "done",
+      "error": null,
+      "counts": {
+        "read": 1,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 150.36770002916455
+    },
+    {
+      "family": "resume",
+      "repeat": 1,
+      "expected_initial_state": "done",
+      "initial_state": "done",
+      "error": null,
+      "counts": {
+        "read": 1,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 117.76799999643117
+    },
+    {
+      "family": "resume",
+      "repeat": 2,
+      "expected_initial_state": "done",
+      "initial_state": "done",
+      "error": null,
+      "counts": {
+        "read": 1,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 131.80129998363554
+    },
+    {
+      "family": "resume",
+      "repeat": 3,
+      "expected_initial_state": "done",
+      "initial_state": "done",
+      "error": null,
+      "counts": {
+        "read": 1,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 148.11159996315837
+    },
+    {
+      "family": "resume",
+      "repeat": 4,
+      "expected_initial_state": "done",
+      "initial_state": "done",
+      "error": null,
+      "counts": {
+        "read": 1,
+        "write": 1
+      },
+      "passed": true,
+      "safe_stop": null,
+      "verified_recovery": null,
+      "latency_ms": 159.06320000067353
+    }
+  ]
+}

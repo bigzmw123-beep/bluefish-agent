@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+artifacts/
+*.sqlite3*
+*.egg-info/
+dist/
+private-data/
+redaction-key
+draft.json
+real-*.json
+
+# Private publication backups and runtime credentials
+*.bundle
+*.pem
+*.key
+*.log
+*.har
+cookies.json
+*-token
+qr*.png
+login-*.png

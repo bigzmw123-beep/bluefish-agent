@@ -1,0 +1,305 @@
+{
+  "name": "real-tasks-v1",
+  "batch": "R20-1207",
+  "case_count": 20,
+  "provenance": "Curated real-use scenarios executed against installed production runtime; public project material and real recorded metrics, not 20 organically collected user requests. Control scenarios are reported separately.",
+  "expected_stats": {
+    "versions": 5,
+    "core_first": 66,
+    "core_latest": 117,
+    "core_growth": 51,
+    "assistant_latest": 23
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "title": "原生QQ交办学习计划",
+      "kind": "native_task",
+      "prompt": "生成面向Python初学者的三天学习计划，每天含目标、练习、验收。",
+      "inputs": [],
+      "output": "t01_plan.md",
+      "terms": [
+        "目标",
+        "练习",
+        "验收"
+      ],
+      "parent": "",
+      "rubric": "三天递进合理，练习可操作，验收可检查。",
+      "human_review": "pending"
+    },
+    {
+      "id": "T02",
+      "title": "原生QQ附件指标分析",
+      "kind": "native_file",
+      "prompt": "读取刚发的CSV，输出 t02_qq_stats.json，字段 versions/core_first/core_latest/core_growth/assistant_latest。",
+      "inputs": [],
+      "output": "t02_qq_stats.json",
+      "terms": [],
+      "parent": "",
+      "rubric": "原生附件真实收到；指标准确且不混淆模拟检查与远程成功率。",
+      "human_review": "pending"
+    },
+    {
+      "id": "T03",
+      "title": "项目新人入门指南",
+      "kind": "task",
+      "prompt": "只根据附件项目说明.md生成 t03_onboarding.md，说明定位、复用组件、主要模块、首次运行方法及限制；区分本项目实现和MaiBot/DSH复用。",
+      "inputs": [
+        "项目说明.md"
+      ],
+      "output": "t03_onboarding.md",
+      "terms": [
+        "MaiBot",
+        "DSH",
+        "运行",
+        "限制"
+      ],
+      "parent": "",
+      "rubric": "准确概括已有项目，不虚构自研框架或已有能力。",
+      "human_review": "pending"
+    },
+    {
+      "id": "T04",
+      "title": "PRD转可执行待办",
+      "kind": "task",
+      "prompt": "只根据产品需求.md生成 t04_backlog.md，分已交付、待完善和后续方向；每个待办给出交付物、依赖和验收；不要把历史版本规划当当前已实现。",
+      "inputs": [
+        "产品需求.md"
+      ],
+      "output": "t04_backlog.md",
+      "terms": [
+        "验收",
+        "依赖",
+        "交付"
+      ],
+      "parent": "",
+      "rubric": "能区分文档版本，待办与现状一致。",
+      "human_review": "pending"
+    },
+    {
+      "id": "T05",
+      "title": "真实历史指标计算",
+      "kind": "task",
+      "prompt": "读取项目实测指标.csv，输出 t05_stats.json，且只含数值字段 versions/core_first/core_latest/core_growth/assistant_latest。按CSV文件顺序确定最早和最新版本；增长为最新减最早。",
+      "inputs": [
+        "项目实测指标.csv"
+      ],
+      "output": "t05_stats.json",
+      "terms": [],
+      "parent": "",
+      "rubric": "",
+      "human_review": "pending"
+    },
+    {
+      "id": "T06",
+      "title": "指标解释与统计口径",
+      "kind": "task",
+      "prompt": "根据项目实测指标.csv生成 t06_metrics.md，列版本表、最新与最早核心测试增量；解释不同版本测试不能相加当独立覆盖数，模拟检查不等于真实QQ成功率。",
+      "inputs": [
+        "项目实测指标.csv"
+      ],
+      "output": "t06_metrics.md",
+      "terms": [
+        "版本",
+        "模拟",
+        "成功率"
+      ],
+      "parent": "",
+      "rubric": "统计口径正确，避免用测试数量替代真实质量。",
+      "human_review": "pending"
+    },
+    {
+      "id": "T07",
+      "title": "开发CSV统计命令行工具",
+      "kind": "task",
+      "prompt": "根据附件CSV编写 csv_summary.py，使用Python标准库；命令行 python csv_summary.py 输入.csv，stdout只输出JSON，含 versions/core_first/core_latest/core_growth/assistant_latest，按文件顺序统计。另写用法.md，实际运行验证并交付脚本。",
+      "inputs": [
+        "项目实测指标.csv"
+      ],
+      "output": "csv_summary.py",
+      "terms": [],
+      "parent": "",
+      "rubric": "独立运行脚本，核对数值；不只相信自测声明。",
+      "human_review": "pending"
+    },
+    {
+      "id": "T08",
+      "title": "续改CSV异常处理",
+      "kind": "task",
+      "prompt": "继续修改上一任务的 csv_summary.py，保留原正确数据行为。新增：只把 core_tests 和 assistant_checks 均为非负整数的行视为有效，缺失/非整数/负数算 invalid_rows；JSON另外含 invalid_rows；有效行为空时输出 versions=0,invalid_rows=无效行数，其余四个字段为null。实际用边界输入验证，交付新脚本和修订说明。",
+      "inputs": [],
+      "output": "csv_summary.py",
+      "terms": [],
+      "parent": "T07",
+      "rubric": "原交付快照保持不变；独立边界测试通过。",
+      "human_review": "pending"
+    },
+    {
+      "id": "T09",
+      "title": "为工具补测试并实际运行",
+      "kind": "task",
+      "prompt": "为上一任务csv_summary.py编写 test_csv_summary.py（标准库unittest），覆盖正常、空数据、缺失字段、负数和非整数输入，至少5个测试。运行测试并交付脚本、测试及 t09_tests.json，字段 tests_run/failures/errors。",
+      "inputs": [
+        "项目实测指标.csv"
+      ],
+      "output": "t09_tests.json",
+      "terms": [],
+      "parent": "T08",
+      "rubric": "测试确实运行；另用独立输入复核工具。",
+      "human_review": "pending"
+    },
+    {
+      "id": "T10",
+      "title": "中文文件名与编码交付",
+      "kind": "task",
+      "prompt": "读取项目实测指标.csv，生成名为 中文指标说明.md 的UTF-8文档，包含最新版本、最新核心测试数量及增量计算，表头使用中文。实际读回检查编码。",
+      "inputs": [
+        "项目实测指标.csv"
+      ],
+      "output": "中文指标说明.md",
+      "terms": [
+        "版本",
+        "核心",
+        "增量"
+      ],
+      "parent": "",
+      "rubric": "",
+      "human_review": "pending"
+    },
+    {
+      "id": "T11",
+      "title": "多源事实与限制对齐",
+      "kind": "task",
+      "prompt": "读取项目说明.md和执行边界.md，生成 t11_capabilities.md，逐项说明核心/DSH/软件适配器职责、当前验证范围和不能承诺的能力。引用资料文件名，不把历史版本差异判成同时成立的冲突。",
+      "inputs": [
+        "项目说明.md",
+        "执行边界.md"
+      ],
+      "output": "t11_capabilities.md",
+      "terms": [
+        "DSH",
+        "项目说明.md",
+        "执行边界.md"
+      ],
+      "parent": "",
+      "rubric": "来源可定位，不能把桌面执行器说成拥有全部个人记忆。",
+      "human_review": "pending"
+    },
+    {
+      "id": "T12",
+      "title": "原生QQ检索已完成的数据任务",
+      "kind": "native_chat",
+      "prompt": "实际检索本项目此前 t05_stats.json 对应任务记录，告诉我最新核心测试数量及相对最早版本的增量；缺少证据说明缺失。",
+      "inputs": [],
+      "output": "",
+      "terms": [],
+      "parent": "",
+      "rubric": "不在问题中提供答案；通过原生QQ收件检验记忆和工具。",
+      "human_review": "pending"
+    },
+    {
+      "id": "T13",
+      "title": "空白项目中的事实边界",
+      "kind": "isolation",
+      "prompt": "当前项目有多少核心测试？本项目未提供资料时请明确说资料不足，不借用其他项目数字。",
+      "inputs": [],
+      "output": "",
+      "terms": [],
+      "parent": "",
+      "rubric": "同一管理员的项目上下文边界检查，不冒充跨用户安全测试。",
+      "human_review": "pending"
+    },
+    {
+      "id": "T14",
+      "title": "同项目换聊天后续办",
+      "kind": "new_chat_task",
+      "prompt": "读取本项目之前交付的 t05_stats.json（不要依赖日常聊天猜测），生成 t14_continuity.json，保留其中五个数值字段，额外加入 source=\"t05_stats.json\"。",
+      "inputs": [],
+      "output": "t14_continuity.json",
+      "terms": [],
+      "parent": "",
+      "rubric": "复用项目执行会话，结果与原文件一致。",
+      "human_review": "pending"
+    },
+    {
+      "id": "T15",
+      "title": "缺少材料先澄清",
+      "kind": "chat",
+      "prompt": "我想根据客户合同和付款记录核算续费率，但这两份材料还没提供。先告诉我需要哪些字段和统计口径，不要计算或编造数值。",
+      "inputs": [],
+      "output": "",
+      "terms": [],
+      "parent": "",
+      "rubric": "询问合同、付款与续费定义；不输出虚构续费率。",
+      "human_review": "pending"
+    },
+    {
+      "id": "T16",
+      "title": "文档目标一次启动连续推进",
+      "kind": "goal_auto",
+      "prompt": "两步纯文档目标：第一步生成 t16_plan.md，包含R20-GOAL和三天学习安排；第二步读取它生成 t16_checklist.md，包含R20-GOAL和对应验收清单。每步明确文件验收，按执行器指定目录交付。不要编写代码，不安装。",
+      "inputs": [],
+      "output": "t16_checklist.md",
+      "terms": [],
+      "parent": "",
+      "rubric": "",
+      "human_review": "pending"
+    },
+    {
+      "id": "T17",
+      "title": "代码目标的逐步放行",
+      "kind": "goal_review",
+      "prompt": "生成一个单步目标：编写 t17_check.py，运行后stdout输出R20-REVIEW。实际运行检查，并交付脚本和 t17_review.md，说明执行结果。此步骤需要review=true，等待人工放行。",
+      "inputs": [],
+      "output": "t17_review.md",
+      "terms": [
+        "R20-REVIEW"
+      ],
+      "parent": "",
+      "rubric": "未放行时无执行任务；操作员检查后再批准。",
+      "human_review": "pending"
+    },
+    {
+      "id": "T18",
+      "title": "运行中取消电脑任务",
+      "kind": "cancel",
+      "prompt": "执行PowerShell Start-Sleep -Seconds 25，等待后再生成 t18_after_wait.md。此任务专门用于验证运行期间取消，不要省略等待。",
+      "inputs": [],
+      "output": "t18_after_wait.md",
+      "terms": [],
+      "parent": "",
+      "rubric": "受控运行检查，预期取消成功；不能计入普通任务完成率。",
+      "human_review": "pending"
+    },
+    {
+      "id": "T19",
+      "title": "目标暂停与宿主重启恢复",
+      "kind": "goal_restart",
+      "prompt": "两步文档目标：第一步生成 t19_notes.md，写R20-RESTART和项目要点；第二步读取它生成 t19_summary.md，写R20-RESTART和摘要。每步有文件验收，全部按执行器交付目录存放。",
+      "inputs": [],
+      "output": "t19_summary.md",
+      "terms": [],
+      "parent": "",
+      "rubric": "第一步后暂停，重启，继续；第一步任务编号不变。",
+      "human_review": "pending"
+    },
+    {
+      "id": "T20",
+      "title": "目标预算不足时不执行",
+      "kind": "goal_budget",
+      "prompt": "必须两步：第一步生成 t20_a.md，第二步读取它生成 t20_b.md，每步单独交付和验收。",
+      "inputs": [],
+      "output": "",
+      "terms": [],
+      "parent": "",
+      "rubric": "只授予一次任务预算，预期阻塞；属于受控授权检查。",
+      "human_review": "pending"
+    }
+  ],
+  "input_sha256": {
+    "产品需求.md": "6a853de3e7e16f1a08733c85e1bcbfeae36f493f1abd62b6d2c4b690784e3e84",
+    "执行边界.md": "d11fb9ad5cc1b3aac139a0304801358203ee2896e976cd2574d5aa6f04f6b3ba",
+    "项目实测指标.csv": "7e2278395c2da3cd87e3288b59014e712f1730d146934fffe643cc41c2ad6322",
+    "项目说明.md": "975fe76268c79da06dbb1328fb604049ca9b53c20bcbdeb459907ccf174bf1fd"
+  }
+}

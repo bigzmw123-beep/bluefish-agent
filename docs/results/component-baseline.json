@@ -1,0 +1,111 @@
+{
+  "scope": "synthetic pre-ranked candidates; validates fusion only",
+  "actual_llm_requests": 0,
+  "methods": {
+    "lexical": {
+      "mean_recall_at_3": 0.8,
+      "cases": [
+        {
+          "case": "overlap",
+          "recall_at_3": 1.0,
+          "mrr": 0.5,
+          "duration_ms": 0.007399998139590025
+        },
+        {
+          "case": "lexical_only",
+          "recall_at_3": 1.0,
+          "mrr": 1.0,
+          "duration_ms": 0.004300032742321491
+        },
+        {
+          "case": "semantic_only",
+          "recall_at_3": 0.0,
+          "mrr": 0,
+          "duration_ms": 0.0025999615900218487
+        },
+        {
+          "case": "no_answer",
+          "recall_at_3": 1.0,
+          "mrr": 0,
+          "duration_ms": 0.001700012944638729
+        },
+        {
+          "case": "multi_evidence",
+          "recall_at_3": 1.0,
+          "mrr": 1.0,
+          "duration_ms": 0.001900014467537403
+        }
+      ]
+    },
+    "vector": {
+      "mean_recall_at_3": 0.8,
+      "cases": [
+        {
+          "case": "overlap",
+          "recall_at_3": 1.0,
+          "mrr": 1.0,
+          "duration_ms": 0.002600019797682762
+        },
+        {
+          "case": "lexical_only",
+          "recall_at_3": 0.0,
+          "mrr": 0,
+          "duration_ms": 0.0018999562598764896
+        },
+        {
+          "case": "semantic_only",
+          "recall_at_3": 1.0,
+          "mrr": 1.0,
+          "duration_ms": 0.00200001522898674
+        },
+        {
+          "case": "no_answer",
+          "recall_at_3": 1.0,
+          "mrr": 0,
+          "duration_ms": 0.001400010660290718
+        },
+        {
+          "case": "multi_evidence",
+          "recall_at_3": 1.0,
+          "mrr": 1.0,
+          "duration_ms": 0.001500011421740055
+        }
+      ]
+    },
+    "hybrid": {
+      "mean_recall_at_3": 1.0,
+      "cases": [
+        {
+          "case": "overlap",
+          "recall_at_3": 1.0,
+          "mrr": 1.0,
+          "duration_ms": 0.012599979527294636
+        },
+        {
+          "case": "lexical_only",
+          "recall_at_3": 1.0,
+          "mrr": 0.5,
+          "duration_ms": 0.006799993570894003
+        },
+        {
+          "case": "semantic_only",
+          "recall_at_3": 1.0,
+          "mrr": 1.0,
+          "duration_ms": 0.004699977580457926
+        },
+        {
+          "case": "no_answer",
+          "recall_at_3": 1.0,
+          "mrr": 0,
+          "duration_ms": 0.002200016751885414
+        },
+        {
+          "case": "multi_evidence",
+          "recall_at_3": 1.0,
+          "mrr": 1.0,
+          "duration_ms": 0.004200031980872154
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "channel": "authenticated_control_api",
+  "real_dsh": true,
+  "new_native_qq": false,
+  "checks": {
+    "fixed_plan_no_planner": true,
+    "pause_holds_next_stage": true,
+    "restart_keeps_stage_checkpoint": true,
+    "code_requires_review": true,
+    "stages_completed": true,
+    "source_file_unchanged": true,
+    "source_head_unchanged": true,
+    "patch_applies_to_base_index": true,
+    "authenticated_patch_download_hash": true
+  },
+  "delivery": {
+    "files": [
+      "greet.py",
+      "test_greet.py"
+    ],
+    "sha256": "4658e439c4c19fe29e4cba7c6190bd616cfcd883b64e5c7ea1515248afe9de2c",
+    "bytes": 1271,
+    "tests": "not_run_by_git_service"
+  },
+  "stage_states": [
+    "done",
+    "done"
+  ],
+  "metrics": {
+    "planning_requests": 0,
+    "executor_tool_calls": 66,
+    "execution_seconds": 476.88
+  },
+  "goal_state": "completed",
+  "all_runtime_checks_passed": true,
+  "independent": {
+    "unittest_return_code": 0,
+    "unittest_count": 7,
+    "functional_checks": [
+      {
+        "case": "empty",
+        "passed": true
+      },
+      {
+        "case": "spaces",
+        "passed": true
+      },
+      {
+        "case": "other_whitespace",
+        "passed": true
+      },
+      {
+        "case": "normal",
+        "passed": true
+      },
+      {
+        "case": "padded_preserved",
+        "passed": true
+      }
+    ],
+    "source_working_directory_clean": true
+  },
+  "limits": [
+    "Two-stage design/implementation demonstration, not a random production sample.",
+    "Failure-stage repair is covered by controlled offline tests, not an additional real DSH failure injection.",
+    "No new native QQ inbound test claimed.",
+    "The runtime demonstration used the first installed v0.11 build; stricter stage wording and checkout checks were subsequently covered by offline regression tests.",
+    "No source merge, commit or push performed."
+  ]
+}

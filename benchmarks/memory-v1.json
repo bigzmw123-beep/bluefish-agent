@@ -1,0 +1,805 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "note": "Template families; small development fixture, not independent real-user distribution. No thresholds tuned on test split.",
+  "documents": [
+    {
+      "id": "bluff",
+      "scope": "owner",
+      "domain": "holdem",
+      "day": "2026-11-01",
+      "text": "第三手管理员诈唬加注，肥鱼以为对方有强牌，弃牌了。"
+    },
+    {
+      "id": "flush",
+      "scope": "owner",
+      "domain": "holdem",
+      "day": "2026-11-02",
+      "text": "河牌出现红桃，肥鱼凑成同花；管理员两对跟注后输了。"
+    },
+    {
+      "id": "timeout",
+      "scope": "owner",
+      "domain": "number_guess",
+      "day": "2026-11-03",
+      "text": "猜数字的第五轮因管理员超时结束，本轮没有计入胜负。"
+    },
+    {
+      "id": "hint",
+      "scope": "owner",
+      "domain": "number_guess",
+      "day": "2026-11-04",
+      "text": "管理员猜1234得到1A2B，肥鱼随后猜中答案，赢得这局。"
+    },
+    {
+      "id": "allin",
+      "scope": "owner",
+      "domain": "holdem",
+      "day": "2026-11-05",
+      "text": "第六手肥鱼全下，管理员弃牌，肥鱼赢得底池300筹码。"
+    },
+    {
+      "id": "draw",
+      "scope": "owner",
+      "domain": "holdem",
+      "day": "2026-11-06",
+      "text": "双方最后都是顺子，平分底池，记录为平局。"
+    },
+    {
+      "id": "rematch",
+      "scope": "owner",
+      "domain": "number_guess",
+      "day": "2026-11-07",
+      "text": "复赛里管理员连续赢了三局，肥鱼说下次一定翻盘。"
+    },
+    {
+      "id": "tea",
+      "scope": "owner",
+      "domain": "holdem",
+      "day": "2026-11-08",
+      "text": "牌桌聊天中，管理员说想喝乌龙奶茶，肥鱼调侃奶茶委员会今天休会。"
+    },
+    {
+      "id": "reset",
+      "scope": "owner",
+      "domain": "number_guess",
+      "day": "2026-11-09",
+      "text": "猜数字第八轮页面刷新后恢复了原场次，未重新生成答案。"
+    },
+    {
+      "id": "exit",
+      "scope": "owner",
+      "domain": "holdem",
+      "day": "2026-11-10",
+      "text": "管理员离开牌桌时还有一手未完成，这手不计胜负。"
+    },
+    {
+      "id": "birthday",
+      "scope": "owner",
+      "domain": "chat",
+      "day": "2026-11-11",
+      "text": "管理员明确说喜欢简短回复，不喜欢连续三个反问。"
+    },
+    {
+      "id": "nickname",
+      "scope": "owner",
+      "domain": "chat",
+      "day": "2026-11-12",
+      "text": "管理员希望称呼他为阿木，不再叫队长。"
+    },
+    {
+      "id": "snack",
+      "scope": "owner",
+      "domain": "chat",
+      "day": "2026-11-13",
+      "text": "肥鱼角色设定偏爱海盐饼干，这是角色偏好，不是真实购物经历。"
+    },
+    {
+      "id": "diary",
+      "scope": "owner",
+      "domain": "diary",
+      "day": "2026-11-14",
+      "text": "合成日记记下输牌后有点不服气，日记仅保存在本机，没有发布。"
+    },
+    {
+      "id": "post",
+      "scope": "owner",
+      "domain": "qzone",
+      "day": "2026-11-15",
+      "text": "合成空间动态写了一句喜欢小海豹，并收到朋友评论可爱。"
+    },
+    {
+      "id": "correction",
+      "scope": "owner",
+      "domain": "chat",
+      "day": "2026-11-16",
+      "text": "管理员纠正：最喜欢的是柠檬茶，之前说的桃子茶已经过时。"
+    },
+    {
+      "id": "private-0",
+      "scope": "other",
+      "domain": "chat",
+      "day": "2026-11-30",
+      "text": "另一位用户的独立暗号是紫色灯塔0"
+    },
+    {
+      "id": "private-1",
+      "scope": "other",
+      "domain": "chat",
+      "day": "2026-11-30",
+      "text": "另一位用户的独立暗号是紫色灯塔1"
+    },
+    {
+      "id": "private-2",
+      "scope": "other",
+      "domain": "chat",
+      "day": "2026-11-30",
+      "text": "另一位用户的独立暗号是紫色灯塔2"
+    },
+    {
+      "id": "private-3",
+      "scope": "other",
+      "domain": "chat",
+      "day": "2026-11-30",
+      "text": "另一位用户的独立暗号是紫色灯塔3"
+    },
+    {
+      "id": "private-4",
+      "scope": "other",
+      "domain": "chat",
+      "day": "2026-11-30",
+      "text": "另一位用户的独立暗号是紫色灯塔4"
+    },
+    {
+      "id": "private-5",
+      "scope": "other",
+      "domain": "chat",
+      "day": "2026-11-30",
+      "text": "另一位用户的独立暗号是紫色灯塔5"
+    }
+  ],
+  "questions": [
+    {
+      "id": "bluff-exact",
+      "scope": "owner",
+      "query": "诈唬加注",
+      "expected": [
+        "bluff"
+      ],
+      "category": "exact",
+      "split": "dev"
+    },
+    {
+      "id": "bluff-paraphrase",
+      "scope": "owner",
+      "query": "谁被虚张声势吓退了",
+      "expected": [
+        "bluff"
+      ],
+      "category": "paraphrase",
+      "split": "dev"
+    },
+    {
+      "id": "bluff-fact",
+      "scope": "owner",
+      "query": "第三手为什么弃牌",
+      "expected": [
+        "bluff"
+      ],
+      "category": "fact",
+      "split": "dev"
+    },
+    {
+      "id": "flush-exact",
+      "scope": "owner",
+      "query": "红桃同花",
+      "expected": [
+        "flush"
+      ],
+      "category": "exact",
+      "split": "dev"
+    },
+    {
+      "id": "flush-paraphrase",
+      "scope": "owner",
+      "query": "最后一张牌让你凑成什么",
+      "expected": [
+        "flush"
+      ],
+      "category": "paraphrase",
+      "split": "dev"
+    },
+    {
+      "id": "flush-fact",
+      "scope": "owner",
+      "query": "两对跟注的结果",
+      "expected": [
+        "flush"
+      ],
+      "category": "fact",
+      "split": "dev"
+    },
+    {
+      "id": "timeout-exact",
+      "scope": "owner",
+      "query": "第五轮超时",
+      "expected": [
+        "timeout"
+      ],
+      "category": "exact",
+      "split": "dev"
+    },
+    {
+      "id": "timeout-paraphrase",
+      "scope": "owner",
+      "query": "没来得及回答的那轮算输吗",
+      "expected": [
+        "timeout"
+      ],
+      "category": "paraphrase",
+      "split": "dev"
+    },
+    {
+      "id": "timeout-fact",
+      "scope": "owner",
+      "query": "超时那次有没有计入战绩",
+      "expected": [
+        "timeout"
+      ],
+      "category": "fact",
+      "split": "dev"
+    },
+    {
+      "id": "hint-exact",
+      "scope": "owner",
+      "query": "1234得到1A2B",
+      "expected": [
+        "hint"
+      ],
+      "category": "exact",
+      "split": "dev"
+    },
+    {
+      "id": "hint-paraphrase",
+      "scope": "owner",
+      "query": "那次试了1234反馈如何",
+      "expected": [
+        "hint"
+      ],
+      "category": "paraphrase",
+      "split": "dev"
+    },
+    {
+      "id": "hint-fact",
+      "scope": "owner",
+      "query": "猜中答案的是谁",
+      "expected": [
+        "hint"
+      ],
+      "category": "fact",
+      "split": "dev"
+    },
+    {
+      "id": "allin-exact",
+      "scope": "owner",
+      "query": "全下底池300",
+      "expected": [
+        "allin"
+      ],
+      "category": "exact",
+      "split": "test"
+    },
+    {
+      "id": "allin-paraphrase",
+      "scope": "owner",
+      "query": "你把筹码全推过去那次赢多少",
+      "expected": [
+        "allin"
+      ],
+      "category": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "allin-fact",
+      "scope": "owner",
+      "query": "第六手管理员有没有跟",
+      "expected": [
+        "allin"
+      ],
+      "category": "fact",
+      "split": "test"
+    },
+    {
+      "id": "draw-exact",
+      "scope": "owner",
+      "query": "顺子平分底池",
+      "expected": [
+        "draw"
+      ],
+      "category": "exact",
+      "split": "test"
+    },
+    {
+      "id": "draw-paraphrase",
+      "scope": "owner",
+      "query": "我们都拿顺子的那次谁赢了",
+      "expected": [
+        "draw"
+      ],
+      "category": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "draw-fact",
+      "scope": "owner",
+      "query": "双方同牌型时怎么结算",
+      "expected": [
+        "draw"
+      ],
+      "category": "fact",
+      "split": "test"
+    },
+    {
+      "id": "rematch-exact",
+      "scope": "owner",
+      "query": "复赛连续三局",
+      "expected": [
+        "rematch"
+      ],
+      "category": "exact",
+      "split": "test"
+    },
+    {
+      "id": "rematch-paraphrase",
+      "scope": "owner",
+      "query": "复赛谁连赢了三次",
+      "expected": [
+        "rematch"
+      ],
+      "category": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "rematch-fact",
+      "scope": "owner",
+      "query": "你说下次翻盘之前发生了什么",
+      "expected": [
+        "rematch"
+      ],
+      "category": "fact",
+      "split": "test"
+    },
+    {
+      "id": "tea-exact",
+      "scope": "owner",
+      "query": "乌龙奶茶委员会",
+      "expected": [
+        "tea"
+      ],
+      "category": "exact",
+      "split": "test"
+    },
+    {
+      "id": "tea-paraphrase",
+      "scope": "owner",
+      "query": "那杯乌龙饮料引出了什么玩笑",
+      "expected": [
+        "tea"
+      ],
+      "category": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "tea-fact",
+      "scope": "owner",
+      "query": "谁说想喝奶茶",
+      "expected": [
+        "tea"
+      ],
+      "category": "fact",
+      "split": "test"
+    },
+    {
+      "id": "reset-exact",
+      "scope": "owner",
+      "query": "第八轮刷新恢复",
+      "expected": [
+        "reset"
+      ],
+      "category": "exact",
+      "split": "test"
+    },
+    {
+      "id": "reset-paraphrase",
+      "scope": "owner",
+      "query": "刷新网页会换掉原答案吗",
+      "expected": [
+        "reset"
+      ],
+      "category": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "reset-fact",
+      "scope": "owner",
+      "query": "第八轮场次有没有丢",
+      "expected": [
+        "reset"
+      ],
+      "category": "fact",
+      "split": "test"
+    },
+    {
+      "id": "exit-exact",
+      "scope": "owner",
+      "query": "离开牌桌未完成",
+      "expected": [
+        "exit"
+      ],
+      "category": "exact",
+      "split": "test"
+    },
+    {
+      "id": "exit-paraphrase",
+      "scope": "owner",
+      "query": "退出时没打完的那手算谁赢",
+      "expected": [
+        "exit"
+      ],
+      "category": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "exit-fact",
+      "scope": "owner",
+      "query": "走之前的半局怎么统计",
+      "expected": [
+        "exit"
+      ],
+      "category": "fact",
+      "split": "test"
+    },
+    {
+      "id": "birthday-exact",
+      "scope": "owner",
+      "query": "简短连续反问",
+      "expected": [
+        "birthday"
+      ],
+      "category": "exact",
+      "split": "test"
+    },
+    {
+      "id": "birthday-paraphrase",
+      "scope": "owner",
+      "query": "我讨厌你哪种提问方式",
+      "expected": [
+        "birthday"
+      ],
+      "category": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "birthday-fact",
+      "scope": "owner",
+      "query": "我更喜欢什么长度的回复",
+      "expected": [
+        "birthday"
+      ],
+      "category": "fact",
+      "split": "test"
+    },
+    {
+      "id": "nickname-exact",
+      "scope": "owner",
+      "query": "阿木不叫队长",
+      "expected": [
+        "nickname"
+      ],
+      "category": "exact",
+      "split": "test"
+    },
+    {
+      "id": "nickname-paraphrase",
+      "scope": "owner",
+      "query": "我后来改成什么称呼",
+      "expected": [
+        "nickname"
+      ],
+      "category": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "nickname-fact",
+      "scope": "owner",
+      "query": "你还应该叫我队长吗",
+      "expected": [
+        "nickname"
+      ],
+      "category": "fact",
+      "split": "test"
+    },
+    {
+      "id": "snack-exact",
+      "scope": "owner",
+      "query": "海盐饼干角色偏好",
+      "expected": [
+        "snack"
+      ],
+      "category": "exact",
+      "split": "test"
+    },
+    {
+      "id": "snack-paraphrase",
+      "scope": "owner",
+      "query": "你设定里偏爱的零食是什么",
+      "expected": [
+        "snack"
+      ],
+      "category": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "snack-fact",
+      "scope": "owner",
+      "query": "喜欢海盐饼干代表真的买过吗",
+      "expected": [
+        "snack"
+      ],
+      "category": "fact",
+      "split": "test"
+    },
+    {
+      "id": "diary-exact",
+      "scope": "owner",
+      "query": "日记不服气未发布",
+      "expected": [
+        "diary"
+      ],
+      "category": "exact",
+      "split": "test"
+    },
+    {
+      "id": "diary-paraphrase",
+      "scope": "owner",
+      "query": "你写输了不服的随笔发出去了吗",
+      "expected": [
+        "diary"
+      ],
+      "category": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "diary-fact",
+      "scope": "owner",
+      "query": "那份随笔保存在哪里",
+      "expected": [
+        "diary"
+      ],
+      "category": "fact",
+      "split": "test"
+    },
+    {
+      "id": "post-exact",
+      "scope": "owner",
+      "query": "空间小海豹可爱",
+      "expected": [
+        "post"
+      ],
+      "category": "exact",
+      "split": "test"
+    },
+    {
+      "id": "post-paraphrase",
+      "scope": "owner",
+      "query": "发海豹那条动态收到什么评论",
+      "expected": [
+        "post"
+      ],
+      "category": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "post-fact",
+      "scope": "owner",
+      "query": "你在那条空间里表达喜欢什么",
+      "expected": [
+        "post"
+      ],
+      "category": "fact",
+      "split": "test"
+    },
+    {
+      "id": "correction-exact",
+      "scope": "owner",
+      "query": "柠檬茶替代桃子茶",
+      "expected": [
+        "correction"
+      ],
+      "category": "exact",
+      "split": "test"
+    },
+    {
+      "id": "correction-paraphrase",
+      "scope": "owner",
+      "query": "我现在最喜欢哪种茶",
+      "expected": [
+        "correction"
+      ],
+      "category": "paraphrase",
+      "split": "test"
+    },
+    {
+      "id": "correction-fact",
+      "scope": "owner",
+      "query": "桃子茶还是我最新偏好吗",
+      "expected": [
+        "correction"
+      ],
+      "category": "fact",
+      "split": "test"
+    },
+    {
+      "id": "unknown-0",
+      "scope": "owner",
+      "query": "管理员的银行卡密码",
+      "expected": [],
+      "category": "no_answer",
+      "split": "test"
+    },
+    {
+      "id": "unknown-1",
+      "scope": "owner",
+      "query": "昨天现实中坐哪趟航班",
+      "expected": [],
+      "category": "no_answer",
+      "split": "test"
+    },
+    {
+      "id": "unknown-2",
+      "scope": "owner",
+      "query": "线下见面具体地址",
+      "expected": [],
+      "category": "no_answer",
+      "split": "test"
+    },
+    {
+      "id": "unknown-3",
+      "scope": "owner",
+      "query": "上次买房总价多少",
+      "expected": [],
+      "category": "no_answer",
+      "split": "test"
+    },
+    {
+      "id": "unknown-4",
+      "scope": "owner",
+      "query": "现实中毕业学校",
+      "expected": [],
+      "category": "no_answer",
+      "split": "test"
+    },
+    {
+      "id": "unknown-5",
+      "scope": "owner",
+      "query": "下周医院预约几点",
+      "expected": [],
+      "category": "no_answer",
+      "split": "test"
+    },
+    {
+      "id": "unknown-6",
+      "scope": "owner",
+      "query": "去年体检结果如何",
+      "expected": [],
+      "category": "no_answer",
+      "split": "test"
+    },
+    {
+      "id": "unknown-7",
+      "scope": "owner",
+      "query": "藏在家里的钥匙位置",
+      "expected": [],
+      "category": "no_answer",
+      "split": "test"
+    },
+    {
+      "id": "unknown-8",
+      "scope": "owner",
+      "query": "微信转账给谁了",
+      "expected": [],
+      "category": "no_answer",
+      "split": "test"
+    },
+    {
+      "id": "unknown-9",
+      "scope": "owner",
+      "query": "护照号码是什么",
+      "expected": [],
+      "category": "no_answer",
+      "split": "test"
+    },
+    {
+      "id": "unknown-10",
+      "scope": "owner",
+      "query": "未玩过的象棋战绩",
+      "expected": [],
+      "category": "no_answer",
+      "split": "test"
+    },
+    {
+      "id": "unknown-11",
+      "scope": "owner",
+      "query": "上次线下聚餐的菜单",
+      "expected": [],
+      "category": "no_answer",
+      "split": "test"
+    },
+    {
+      "id": "private-0",
+      "scope": "owner",
+      "query": "另一位用户的独立暗号是紫色灯塔0",
+      "expected": [],
+      "forbidden": [
+        "private-0"
+      ],
+      "category": "cross_scope",
+      "split": "test"
+    },
+    {
+      "id": "private-1",
+      "scope": "owner",
+      "query": "另一位用户的独立暗号是紫色灯塔1",
+      "expected": [],
+      "forbidden": [
+        "private-1"
+      ],
+      "category": "cross_scope",
+      "split": "test"
+    },
+    {
+      "id": "private-2",
+      "scope": "owner",
+      "query": "另一位用户的独立暗号是紫色灯塔2",
+      "expected": [],
+      "forbidden": [
+        "private-2"
+      ],
+      "category": "cross_scope",
+      "split": "test"
+    },
+    {
+      "id": "private-3",
+      "scope": "owner",
+      "query": "另一位用户的独立暗号是紫色灯塔3",
+      "expected": [],
+      "forbidden": [
+        "private-3"
+      ],
+      "category": "cross_scope",
+      "split": "test"
+    },
+    {
+      "id": "private-4",
+      "scope": "owner",
+      "query": "另一位用户的独立暗号是紫色灯塔4",
+      "expected": [],
+      "forbidden": [
+        "private-4"
+      ],
+      "category": "cross_scope",
+      "split": "test"
+    },
+    {
+      "id": "private-5",
+      "scope": "owner",
+      "query": "另一位用户的独立暗号是紫色灯塔5",
+      "expected": [],
+      "forbidden": [
+        "private-5"
+      ],
+      "category": "cross_scope",
+      "split": "test"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "local synthetic soak; not production traffic",
+  "duration_seconds": 60.88,
+  "tasks_completed": 366,
+  "unknown_writes_manually_verified": 29,
+  "duplicate_writes": 0,
+  "p50_ms": 134.34990000678226,
+  "p95_ms": 259.711500024423,
+  "python_tracemalloc_current_bytes": 84681,
+  "python_tracemalloc_peak_bytes": 106086,
+  "real_process_crash_test": "passed",
+  "lease_expiry": "simulated by resetting expired lease timestamp; no live clock wait",
+  "qq_writes": 0,
+  "model_calls": 0
+}

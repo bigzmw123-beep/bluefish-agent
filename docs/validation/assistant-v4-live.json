@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-06",
+  "dsh_version": "0.2.1-rc.5 desktop-bundled",
+  "real_dsh_execution": true,
+  "real_qq_api_used": true,
+  "target": "configured owner private chat only",
+  "task_state": "completed",
+  "initial_attempt": "failed on Windows workspace ACL; preserved, not silently retried",
+  "fix": "grant current owner control on the new task directory only; workspace-write retained",
+  "permission_mode": "workspace-write",
+  "independent_script_check": {
+    "exit_code": 0,
+    "stdout": "5050",
+    "ast_inspected": true
+  },
+  "text_notifications_confirmed": 3,
+  "file_uploads_confirmed": 2,
+  "artifacts": [
+    {
+      "name": "sum_demo.py",
+      "bytes": 213,
+      "sha256": "3ade3844c4b9845655bbd5b630024387e2a7a835cfaf2727ddb4c25ca114272f"
+    },
+    {
+      "name": "电脑助手使用说明.md",
+      "bytes": 2628,
+      "sha256": "297fd52519cafba6122d47a498b0ef1fc4c4f07ba6c32236632d013e92967184"
+    }
+  ],
+  "same_request_no_new_job": true,
+  "task_summary_in_daily_memory": true,
+  "task_board_http": 200,
+  "artifact_download_http": 200,
+  "download_hash_matches": true,
+  "unauthenticated_download_http": 401,
+  "native_qq_inbound_verified": true,
+  "human_read_receipt_verified": false,
+  "native_qq_task": {
+    "state": "completed",
+    "entry": "latest owner native message caught up after quoted-command and SDK compatibility fixes",
+    "text_notifications_confirmed": 3,
+    "file_uploads_confirmed": 1,
+    "artifact_bytes": 6041,
+    "artifact_sha256": "a0d6f559762bc6b95175839b24dd09f594a12994876e7ea54ae4d8a56c31310f",
+    "independent_content_checks": "UTF-8 Markdown with all three day sections, schedule tables and self-check checklist"
+  }
+}
