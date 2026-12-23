@@ -83,6 +83,11 @@ class HandoffTests(unittest.TestCase):
             with self.assertRaises(ProviderError):p.send('b','a'*32,'task')
         with patch('urllib.request.urlopen',return_value=io.BytesIO(b'{}')):
             with self.assertRaises(ProviderError):p.request('message/send',{})
+        with patch.object(p,'access_token',return_value='fake'),patch.object(p,'request',return_value={'errcode':0,'msgid':'probe'}) as request:
+            self.assertEqual(p.send_test_text('b')['msgid'],'probe')
+            payload=request.call_args.args[2];self.assertEqual(payload['touser'],'b');self.assertEqual(payload['msgtype'],'text');self.assertNotIn('url',payload)
+            with self.assertRaises(Denied):p.send_test_text('outsider')
+            self.assertEqual(request.call_count,1)
     def test_simulation_explicit_and_loopback_only(self):
         with self.assertRaises(ValueError):Config('simulation','0','','a','b','https://public.example.invalid',True)
         self.assertTrue(SimulatedWeCom().send('b','a'*32,'task')['simulated'])

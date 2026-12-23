@@ -60,6 +60,11 @@ class WeCom:
         v=self.request('message/send',{'access_token':self.access_token()},{'touser':user,'msgtype':'textcard','agentid':int(self.config.agent),'textcard':{'title':title,'description':'点击查看任务详情与回复。','url':self.config.base_url+'/tasks/'+task_id,'btntxt':'查看任务'}})
         if v.get('invaliduser') or v.get('invalidparty') or v.get('invalidtag'):raise ProviderError('接收人无效或不在应用可见范围')
         return {'msgid':str(v.get('msgid','')),'simulated':False}
+    def send_test_text(self,user):
+        if user not in (self.config.user_a,self.config.user_b):raise Denied('仅能给已配置测试成员发信')
+        v=self.request('message/send',{'access_token':self.access_token()},{'touser':user,'msgtype':'text','agentid':int(self.config.agent),'text':{'content':'【肥鱼应用连接测试】这是一条测试通知，无需执行任何工作。收到后请告知测试发起人。'}})
+        if v.get('invaliduser') or v.get('invalidparty') or v.get('invalidtag'):raise ProviderError('接收人无效或不在应用可见范围')
+        return {'msgid':str(v.get('msgid','')),'simulated':False}
 
 class SimulatedWeCom:
     def identity(self,code):raise Denied('模拟模式不接受真实授权码')
