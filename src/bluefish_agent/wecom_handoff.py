@@ -4,7 +4,7 @@ from pathlib import Path
 from contextlib import contextmanager
 from http.cookies import SimpleCookie
 from urllib.parse import urlencode,urlsplit,parse_qs
-import argparse,hashlib,html,json,os,re,secrets,sqlite3,threading,time,urllib.request
+import argparse,hashlib,html,ipaddress,json,os,re,secrets,sqlite3,threading,time,urllib.request
 from wsgiref.simple_server import make_server,WSGIRequestHandler
 
 class Denied(ValueError):pass
@@ -43,7 +43,15 @@ class WeCom:
         except ProviderError:raise
         except Exception:raise ProviderError('接口连接失败，发送结果可能未知') from None
         if not isinstance(value,dict) or 'errcode' not in value:raise ProviderError('企业微信接口回执不完整')
-        if value['errcode']!=0:raise ProviderError('企业微信错误码 '+str(value['errcode']))
+        if value['errcode']!=0:
+            message='企业微信错误码 '+str(value['errcode'])
+            if value['errcode']==60020:
+                message+='：调用来源不在应用的企业可信IP范围'
+                match=re.search(r'from\s+ip\s*:\s*([0-9a-fA-F:.]+)',str(value.get('errmsg','')),re.I)
+                if match:
+                    try:message+='；接口识别的出口IP：'+str(ipaddress.ip_address(match[1]))
+                    except ValueError:pass
+            raise ProviderError(message)
         return value
     def access_token(self):
         with self.lock:
@@ -55,6 +63,10 @@ class WeCom:
         v=self.request('auth/getuserinfo',{'access_token':self.access_token(),'code':code})
         if not v.get('UserId'):raise Denied('仅允许已配置的企业内部成员')
         return v['UserId']
+    def check_application(self):
+        value=self.request('agent/get',{'access_token':self.access_token(),'agentid':self.config.agent})
+        if str(value.get('agentid',''))!=self.config.agent:raise ProviderError('应用身份回执不匹配')
+        return {'application_access_verified':True}
     def send(self,user,task_id,kind):
         title='收到一项协作任务' if kind=='task' else '协作任务已有回复'
         v=self.request('message/send',{'access_token':self.access_token()},{'touser':user,'msgtype':'textcard','agentid':int(self.config.agent),'textcard':{'title':title,'description':'点击查看任务详情与回复。','url':self.config.base_url+'/tasks/'+task_id,'btntxt':'查看任务'}})

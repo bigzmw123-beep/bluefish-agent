@@ -9,7 +9,7 @@ def main():
     directory=Path(os.environ.get('LOCALAPPDATA',str(Path.home()/'.local/share')))/'BlueFish/wecom-demo';directory.mkdir(parents=True,exist_ok=True)
     settings=directory/'settings.json';journal=directory/'notification-checks.jsonl'
     saved=json.loads(settings.read_text('utf-8')) if settings.exists() else {};events=queue.Queue();busy=False;last_batch=[]
-    window=tk.Tk();window.title('肥鱼 · 企业微信连接测试');window.geometry('720x680')
+    window=tk.Tk();window.title('肥鱼 · 企业微信连接测试（含出口IP诊断）');window.geometry('760x710')
     box=ttk.Frame(window,padding=24);box.pack(fill='both',expand=True)
     ttk.Label(box,text='先检查应用，再验证两个人能收到通知',font=('Microsoft YaHei UI',15)).pack(anchor='w')
     ttk.Label(box,text='无需服务器和域名；发送能力仍取决于应用可见范围、可信IP等配置。\n密钥只保存在当前窗口内存，不写文件、不显示到日志。').pack(anchor='w',pady=(8,15))
@@ -36,7 +36,8 @@ def main():
         last_batch=[]
         def work():
             try:
-                p=WeCom(c);p.access_token();events.put(('log','应用凭据校验通过。尚不代表能发送消息或网页登录成功。'))
+                p=WeCom(c);p.access_token();events.put(('log','应用凭据校验通过，继续检查应用接口访问权限…'))
+                p.check_application();events.put(('log','应用接口访问通过。尚不代表两位成员收到消息或网页登录成功。'))
                 if action=='send':
                     for role,user in [('A',c.user_a),('B',c.user_b)]:
                         identity=secrets.token_hex(12);append({'id':identity,'at':time.time(),'recipient':user,'role':role,'state':'sending'})

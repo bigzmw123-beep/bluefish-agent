@@ -88,6 +88,12 @@ class HandoffTests(unittest.TestCase):
             payload=request.call_args.args[2];self.assertEqual(payload['touser'],'b');self.assertEqual(payload['msgtype'],'text');self.assertNotIn('url',payload)
             with self.assertRaises(Denied):p.send_test_text('outsider')
             self.assertEqual(request.call_count,1)
+        raw=json.dumps({'errcode':60020,'errmsg':'not allowed, from ip:203.0.113.7, more info: https://example.invalid/?secret=PRIVATE'}).encode()
+        with patch('urllib.request.urlopen',return_value=io.BytesIO(raw)):
+            with self.assertRaises(ProviderError) as caught:p.request('agent/get',{})
+            self.assertIn('203.0.113.7',str(caught.exception));self.assertNotIn('PRIVATE',str(caught.exception))
+        with patch.object(p,'access_token',return_value='fake'),patch.object(p,'request',return_value={'errcode':0,'agentid':1}) as request:
+            self.assertTrue(p.check_application()['application_access_verified']);self.assertEqual(request.call_args.args[0],'agent/get')
     def test_simulation_explicit_and_loopback_only(self):
         with self.assertRaises(ValueError):Config('simulation','0','','a','b','https://public.example.invalid',True)
         self.assertTrue(SimulatedWeCom().send('b','a'*32,'task')['simulated'])
