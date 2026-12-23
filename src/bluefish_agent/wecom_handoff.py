@@ -119,20 +119,21 @@ class Handoff:
             if not row or row['expires']<time.time() or not secrets.compare_digest(row['browser_hash'],digest(browser)):raise Denied('登录校验失败，请重新打开应用')
             db.execute('DELETE FROM oauth_states WHERE state_hash=?',(digest(state),))
         user=self.provider.identity(code);return self.session(user),row['target']
-    def create(self,user,content):
+    def create(self,user,content,*,notify=True):
         self.member(user)
         if user!=self.config.user_a:raise Denied('首版只允许发起人创建任务')
         content=content.strip()
         if not 1<=len(content)<=2000:raise ValueError('任务内容须为1至2000字')
         identity=secrets.token_hex(16)
         with self.db() as db:db.execute('INSERT INTO handoff_tasks VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(identity,self.config.corp,user,self.config.user_b,content,'pending','',time.time(),None,'pending','not_needed','','','',''))
-        self.notify(identity,'task');return identity
+        if notify:self.notify(identity,'task')
+        return identity
     def get(self,user,identity):
         self.member(user)
         with self.db() as db:row=db.execute('SELECT * FROM handoff_tasks WHERE task_id=? AND corp=?',(identity,self.config.corp)).fetchone()
         if not row or user not in (row['issuer'],row['recipient']):raise Denied('无权访问此任务')
         return dict(row)
-    def reply(self,user,identity,text):
+    def reply(self,user,identity,text,*,notify=True):
         row=self.get(user,identity)
         if user!=row['recipient']:raise Denied('只有指定接收人可以回复')
         text=text.strip()
@@ -140,7 +141,7 @@ class Handoff:
         with self.db() as db:
             changed=db.execute("UPDATE handoff_tasks SET state='replied',reply=?,replied=?,result_notice='pending' WHERE task_id=? AND corp=? AND recipient=? AND state='pending'",(text,time.time(),identity,self.config.corp,user)).rowcount
             if changed!=1:raise Conflict('任务已经回复，首版不支持追加或覆盖')
-        self.notify(identity,'result')
+        if notify:self.notify(identity,'result')
     def notify(self,identity,kind):
         if kind not in ('task','result'):raise ValueError('未知通知')
         column=kind+'_notice';error=kind+'_error';receipt=kind+'_receipt'
