@@ -111,22 +111,32 @@ class Assistant(MaiBotPlugin):
             await self.ctx.send.text(text,stream_id);return True,'交付状态已返回',2
         except Exception as error:
             await self.ctx.send.text('交付未完成：'+(str(error)[:200] if isinstance(error,ValueError) else type(error).__name__),stream_id);return False,'交付未确认',2
+    def model_settings(self):
+        doc=tomllib.loads((ROOT/'BlueFish/config/model_config.toml').read_text('utf-8'))
+        provider=next(p for p in doc['api_providers'] if p['name']=='DeepSeek')
+        model=next((m['model_identifier'] for m in doc['models'] if m.get('api_provider')=='DeepSeek' and 'flash' in m.get('name','')),None)
+        return provider,model
     def environment(self):
-        doc=tomllib.loads((ROOT/'BlueFish/config/model_config.toml').read_text('utf-8'));provider=next(p for p in doc['api_providers'] if p['name']=='DeepSeek')
+        provider,_=self.model_settings()
         env=os.environ.copy();env.update(ELECTRON_RUN_AS_NODE='1',DEEPSEEK_API_KEY=provider['api_key']);return env
     def start_worker(self):
-        env=self.environment()
+        provider,model=self.model_settings()
         if self.config.plugin.desktop_runtime:
             if not self.channel:raise ValueError('请先安装DSH桌面通道；不会回退到另一套执行器')
             self.core=AssistantCore(self.store,self.conversations)
             self.task_boundary=TaskBoundary(self.core.projects)
-            self.worker=SharedWorker(self.store,self.channel,self.conversations,self.config.plugin.timeout_seconds,[env['DEEPSEEK_API_KEY']],self.task_boundary.brief,self.task_boundary.conversation)
-        else:self.worker=DshWorker(self.store,self.settings['command'],self.environment,self.workspaces,self.settings['overlay'],self.config.plugin.timeout_seconds,[env['DEEPSEEK_API_KEY']])
+            self.worker=SharedWorker(self.store,self.channel,self.conversations,self.config.plugin.timeout_seconds,[provider['api_key']],self.task_boundary.brief,self.task_boundary.conversation)
+        else:self.worker=DshWorker(self.store,self.settings['command'],self.environment,self.workspaces,self.settings['overlay'],self.config.plugin.timeout_seconds,[provider['api_key']])
         if self.config.plugin.desktop_runtime:
             from bluefish_agent.task_delivery import TaskDelivery
             self.computer=ComputerExecutor(self.worker,TaskDelivery(self.store,self.workspaces,self.task_boundary.brief))
             if not getattr(self,'release_task',None) or self.release_task.done():self.release_task=asyncio.create_task(self.watch_releases())
+            from bluefish_agent.agent_core.planning import host_runtime
+            self.computer.delivery.planning=host_runtime(self.store,'qq',self.generate_dialogue)
             self.core.register('dsh_desktop',self.computer)
+            from bluefish_agent.solver import install
+            if model:
+                self.computer=install(self.core,self.workspaces,provider,model,'qq',attached=self.task_boundary.repositories.active)
             self.core.register('dialogue',DialogueExecutor(self.store,self.core.projects,self.generate_dialogue,self.execute_software,self.computer,self.persona(),create_goal=lambda job:self.goals.create(job['scope'],job['task'],context(self.store,job['id'])['conversation_id'],request_key=job['id'])))
             for scope in {c['scope'] for c in self.conversations.list_all()}:
                 self.core.projects.bootstrap(scope)
@@ -441,14 +451,14 @@ class Assistant(MaiBotPlugin):
                     if reference['question']:raise ValueError(reference['question'])
                     parent_id=reference['parent_id']
             if action=='create_with_file':
-                from bluefish_agent.qq_task_inputs import collect
+                from bluefish_agent.qq_task_inputs import collect_recent, file_count
                 with self.store.db() as db:existing=db.execute('SELECT id FROM jobs WHERE scope=? AND request_key=?',(stream_id,request_key)).fetchone()
                 if existing:
                     from bluefish_agent.task_context import context
                     input_ids=context(self.store,existing['id']).get('input_ids',[])
                 else:
-                    item=await collect(self.ctx,self.store,stream_id,self.owner_id,ROOT,request_key=request_key)
-                    input_ids=[item['id']]
+                    items=await collect_recent(self.ctx,self.store,stream_id,self.owner_id,ROOT,request_key=request_key,count=file_count(task))
+                    input_ids=[item['id'] for item in items]
             if self.config.plugin.desktop_runtime:
                 job=self.core.submit(stream_id,request_key,task,title,parent_id=parent_id,input_ids=input_ids,acceptance=acceptance,conversation_id=conversation_id,kind='chat' if action=='chat' else 'task')
             else:
@@ -532,7 +542,7 @@ class Assistant(MaiBotPlugin):
             elif name=='/任务状态':result=await self.operate('status',task_id=argument,stream_id=stream_id)
             elif name=='/取消任务':result=await self.operate('cancel',task_id=argument,stream_id=stream_id)
             else:
-                await self.ctx.send.text('/任务 具体要求：交给DSH后台处理\n/附件任务 要求：处理五分钟内刚发的文件\n/续任务 要求：继续修改最近任务（可先写编号）\n/任务列表\n/任务状态 编号\n/取消任务 编号\n文件在每个任务的 outputs 中，完成后会私聊回传。',stream_id);return True,'任务帮助',2
+                await self.ctx.send.text('/任务 具体要求：后台处理\n/附件任务 要求：处理五分钟内最近一份文件\n/附件任务 最近2份 按地区汇总销售额，输出 summary.json（最多5份）\n/续任务 要求：继续修改最近任务（可先写编号）\n/任务列表\n/任务状态 编号\n/取消任务 编号\n文件在每个任务的 outputs 中，完成后会私聊回传。',stream_id);return True,'任务帮助',2
             if name in ('/任务','/电脑任务','/附件任务','/续任务') and result.get('success'):
                 from bluefish_agent.task_lifecycle import directive
                 if directive(argument)['mode']=='retry':

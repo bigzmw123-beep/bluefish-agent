@@ -1,0 +1,191 @@
+{
+  "dsh": {
+    "engine": "dsh",
+    "fixture": "db407bf356a4554c51d8f629c13794da1c97573ef4988f36f25f687d69ec35b5",
+    "model": "deepseek-flash",
+    "rows": [
+      {
+        "task": "intervals",
+        "seconds": 75.649,
+        "status": "passed",
+        "public": 4,
+        "extra": 8,
+        "requests": 18,
+        "total_tokens": 462067,
+        "cache_read": 431104,
+        "unittest": true,
+        "output_tokens": 12524
+      },
+      {
+        "task": "stock",
+        "seconds": 33.652,
+        "status": "passed",
+        "public": 4,
+        "extra": 8,
+        "requests": 12,
+        "total_tokens": 147481,
+        "cache_read": 136832,
+        "unittest": true,
+        "output_tokens": 4246
+      },
+      {
+        "task": "freight",
+        "seconds": 44.465,
+        "status": "passed",
+        "public": 4,
+        "extra": 8,
+        "requests": 11,
+        "total_tokens": 144671,
+        "cache_read": 133248,
+        "unittest": true,
+        "output_tokens": 6848
+      }
+    ],
+    "totals": {
+      "seconds": 153.766,
+      "requests": 41,
+      "public": 12,
+      "extra": 24,
+      "total_tokens": 754219,
+      "cache_read": 701184,
+      "output_tokens": 23618,
+      "uncached_input": 29417,
+      "weighted_tokens": 76653
+    }
+  },
+  "native": {
+    "engine": "native",
+    "fixture": "db407bf356a4554c51d8f629c13794da1c97573ef4988f36f25f687d69ec35b5",
+    "model": "deepseek-flash",
+    "rows": [
+      {
+        "task": "intervals",
+        "seconds": 9.308,
+        "status": "passed",
+        "unittest": true,
+        "public": 4,
+        "extra": 8,
+        "requests": 5,
+        "total_tokens": 6014,
+        "cache_read": 2560,
+        "output_tokens": 970,
+        "replans": 1
+      },
+      {
+        "task": "stock",
+        "seconds": 12.007,
+        "status": "passed",
+        "unittest": true,
+        "public": 4,
+        "extra": 8,
+        "requests": 6,
+        "total_tokens": 7830,
+        "cache_read": 3840,
+        "output_tokens": 1377,
+        "replans": 1
+      },
+      {
+        "task": "freight",
+        "seconds": 10.98,
+        "status": "passed",
+        "unittest": true,
+        "public": 4,
+        "extra": 8,
+        "requests": 6,
+        "total_tokens": 7541,
+        "cache_read": 3712,
+        "output_tokens": 1295,
+        "replans": 1
+      }
+    ],
+    "totals": {
+      "seconds": 32.295,
+      "requests": 17,
+      "public": 12,
+      "extra": 24,
+      "total_tokens": 21385,
+      "cache_read": 10112,
+      "output_tokens": 3642,
+      "uncached_input": 7631,
+      "weighted_tokens": 14915
+    }
+  },
+  "development_runs": {
+    "before_reference": {
+      "engine": "native",
+      "fixture": "db407bf356a4554c51d8f629c13794da1c97573ef4988f36f25f687d69ec35b5",
+      "model": "deepseek-flash",
+      "rows": [
+        {
+          "task": "intervals",
+          "seconds": 9.5,
+          "status": "passed",
+          "public": 4,
+          "extra": 8,
+          "requests": 6,
+          "total_tokens": 7433,
+          "cache_read": 2176,
+          "replans": 1
+        },
+        {
+          "task": "stock",
+          "seconds": 13.714,
+          "status": "failed",
+          "requests": 11,
+          "total_tokens": 15870,
+          "cache_read": 8448,
+          "replans": 4
+        },
+        {
+          "task": "freight",
+          "seconds": 17.365,
+          "status": "failed",
+          "requests": 12,
+          "total_tokens": 17233,
+          "cache_read": 9216,
+          "replans": 4
+        }
+      ]
+    },
+    "before_role_fix": {
+      "engine": "native",
+      "fixture": "db407bf356a4554c51d8f629c13794da1c97573ef4988f36f25f687d69ec35b5",
+      "model": "deepseek-flash",
+      "rows": [
+        {
+          "task": "intervals",
+          "seconds": 9.535,
+          "status": "passed",
+          "public": 4,
+          "extra": 8,
+          "requests": 5,
+          "total_tokens": 6116,
+          "cache_read": 2816,
+          "replans": 1
+        },
+        {
+          "task": "stock",
+          "seconds": 12.332,
+          "status": "passed",
+          "public": 4,
+          "extra": 8,
+          "requests": 6,
+          "total_tokens": 7968,
+          "cache_read": 4224,
+          "replans": 1
+        },
+        {
+          "task": "freight",
+          "seconds": 12.196,
+          "status": "passed",
+          "public": 4,
+          "extra": 8,
+          "requests": 6,
+          "total_tokens": 7679,
+          "cache_read": 4096,
+          "replans": 1
+        }
+      ]
+    }
+  }
+}

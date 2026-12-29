@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+unset DOCKER_CONTEXT DOCKER_TLS DOCKER_TLS_VERIFY DOCKER_CERT_PATH DOCKER_CONFIG
+export DOCKER_HOST=unix:///var/run/docker.sock
+cd /
+ready() {
+    [ -S /var/run/docker.sock ] && /usr/bin/docker info --format '{{.ServerVersion}}' </dev/null >/dev/null 2>&1
+}
+if ! ready; then
+    (
+        flock -x 9
+        if ! ready; then
+            nohup /usr/bin/dockerd --host=unix:///var/run/docker.sock --bridge=none --iptables=false --ip6tables=false --ip-forward=false --ip-masq=false --log-level=warn </dev/null >/var/log/bluefish-docker.log 2>&1 9>&- &
+            for i in $(seq 1 70); do
+                ready && break
+                sleep 0.1
+            done
+            ready || { echo 'Local Docker engine unavailable.' >&2; exit 1; }
+        fi
+    ) 9>/run/bluefish-docker.lock
+fi
+exec /usr/bin/docker "$@"

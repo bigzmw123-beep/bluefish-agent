@@ -1,0 +1,194 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'unsafe-eval'; img-src data:">
+<title>肥鱼 · 任务中心</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#16293d;font:14px "Microsoft YaHei UI",sans-serif;--accent:#0b766e;--line:#e1e8f0;--muted:#62748a;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);padding:8px 12px;border-radius:8px;background:white}
+button,select{cursor:pointer}button:hover{background:#f1f8fb}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #45a9dc}
+aside{width:184px;background:#11273c;position:fixed;inset:0 auto 0 0;padding:26px 14px;color:#d4dfea;display:flex;flex-direction:column;gap:5px;overflow:auto}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:7px;font-weight:700;font-size:16px;color:white;margin:0 5px 17px}
+aside small{color:#91a8bd;letter-spacing:2px;margin:19px 12px 7px;font-size:11px}
+aside button{display:flex;gap:11px;align-items:center;background:none;border:0;padding:12px 13px;text-align:left}
+aside button.on{color:#95f0df;background:#214453;font-weight:600}aside button:hover{background:#203951}
+aside svg{flex-shrink:0}footer{margin-top:auto;color:#a5b8c9;font-size:12px;padding:16px 8px 0;line-height:2}
+main{margin-left:184px;padding:23px 27px 18px;height:100vh;display:flex;flex-direction:column;gap:18px;min-height:590px}
+.flex,header,.metrics,.tools,.heading,.tabs,.fields{display:flex;align-items:center;gap:10px}
+header,.heading,.split{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:-.6px}h2{font-size:16px}h3{font-size:14px;margin:20px 0 13px}small,.dim{color:var(--muted);font-size:12px}p{line-height:1.8}header p{margin-top:3px}
+.tools{font-size:12px}.tools button{padding:8px 10px}.tools .on,.primary{background:#0c766f;color:white;border-color:#0c766f}.primary:hover,.tools .on:hover{background:#075e5b}
+.lamp{display:inline-block;width:7px;height:7px;border-radius:50%;background:#17ae89;margin-right:6px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.metric,.panel{background:white;border:1px solid var(--line);box-shadow:0 2px 4px #21354d03;border-radius:14px;min-width:0}
+.metric{padding:15px 18px;position:relative}.metric strong{display:block;font:650 26px 'Segoe UI',sans-serif;line-height:1.3;margin:5px 0 1px;letter-spacing:-.5px}.metric>i{position:absolute;right:16px;top:14px;display:flex;align-items:center;justify-content:center;padding:8px;border-radius:11px;color:#2165b1;background:#edf4ff}
+.metric:nth-child(2)>i{color:#0b796e;background:#dcf7ef}.metric:nth-child(3)>i{color:#b35a21;background:#fff1de}.metric:nth-child(4)>i{color:#7456ba;background:#f1ecff}
+.workspace{display:grid;grid-template-columns:31% minmax(0,1fr);gap:16px;min-height:0;flex:1}
+.panel{display:flex;flex-direction:column;overflow:hidden}.heading{padding:18px 18px 12px}.fields{padding:0 14px 14px;gap:6px;border-bottom:1px solid var(--line)}.fields>*{font-size:12px;min-width:0;padding:8px}.fields input{flex:1;width:0;background:#f7f9fc}
+.scroll{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#c7d4dd transparent;flex:1}
+.item{width:100%;text-align:left;display:block;border:0;background:white;border-radius:0;border-bottom:1px solid #edf0f5;padding:14px 16px}
+.item.on{background:#edf9f7;box-shadow:inset 3px 0 #0f9684}.item b{font-size:13px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item small{display:flex;justify-content:space-between;margin-top:8px}
+.badge{display:inline-block;font-size:11px;font-weight:500;white-space:nowrap;color:#306eb0;background:#eaf3ff;border-radius:6px;padding:4px 8px}
+.ok{background:#e0f6ee;color:#087358}.bad{background:#fff0ec;color:#ba4e3e}.wait{background:#fff3da;color:#975914}.grey{background:#eef2f6;color:#546576}
+.top{padding:20px 21px 0}.top h2{font-size:17px;overflow-wrap:anywhere;line-height:1.5}.top .dim{margin-top:8px}
+.tabs{gap:21px;padding:0 21px;border-bottom:1px solid var(--line);margin-top:9px}
+.tabs button{border:0;border-radius:0;border-bottom:3px solid transparent;color:var(--muted);padding:12px 0 11px;font-size:13px}
+.tabs .on{color:var(--accent);border-color:var(--accent);font-weight:bold}
+.content{padding:0 21px 18px}.facts{display:grid;grid-template-columns:repeat(3,1fr);padding:16px 0;gap:15px;border-bottom:1px solid var(--line)}.facts b{display:block;margin-top:6px;font:600 18px 'Segoe UI',sans-serif}
+.line{position:relative;margin:0 5px;display:flex;gap:12px;padding:0 0 18px 19px;align-items:center;font-size:13px;min-height:32px}
+.line:before{content:'';position:absolute;left:0;top:9px;bottom:-10px;border-left:1px solid #d7e3eb}.line:last-child:before{display:none}.line:after{content:'';position:absolute;left:-5px;top:5px;width:7px;height:7px;border:2px solid #fff;border-radius:12px;background:#199789;box-shadow:0 0 0 1px #afe3d8}.line.warn:after{background:#ed7f52}.line small{margin-left:auto;white-space:nowrap}
+.graph{background-color:#f7fafd;background-image:radial-gradient(#dbe5ee .8px,transparent 1px);background-size:13px 13px;border:1px solid #e3eaf0;border-radius:10px;overflow:auto;padding:8px}
+.graph svg{display:block;width:100%;height:auto;min-width:425px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:12px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500;background:#f7f9fc}td:last-child,th:last-child{text-align:right}
+.empty{display:flex;justify-content:center;align-items:center;text-align:center;height:140px;color:var(--muted);font-size:13px;padding:22px}
+.hint{background:#f0f6fa;padding:10px 14px;font-size:12px;line-height:1.8;color:#426078;margin:14px 0;border-radius:8px;overflow-wrap:anywhere}
+.ver{border:1px solid var(--line);padding:16px;border-radius:10px;margin-top:14px}.ver button{font-size:12px}.ver p{margin:8px 0;font-size:12px}
+progress{accent-color:#0b8b7c;width:100%;height:10px}
+#checks{padding:22px;overflow:auto;flex:1}.hidden,[hidden]{display:none!important}
+dialog{border:1px solid var(--line);width:420px;border-radius:15px;padding:24px;line-height:1.8;color:inherit}dialog::backdrop{background:#10263e66}
+@media(max-width:1100px){aside{width:154px;padding:22px 9px}.brand{font-size:13px;margin-left:1px;gap:4px}aside button{font-size:13px}main{margin-left:154px;padding:18px;gap:12px}.metric{padding:12px}.metric>i{right:10px;top:10px;padding:5px}.metric strong{font-size:22px}.metrics{gap:9px}.workspace{grid-template-columns:34% minmax(0,1fr);gap:10px}.tabs{gap:15px}.tabs button{font-size:12px}.tools{gap:5px}}
+</style>
+<body><aside><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#55dbcb"/><path d="M10 20 5 14v12z M9 20Q23 3 35 20Q23 37 9 20" fill="#10344b"/><circle cx="27" cy="18" r="2.1" fill="white"/><path d="M14 20q6 0 7-4" fill="none" stroke="#80eedd" stroke-width="2" stroke-linecap="round"/></svg>肥鱼任务中心</div><small>工作空间</small><div id="nav" style="display:contents"></div><footer>本机运行 · v0.23<br>仅查看工作记录</footer></aside>
+<main><header><div><h1 id="title"></h1><p class="dim" id="caption"></p></div><div class="tools"><span id="stamp" class="dim"></span><button id="privacy">显示标题</button><button id="live" class="on">自动刷新</button><button id="refresh">刷新</button></div></header>
+<div id="metrics" class="metrics"></div>
+<div class="workspace" id="area"><section class="panel"><div class="heading"><h2>任务列表</h2><small id="count"></small></div>
+<div class="fields"><input placeholder="筛选编号或标题" aria-label="筛选编号或标题" id="q"><select id="filter" aria-label="任务状态"><option value="">全部状态</option><option value="live">处理中</option><option value="ok">已完成</option><option value="warn">需关注</option><option value="ver">有版本</option></select></div>
+<div class="scroll" id="items"></div></section>
+<section class="panel"><div id="top" class="top"></div><div id="tabs" class="tabs"></div><div id="content" class="scroll content"></div></section></div>
+<section class="panel" id="checks" hidden></section></main>
+<dialog id="dialog"><h2 id="dtitle"></h2><p id="dtext" class="hint"></p><div class="flex" style="justify-content:flex-end"><button id="close">关闭</button><button class="primary" id="yes"></button></div></dialog>
+<script>
+const $=id=>document.getElementById(id),e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=x=>x==null?'未记录':Number(x).toLocaleString('zh-CN'),dt=(s,short=false)=>s?new Date(s*1000).toLocaleString('zh-CN',{...(short?{}:{month:'2-digit',day:'2-digit'}),hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}):'—',dur=t=>t==null?'未记录':t<1000?Math.round(t)+' 毫秒':t<60000?(t/1000).toFixed(1)+' 秒':Math.floor(t/60000)+' 分 '+Math.floor(t%60000/1000)+' 秒'
+const icons={qq:'M21 11a9 8 0 0 1-9 8H9l-5 2 1-5a9 8 0 1 1 16-5Z',inbox:'M3 13l3-9h12l3 9v7H3z M3 13h5l2 3h4l2-3h5',feishu:'M3 4h18v13H3z M8 21h8M12 17v4',sample:'M9 3h6M10 3v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10',eval:'M5 4h14v17H5z M9 4V2h6v2 M8 12l3 3 5-6',all:'M4 3h16v18H4z M8 8h8M8 12h8M8 16h4',ok:'M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9M8 12l3 3 5-6',warn:'M12 3 2 21h20zM12 10v4M12 17v.2',cost:'M4 7l8-4 8 4-8 4z M4 12l8 4 8-4 M4 17l8 4 8-4'}
+const icon=k=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
+const sources={qq:['QQ 任务','管理员的电脑任务 · 已排除闲聊'],inbox:['飞书协作','个人助理的任务计划、等待事项和协作记录'],feishu:['飞书执行','飞书委派给电脑的执行记录'],sample:['演示项目','独立的合成任务 · 真实模型调用与工程验收'],eval:['自动评测','合成案例 · 在临时目录执行，不调用模型或发送消息']}
+const labels={collaboration:'附件协作',coordinator:'任务规划',statistics:'分表统计',extractor:'资料摘录',reduce:'合并结果',auditor:'独立验收',clarify:'等待补充',collaboration_checkpoint:'保存协作进度',agent_loop:'任务协作',execute:'分支执行',retry:'重试模型请求',completed:'已完成',done:'已完成',running:'执行中',started:'请求中',interrupted:'已中断',cancelled:'已取消',cancelling:'取消中',partial:'部分完成',failed:'失败',queued:'排队中',handed_off:'已移交',needs_clarification:'待澄清',waiting_permission:'等待权限',waiting_material:'等材料',waiting_reply:'等待回复',waiting_colleague:'等同事',planning:'规划中',searching:'检索中',executing:'执行中',delivering:'交付中',pending:'待处理',blocked:'已阻塞',resuming:'恢复中',ready:'已就绪',active:'处理中',waiting:'等待中',rejected:'已拒绝',review:'独立核对',research:'资料分析',execution:'执行设计',plan:'任务拆解',write:'编写模块',test:'容器测试',replan:'调整计划',project_replan:'调整修复方案',project_retry:'重试模型请求',interface:'检查接口',boundary:'核对边界',state:'检查状态变化',algorithm:'重新推导算法',rewrite:'重写实现',repair:'修复',verified:'已验收',repository:'仓库修复',repository_index:'选取相关模块',repository_checkpoint:'仓库检查点',job_recovery:'任务恢复',manual:'等待核对',resume:'继续处理',baseline:'复现原问题',propose:'准备修改',repository_baseline:'复现原问题',repository_test:'补丁复测',project:'工程执行',route:'意图判断',solver:'文件计算',dsh:'桌面执行',message_router:'消息分流',acceptance:'交付检查',executor_route:'分配执行器',project_verified:'工程验收通过',scheduler:'队列调度',solver_step:'执行步骤',project_failure:'工程检查失败',solver_failure:'执行失败',project_checkpoint:'保存进度',planning_fallback:'规划降级',workflow:'工作流',workflow_acceptance:'工作流验收',completion_error:'归档异常',tool:'工具调用','acceptance-correction':'验收修正',budget:'预算上限',timeout:'超时',stop:'已停止',model:'模型不可用',holdout:'独立用例',runtime:'运行异常',output:'输出不符',load:'模块加载',container_limit:'容器资源不足',container_unavailable:'容器不可用',step_limit:'步骤上限'}
+const label=k=>labels[k]||'待核对',group=s=>['done','completed'].includes(s)?'ok':['failed','partial','interrupted','blocked','needs_clarification','rejected'].includes(s)||s.startsWith('waiting')?'warn':['cancelled','handed_off'].includes(s)?'grey':'live',tone=s=>group(s)==='warn'?(s.startsWith('waiting')||s==='needs_clarification'?'wait':'bad'):group(s),badge=s=>'<span class="badge '+tone(s)+'">'+e(label(s))+'</span>',empty=s=>'<div class="empty">'+e(s)+'</div>'
+let source='__CHANNEL__',key='',tab='概览',data={},reveal=false,live=true,epoch=0,pending=false,api
+function nav(){
+$('nav').innerHTML=Object.entries(sources).map(([id,[name]])=>(id==='sample'?'<small>验证与复盘</small>':'')+'<button data-source="'+id+'" class="'+(source===id?'on':'')+'">'+icon(id)+name+'</button>').join('')
+$('title').textContent=sources[source][0];$('caption').textContent=sources[source][1]
+$('area').hidden=source==='eval';$('checks').hidden=source!=='eval'
+for(let id of ['privacy','live','refresh'])$(id).hidden=source==='eval'
+$('stamp').textContent=''
+}
+function metrics(items){
+$('metrics').innerHTML=items.map(([title,value,desc],i)=>'<section class="metric"><i>'+icon(['all','ok','warn','cost'][i])+'</i><span>'+e(title)+'</span><strong>'+e(value)+'</strong><small>'+e(desc)+'</small></section>').join('')
+}
+function card(title,value){return '<div><small>'+e(title)+'</small><b>'+e(value)+'</b></div>'}
+function table(cols,rows){return '<table><thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+
+function dag(nodes){
+ const depth=[],cols=[],pos=[]
+ for(let n of nodes){let d=Math.max(0,...n.deps.map(k=>depth[k]+1));depth.push(d);(cols[d]??=[]).push(n)}
+ let h=Math.max(...cols.map(c=>c.length))*76+16,w=cols.length*125
+ cols.forEach((c,i)=>c.forEach((n,j)=>pos[n.id]=[i*125+8,h/2+(j-(c.length-1)/2)*76]))
+ let lines='',boxes=''
+ for(let n of nodes){
+ let [x,y]=pos[n.id],color=tone(n.state)==='ok'?'#128372':tone(n.state)==='bad'?'#ce6550':'#347fc5'
+ for(let k of n.deps){
+ if(n.deps.some(other=>other!==k && nodes[other].deps.includes(k)))continue
+ let [a,b]=pos[k];a+=100
+ lines+='<path d="M'+a+' '+b+' C'+(a+14)+' '+b+' '+(x-14)+' '+y+' '+(x-3)+' '+y+'" fill="none" stroke="#809dac" stroke-width="1.4" marker-end="url(#arr)"/>'}
+ boxes+='<g transform="translate('+x+','+y+')"><rect x="0" y="-27" width="100" height="54" rx="9" fill="white" stroke="'+color+'"/><text x="50" y="-5" fill="#183146" font-size="12" font-weight="bold">'+e(label(n.role))+' '+(n.id+1)+'</text><text x="50" y="15" font-size="10" fill="'+color+'">'+e(label(n.state))+' · '+(n.end?dur((n.end-n.start)*1000):'进行中')+'</text></g>'
+ }
+ return '<div class="graph"><svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" text-anchor="middle"><defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#809dac"/></marker></defs>'+lines+boxes+'</svg></div>'
+}
+function render(){
+ const rows=data.items||[],ok=rows.filter(x=>group(x.state)==='ok').length,warn=rows.filter(x=>group(x.state)==='warn').length
+ const known=rows.filter(x=>x.usage?.tokens!=null)
+ metrics([['任务记录',rows.length,'最近 300 条内'],['已完成',ok,'处理中 '+rows.filter(x=>group(x.state)==='live').length+' 项'],['需关注',warn,'含等待、失败与中断'],['已知用量',known.length?num(known.reduce((a,r)=>a+r.usage.tokens,0)):'—','Token · '+known.length+' 项有回执']])
+ const q=$('q').value.trim().toLowerCase(),f=$('filter').value
+ const filtered=rows.filter(x=>(x.id+' '+x.name).toLowerCase().includes(q)&&(!f||group(x.state)===f||f==='ver'&&x.version))
+ $('count').textContent=filtered.length+' 项'
+ $('items').innerHTML=filtered.map(x=>'<button data-key="'+e(x.id)+'" class="item '+(x.id===key?'on':'')+'"><div class="flex split"><b>'+e(x.name)+(x.version?' · v'+e(x.version):'')+'</b>'+badge(x.state)+'</div><small><span>#'+e(x.id.slice(0,8))+'</span><span>'+dt(x.start)+'</span></small></button>').join('')||empty(data.error||'没有匹配的任务')
+ const r=filtered.find(x=>x.id===key)
+ if(!r){
+ $('top').innerHTML=$('tabs').innerHTML='';$('content').innerHTML=empty(data.error||'选择一项任务查看详情')
+ if(filtered.length)select(filtered[0].id)
+ return
+ }
+ const d=data.detail,u=r.usage
+ $('top').innerHTML='<div class="flex split"><h2>'+e(r.name)+'</h2>'+badge(r.state)+'</div><p class="dim">#'+e(r.id)+'　·　'+dt(r.start)+(r.stage?'　·　'+e(label(r.stage)):'')+'</p>'
+ const ts=['概览','模型调用','执行记录',...(d.versions.length?['工程版本']:[])]
+ if(!ts.includes(tab))tab='概览'
+ $('tabs').innerHTML=ts.map(t=>'<button data-tab="'+t+'" class="'+(t===tab?'on':'')+'">'+t+'</button>').join('')
+ let out=''
+ if(tab==='概览'){
+ const elapsed=r.start?((group(r.state)==='live'?Date.now():r.end*1000)-r.start*1000):null
+ out='<div class="facts">'+card(source==='inbox'?'最近推进间隔':'任务耗时',elapsed>0?dur(elapsed):'未记录')+card('模型调用',num(u?.calls))+card('已知 Token',num(u?.tokens))+'</div>'
+ if(group(r.state)==='warn')out+='<div class="hint">'+e(r.reason||label(r.state))+'</div>'
+ if(d.collaboration){
+ const c=d.collaboration
+ out+='<div class="hint flex split"><b>附件协作</b>规划 '+num(c.rounds)+' 轮　执行 '+num(c.executed)+' 个节点　复用 '+num(c.reused)+' 个　峰值并行 '+num(c.peak)+' 个</div>'
+ }
+ if(d.linked)out+='<p class="hint">已关联电脑任务　<button data-linked="'+e(d.linked)+'">查看执行详情 →</button></p>'
+ if(d.nodes.length)out+='<h3>协作依赖图 <small>　'+d.nodes.length+' 个节点 · 箭头表示前置依赖</small></h3>'+dag(d.nodes)
+ if(d.team.length)out+='<h3>协作成员</h3>'+table(['角色','状态','模型请求'],d.team.map(x=>[e(label(x.agent)),badge(x.state),num(x.model_calls)]))
+ if(d.versions.length)out+='<div class="hint flex split">工程 v'+e(d.versions[0].number)+' · '+e(d.versions[0].passed)+' 个用例通过<button data-tab="工程版本">版本与差异 →</button></div>'
+ if(u?.unknown)out+='<p class="hint">'+u.unknown+' 次请求缺少用量回执，合计仅包含已知值。</p>'
+ if(!u)out+='<p class="hint">本条任务没有模型用量回执，未计入 Token 合计。</p>'
+ if(d.events.length||!d.team.length&&!d.nodes.length)out+='<h3>最新进度</h3>'+events(d.events.slice(0,5),r)
+ }else if(tab==='模型调用'){
+ if(d.calls.length)out='<div class="facts">'+card('累计请求耗时',dur(u?.ms))+card('失败请求',num(u?.failures))+card('缺失用量',num(u?.unknown))+'</div><h3>最近请求 <small>　输入 / 输出与总量以模型回执为准</small></h3>'+table(['角色','状态','耗时','输入 / 输出','总量'],d.calls.map(x=>[e(label(x.agent))+(x.error_type?'<br><small>请求异常</small>':''),badge(x.state),dur(x.duration_ms),num(x.prompt_tokens)+' / '+num(x.completion_tokens),num(x.total_tokens)]))
+ else out=empty('没有模型请求记录')
+ }else if(tab==='执行记录'){
+ out='<h3>执行时间线</h3>'+events(d.events,r)
+ if(d.nodes.length||d.team.length)out+='<h3>协作明细</h3>'+table(['节点','依赖编号','状态','耗时'],[...d.nodes,...d.team].map((x,i)=>[e(label(x.role||x.agent))+' '+(i+1)+(x.subject?'<br><small>'+e(x.subject)+'</small>':''),x.deps?.map(k=>k+1).join('、')||'—',badge(x.state),x.end||x.updated?dur(((x.end||x.updated)-(x.start||x.created))*1000):'—']))
+ }else{
+ out='<p class="hint">复验会在本机隔离容器运行历史源码。通过后另存为压缩包，原任务和线上会话保持不变。</p>'+d.versions.map(v=>'<section class="ver"><div class="flex split"><b>版本 '+v.number+(v.restored?' · 已回滚':'')+'</b><button data-restore="'+e(v.id)+'">复验并恢复副本</button></div><p class="dim">#'+e(v.id)+'　提交 '+e(v.commit||'早期版本')+'</p><p>'+v.passed+' 个用例通过 · 含 '+v.hidden+' 个独立用例</p>'+(v.changes.length?table(['模块','增加行','删除行'],v.changes.map(c=>[e(c.module),'+'+Number(c.added),'−'+Number(c.removed)])):'<small>未记录文件差异</small>')+'</section>').join('')
+ }
+ $('content').innerHTML=out
+}
+function events(arr,r){
+ return arr.map(x=>'<div class="line '+(x.bad||x.kind.includes('failure')?'warn':'')+'">'+(x.kind==='planning'?'规划与复核完成':e(label(x.kind)))+(x.tag?' · '+e(label(x.tag)):'')+(x.count!=null?' · '+Number(x.count)+' 项':'')+(x.ms!=null?' · '+dur(x.ms):'')+'<small>'+dt(x.at,true)+'</small></div>').join('')||'<p class="dim">任务状态　'+e(label(r.state))+'</p>'
+}
+function select(id){key=id;tab='概览';$('content').scrollTop=0;load()}
+function change(s){
+ source=s;key='';data={};tab='概览';$('q').value=$('filter').value='';reveal=false;$('privacy').textContent='显示标题';$('items').scrollTop=0;$('content').scrollTop=0;nav()
+ for(let id of ['top','tabs','items','content','metrics','checks'])$(id).innerHTML=''
+ load()
+}
+async function load(again=false){
+ let ticket=++epoch;pending=true
+ try{
+ if(source==='eval'){
+ $('checks').innerHTML=empty(again?'正在运行离线案例…':'正在读取评测报告…')
+ let v=await api.evaluate(again)
+ if(epoch!==ticket)return
+ let a=v.groups||[],ok=a.reduce((k,x)=>k+x.passed,0),total=a.reduce((k,x)=>k+x.total,0)
+ metrics([['案例总数',total,'合成数据'],['已通过',ok,'按断言核验'],['未通过',total-ok,'包含异常案例'],['累计耗时',dur(a.reduce((k,x)=>k+x.ms,0)),'不含模型与网络']])
+ $('checks').innerHTML='<div class="flex split"><h2>离线验证</h2><button class="primary" id="run">运行 120 个案例</button></div><p class="hint">'+e(v.error||(v.time?'最近运行 '+dt(v.time)+'。':'暂无报告。'))+' 仅验证程序逻辑，不能代表真实用户任务成功率。</p>'+a.map(x=>'<h3 class="flex split">'+e(x.name)+'<span>'+x.passed+' / '+x.total+'</span></h3><progress value="'+x.passed+'" max="'+x.total+'"></progress><p class="dim">'+dur(x.ms)+(x.failures.length?'　失败序号 '+x.failures.join('、'):'')+'</p>').join('')
+ $('run').onclick=()=>load(true);return
+ }
+ let r=await api.read(source,key,reveal)
+ if(ticket!==epoch)return
+ if(key&&r.selected&&r.selected!==key){r={error:"该编号不在最近 300 条记录中"};key=''}
+ data=r;key=r.selected||'';render()
+ $('stamp').innerHTML=(r.error?'读取异常':'<i class="lamp"></i>'+dt(Date.now()/1000,true))
+ }catch(err){if(ticket===epoch)$('stamp').textContent='刷新失败'}finally{if(ticket===epoch)pending=false}
+}
+function dialog(title,msg,go,action){
+ $('dtitle').textContent=title;$('dtext').textContent=msg;$('yes').textContent=go||'';$('yes').hidden=!go;$('yes').onclick=action
+ if(!$('dialog').open)$('dialog').showModal()
+}
+document.onclick=ev=>{
+ const b=ev.target.closest('button');if(!b)return
+ let z=b.dataset
+ if(z.source)change(z.source)
+ if(z.key)select(z.key)
+ if(z.linked){change('feishu');select(z.linked)}
+ if(z.tab){tab=z.tab;$('content').scrollTop=0;render()}
+ if(z.restore){
+ let current=key,from=source
+ dialog('恢复本地副本','确认复验工程 '+z.restore+'？通过后保存到本机，不发送消息。','开始复验',async()=>{
+ dialog('复验中','正在运行历史用例，请稍候。')
+ let r=await api.export_version(from,current,z.restore)
+ if(r.saved)dialog('已恢复副本',r.saved,'打开目录',()=>api.open_exports())
+ else dialog('未能恢复',r.error)
+ })
+ }
+}
+$('close').onclick=()=>$('dialog').close()
+$('live').onclick=()=>{live=!live;$('live').classList.toggle('on',live);$('live').textContent=live?'自动刷新':'已暂停';if(live)load()}
+$('privacy').onclick=()=>{reveal=!reveal;$('privacy').textContent=reveal?'隐藏标题':'显示标题';load()}
+$('refresh').onclick=()=>load()
+$('filter').onchange=$('q').oninput=()=>{if(data.items)render()}
+window.addEventListener('pywebviewready',()=>{api=window.pywebview.api;change(source);setInterval(()=>{if(!pending&&live&&source!=='eval'&&!document.hidden&&!$('dialog').open)load()},4000)})
+</script></body></html>

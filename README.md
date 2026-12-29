@@ -1,22 +1,41 @@
 # BlueFish Agent
 
-具备长期记忆、项目续办与可靠任务执行能力的个人助理 Agent。
+具备长期记忆、项目续办与可靠任务执行能力的个人多智能体助理。
 
-基于 MaiBot 消息主机与 DSH（DeepSeek Harness，电脑任务执行器），以 QQ 和桌面面板为入口。BlueFish 实现助理协调、记忆检索、工作流验收、任务状态与工具交付；消息主机、模型与底层执行环境为复用组件。
+基于 MaiBot 消息主机与 DSH（DeepSeek Harness，电脑任务执行器），以 QQ、飞书个人消息和桌面面板为入口。BlueFish 实现助理协调、记忆检索、工作流验收、任务状态与工具交付；消息主机、模型与底层执行环境为复用组件。
 
 ## 架构
 
+开发入口：[工程导览与模块边界](docs/engineering-guide.md)；当前重构：[多智能体架构与迁移](docs/multi-agent-architecture.md)。
+
 ```mermaid
 flowchart LR
-  UI[QQ / 桌面] --> Core[肥鱼：理解与项目任务管理]
+  UI[QQ / 飞书 / 桌面] --> Core[肥鱼：理解与项目任务管理]
   Core <--> Memory[分层记忆 / 混合RAG]
-  Core --> Workflow[工作流：阶段与交付验收]
-  Workflow --> DSH[DSH：结构化请求执行]
+  Core --> Research[资料智能体]
+  Core --> Collaboration[协作智能体]
+  Core --> Execution[执行智能体]
+  Core --> Companion[QQ生活互动适配]
+  Research --> Workflow[工作流：阶段与交付验收]
+  Collaboration --> Workflow
+  Execution --> Workflow
+  Workflow --> Router[执行器选择]
+  Router --> Native[文件与计算工具]
+  Router --> DSH[DSH 项目与电脑任务]
+  Native --> Sandbox[可选的离线 Python 容器]
+  Native --> Workflow
   DSH --> Workflow
   Core --> Tools[MCP能力网关]
   Core --> Git[独立Git / GitHub交付服务]
 ```
 
+- **[多附件协作与验收](docs/agent-loop-v023.md)** 支持多表并行统计、文档原文摘录、补充材料后续办、局部重算与独立复核。
+- **[独立 Python 工程](docs/python-projects.md)** 支持多模块生成、隔离验收、中断续办、已交付版本迭代和 Git 快照回滚。
+- **[桌面任务中心](docs/task-monitor.md)** 查看 QQ 和飞书工作记录、协作依赖、用量及工程版本，运行 120 项离线检查。
+- **[并发调度与实测](docs/execution-scheduling.md)** 支持两个隔离任务与一个桌面任务并行，按项目与会话互斥。
+- **[容器工具与执行经验](docs/docker-executor.md)** 支持按进度重新选择工具、在本地 Docker 里运行 Python 标准库代码、修复失败的断言，并复用同类已验收任务的工具经验。
+- **[文件与计算执行器](docs/native-solver.md)** 支持表格统计、筛选排序、文档生成和受限 Python 计算。项目续办及复杂任务保留 DSH 路径。
+- **多智能体**：主控委派资料、协作和执行角色，持久子任务与逐步调用记录；平台权限和发送回执由程序服务负责。
 - **助理协调**：意图路由、项目上下文、语义续办、歧义追问与长期目标调度。
 - **长期记忆**：近期对话、滚动摘要和文档归档；FTS5、BGE向量检索及RRF融合，按范围过滤并保留来源。
 - **工作流**：调研、详细设计、编码验收；执行器自报完成后仍须核对文件与检查证据。
@@ -35,7 +54,6 @@ Python 3.11+：
 python -m pip install -e .
 python -m unittest discover -s tests -v
 python -m bluefish_agent.demo
-python -m bluefish_agent.demo
 python -m bluefish_agent.evaluate
 ```
 
@@ -51,8 +69,8 @@ python -m bluefish_agent.evaluate
 | 混合RAG MRR | 0.972，关键词基线0.903 | 与上述查询相同 |
 | 输入token减少 | 87.8% | 独立100题、四种上下文共400次模型调用；相对全量文档注入 |
 | 交办判断三项联合正确 | 基础50%、工作流55%、工作流与记忆85% | 40条案例、120次调用；动作、父任务、工作流均正确 |
-| 生产续办解析器重放 | 26/35 | 独立于实验提示词组，不等同85% |
-| 自动化回归 | 191项Python、13项Node桥接测试 | 离线测试；CI覆盖Ubuntu/Windows与Python 3.11/3.13及Docker |
+| 续办解析器新增样本 | 首轮 29/30，复测 28/30 | 真实模型与模拟任务库，按父任务和澄清判断同时正确计分 |
+| 自动化回归 | 594项 Python、13项 Node 桥接测试 | 本轮本地回归；CI配置覆盖Ubuntu/Windows与Python 3.11/3.13及Docker |
 
 这些是具名数据集上的测量，不是生产成功率。未知问题拒答、缺资料追问和日志编码仍有已记录失败。500条扩展集是合成问题数，不是用户数或并发数；完整样本、模型、重复次数和计时范围见评测文档。
 
@@ -60,6 +78,9 @@ python -m bluefish_agent.evaluate
 
 | 文档 | 内容 |
 | --- | --- |
+| [运行时与续办实测](docs/runtime-v022.md) | 统一执行恢复、任务关联与跨进程验证 |
+| [已授权仓库修复](docs/repository-repair.md) | 复现已有测试故障、跨模块修复、复验 Git 补丁 |
+| [Python 工程修复对照实测](docs/project-comparison.md) | 失败定位、容器复核、与 DSH 的同题耗时及用量 |
 | [项目详细介绍](docs/PROJECT_DETAIL.zh-CN.md) | 背景、架构、技术贡献、指标依据与能力边界 |
 | [项目速览](docs/PROJECT_OVERVIEW.zh-CN.md) | 操作入口、部署组件及模块地图 |
 | [架构与决策](docs/architecture.md) | 分层、记忆、权限与执行边界 |

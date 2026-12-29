@@ -18,7 +18,9 @@ class AssistantCore:
         self.default_executor=default_executor
         self.executors={}
         self.stopping=False
-        self.current_executor=None
+        self.active={}
+        self.scheduler=None
+        self.parallelism=1
         self.projects=Projects(store,conversations)
         from .task_completion import TaskCompletion
         self.completion=completion if completion is not None else TaskCompletion(store,conversations.workspaces)
@@ -30,7 +32,7 @@ class AssistantCore:
 
     def submit(self, scope, request_key, text, title='', *, kind='task',
                conversation_id='', parent_id='', input_ids=None, acceptance=None,
-               executor=None,origin=''):
+               executor=None,origin='',schedule=None):
         # Authentication belongs to the adapter; scope remains mandatory and all
         # parent/input/conversation references are validated by the durable store.
         if not scope or not request_key or not isinstance(text,str) or not 1<=len(text.strip())<=6000 or kind not in ('chat','task'):
@@ -73,17 +75,33 @@ class AssistantCore:
         project_id=previous.get('project_id','') if previous is not None else self.projects.for_conversation(scope,conversation_id)['id']
         return self.store.create(scope,request_key,text,title,parent_id=parent_id,
                                  input_ids=input_ids,acceptance=acceptance,
-                                 conversation_id=conversation_id,kind=kind,executor=selected,project_id=project_id,origin=origin,context_mode=policy['mode'] if policy['mode'] in ('fresh','followup','redo') else '')
+                                 conversation_id=conversation_id,kind=kind,schedule=schedule,executor=selected,project_id=project_id,origin=origin,context_mode=policy['mode'] if policy['mode'] in ('fresh','followup','redo') else '')
 
     async def run_once(self):
-        job=self.store.claim()
-        if not job:return False
+        if self.stopping:return False
+        if self.scheduler is None:
+            job=self.store.claim()
+            return await self._execute(job) if job else False
+        with self.scheduler.lease() as lease:
+            job=self.store.claim(lease)
+            if not job:return False
+            self.store.trace(job['id'],'scheduler',lease.summary(job))
+            return await self._execute(job)
+
+    async def _execute(self,job):
         name=context(self.store,job['id']).get('executor',self.default_executor)
         executor=self.executors.get(name)
         if executor is None:
             self.store.finish(job['id'],'failed',error='指定执行器不可用；未切换其他执行器')
             return True
-        self.current_executor=executor
+        self.active[job["id"]]=executor
+        try:
+            await self._run_executor(job,executor)
+        finally:
+            self.active.pop(job["id"],None)
+        return True
+
+    async def _run_executor(self,job,executor):
         with self.store.db() as db:db.execute('INSERT INTO task_metrics(job,started) VALUES(?,?) ON CONFLICT(job) DO UPDATE SET started=excluded.started',(job['id'],time.time()))
         try:
             conv=context(self.store,job['id']).get('conversation_id')
@@ -106,13 +124,15 @@ class AssistantCore:
             if conv:
                 text=final['summary'] if final['state']=='completed' else '【任务状态 '+final['state']+'】'+(final['summary'] or final['error'])
                 self.projects.append(job['scope'],conv,job['id']+':assistant','assistant',text[:6000])
-            self.current_executor=None
-        return True
 
     async def run(self):
-        while not self.stopping:
-            if not await self.run_once():await asyncio.sleep(.5)
+        async def worker():
+            while not self.stopping:
+                if not await self.run_once():await asyncio.sleep(.5)
+        async with asyncio.TaskGroup() as pool:
+            for _ in range(self.parallelism):pool.create_task(worker())
 
     async def stop(self):
         self.stopping=True
-        if self.current_executor:await self.current_executor.stop()
+        workers={id(w):w for w in self.active.values()}
+        await asyncio.gather(*(w.stop() for w in workers.values()))

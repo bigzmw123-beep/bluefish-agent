@@ -3,6 +3,16 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  feishu-style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m ruff format --check src/bluefish_agent/business/feishu src/bluefish_agent/runtime src/bluefish_agent/feishu_agent.py src/bluefish_agent/feishu_sender.py src/bluefish_agent/feishu_reader.py tests/test_feishu_groups.py tests/test_feishu_permission_recipient.py examples/feishu_group_acceptance.py src/bluefish_agent/agents src/bluefish_agent/contracts src/bluefish_agent/supervisor src/bluefish_agent/workflows src/bluefish_agent/task_delivery.py src/bluefish_agent/dialogue.py src/bluefish_agent/computer_workflows.py src/bluefish_agent/feishu_launcher.py tests/test_multiagent.py tests/test_feishu_architecture.py examples/inspect_agent_tasks.py src/bluefish_agent/capabilities src/bluefish_agent/agent_core tests/test_framework_hardening.py src/bluefish_agent/solver tests/test_solver_*.py benchmarks/solver_compare.py examples/solver_docker_acceptance.py examples/project_acceptance.py examples/repository_acceptance.py src/bluefish_agent/task_intake.py tests/test_runtime_contract.py tests/test_agent_loop*.py examples/collaboration_acceptance.py examples/verify_qq_collaboration.py src/bluefish_agent/qq_task_inputs.py
+      - run: python -m ruff check --select F401,F821 src/bluefish_agent/business/feishu src/bluefish_agent/runtime src/bluefish_agent/feishu_agent.py src/bluefish_agent/feishu_sender.py src/bluefish_agent/feishu_reader.py tests/test_feishu_groups.py tests/test_feishu_permission_recipient.py examples/feishu_group_acceptance.py src/bluefish_agent/agents src/bluefish_agent/contracts src/bluefish_agent/supervisor src/bluefish_agent/workflows src/bluefish_agent/task_delivery.py src/bluefish_agent/dialogue.py src/bluefish_agent/computer_workflows.py src/bluefish_agent/feishu_launcher.py tests/test_multiagent.py tests/test_feishu_architecture.py examples/inspect_agent_tasks.py src/bluefish_agent/capabilities src/bluefish_agent/agent_core tests/test_framework_hardening.py src/bluefish_agent/solver tests/test_solver_*.py benchmarks/solver_compare.py examples/solver_docker_acceptance.py examples/project_acceptance.py examples/repository_acceptance.py src/bluefish_agent/task_intake.py tests/test_runtime_contract.py tests/test_agent_loop*.py examples/collaboration_acceptance.py examples/verify_qq_collaboration.py src/bluefish_agent/qq_task_inputs.py
   test:
     strategy:
       matrix:
@@ -15,12 +25,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install .
+      - run: python -m pip install ".[solver]"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node --test integrations/dsh_bridge/bridge.test.mjs
       - run: python -m unittest discover -s tests -v
+      - run: python -m bluefish_agent.monitor.evaluation
       - name: Frozen real-runtime suite integrity (no model calls)
         run: python benchmarks/check_real_tasks.py
       - run: python -m bluefish_agent.demo

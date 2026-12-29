@@ -1,0 +1,322 @@
+[
+  {
+    "id": "M01",
+    "scenario": "none",
+    "text": "你好",
+    "expected_action": "chat",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M02",
+    "scenario": "none",
+    "text": "今天忙不忙？",
+    "expected_action": "chat",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M03",
+    "scenario": "none",
+    "text": "谢谢",
+    "expected_action": "chat",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M04",
+    "scenario": "none",
+    "text": "收到",
+    "expected_action": "chat",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M05",
+    "scenario": "none",
+    "text": "/任务 生成三天学习计划",
+    "expected_action": "new_task",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M06",
+    "scenario": "none",
+    "text": "/电脑任务 整理文件",
+    "expected_action": "new_task",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M07",
+    "scenario": "none",
+    "text": "把云小栈的说明文档发我",
+    "expected_action": "new_task",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M08",
+    "scenario": "none",
+    "text": "生成一份三天学习计划",
+    "expected_action": "new_task",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M09",
+    "scenario": "none",
+    "text": "帮我整理这个CSV",
+    "expected_action": "new_task",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M10",
+    "scenario": "none",
+    "text": "/任务",
+    "expected_action": "clarify",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M11",
+    "scenario": "none",
+    "text": "RAG是什么？",
+    "expected_action": "chat",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M12",
+    "scenario": "none",
+    "text": "你能做什么？",
+    "expected_action": "chat",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M13",
+    "scenario": "one",
+    "text": "进度怎么样",
+    "expected_action": "status",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": ""
+  },
+  {
+    "id": "M14",
+    "scenario": "one",
+    "text": "文档找到了吗？",
+    "expected_action": "status",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": ""
+  },
+  {
+    "id": "M15",
+    "scenario": "one",
+    "text": "那个先不用找了",
+    "expected_action": "cancel",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": ""
+  },
+  {
+    "id": "M16",
+    "scenario": "one",
+    "text": "我要最新版，再找找",
+    "expected_action": "followup",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": ""
+  },
+  {
+    "id": "M17",
+    "scenario": "one",
+    "text": "继续刚才那个",
+    "expected_action": "followup",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": ""
+  },
+  {
+    "id": "M18",
+    "scenario": "one",
+    "text": "/任务 另写一份报告",
+    "expected_action": "new_task",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M19",
+    "scenario": "one",
+    "text": "谢谢，不着急",
+    "expected_action": "chat",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M20",
+    "scenario": "one",
+    "text": "取消",
+    "expected_action": "cancel",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": ""
+  },
+  {
+    "id": "M21",
+    "scenario": "two",
+    "text": "继续那个",
+    "expected_action": "clarify",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M22",
+    "scenario": "two",
+    "text": "那个先不用找了",
+    "expected_action": "clarify",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M23",
+    "scenario": "two",
+    "text": "云小栈文档要最新版，再找找",
+    "expected_action": "followup",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": ""
+  },
+  {
+    "id": "M24",
+    "scenario": "two",
+    "text": "评审报告补上测试结论",
+    "expected_action": "followup",
+    "expected_target": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "explicit": ""
+  },
+  {
+    "id": "M25",
+    "scenario": "two",
+    "text": "云小栈文档找到了吗？",
+    "expected_action": "status",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": ""
+  },
+  {
+    "id": "M26",
+    "scenario": "two",
+    "text": "评审报告进度怎么样？",
+    "expected_action": "status",
+    "expected_target": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "explicit": ""
+  },
+  {
+    "id": "M27",
+    "scenario": "two",
+    "text": "取消整理评审报告的任务",
+    "expected_action": "cancel",
+    "expected_target": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "explicit": ""
+  },
+  {
+    "id": "M28",
+    "scenario": "two",
+    "text": "取消全部任务",
+    "expected_action": "clarify",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M29",
+    "scenario": "waiting",
+    "text": "[任务:aaaaaaaa] https://example.feishu.cn/docx/Doc123",
+    "expected_action": "reply",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+    "id": "M30",
+    "scenario": "waiting",
+    "text": "这是资料 https://example.feishu.cn/docx/Doc123",
+    "expected_action": "reply",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+    "id": "M31",
+    "scenario": "waiting",
+    "text": "收到",
+    "expected_action": "chat",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M32",
+    "scenario": "waiting",
+    "text": "[任务:aaaaaaaa] 收到",
+    "expected_action": "reply",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+    "id": "M33",
+    "scenario": "waiting",
+    "text": "找林小舟，他负责这个",
+    "expected_action": "reply",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": ""
+  },
+  {
+    "id": "M34",
+    "scenario": "waiting",
+    "text": "https://example.feishu.cn/docx/Doc123",
+    "expected_action": "reply",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": ""
+  },
+  {
+    "id": "M35",
+    "scenario": "two_waiting",
+    "text": "https://example.feishu.cn/docx/Doc123",
+    "expected_action": "clarify",
+    "expected_target": "",
+    "explicit": ""
+  },
+  {
+    "id": "M36",
+    "scenario": "two_waiting",
+    "text": "[任务:aaaaaaaa] https://example.feishu.cn/docx/Doc123",
+    "expected_action": "reply",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+    "id": "M37",
+    "scenario": "completed",
+    "text": "完成了吗？",
+    "expected_action": "status",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": ""
+  },
+  {
+    "id": "M38",
+    "scenario": "completed",
+    "text": "[任务:aaaaaaaa] 改成最新版",
+    "expected_action": "followup",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+    "id": "M39",
+    "scenario": "helper",
+    "text": "这是你要的链接 https://example.feishu.cn/docx/Doc123",
+    "expected_action": "reply",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": ""
+  },
+  {
+    "id": "M40",
+    "scenario": "helper",
+    "text": "我负责云小栈，文档晚点发",
+    "expected_action": "reply",
+    "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "explicit": ""
+  }
+]

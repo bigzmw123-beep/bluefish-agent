@@ -1,0 +1,108 @@
+{
+  "work-intent-result": {
+    "total": 240,
+    "correct": 239,
+    "model_needed": 60,
+    "false_new": 0,
+    "missed_new": 0,
+    "wrong_target": 0,
+    "expected": {
+      "new_task": 60,
+      "chat": 40,
+      "work_question": 20,
+      "status": 20,
+      "cancel": 20,
+      "clarify": 20,
+      "followup": 40,
+      "reply": 20
+    },
+    "errors": [
+      {
+        "text": "数据字典我自己整理好了，不需要你再处理",
+        "expected": "chat",
+        "target": "",
+        "action": "error",
+        "selected": "",
+        "model": true
+      }
+    ],
+    "model": "deepseek-flash"
+  },
+  "work-challenge": {
+    "total": 40,
+    "correct": 35,
+    "model_needed": 34,
+    "false_new": 0,
+    "missed_new": 0,
+    "wrong_target": 0,
+    "expected": {
+      "chat": 12,
+      "new_task": 8,
+      "work_question": 8,
+      "followup": 4,
+      "status": 4,
+      "clarify": 4
+    },
+    "errors": [
+      {
+        "text": "接口说明要 V2 的，旧的不用",
+        "expected": "followup",
+        "target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "action": "reply",
+        "selected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "model": true
+      },
+      {
+        "text": "回归报告再附上一张失败趋势图",
+        "expected": "followup",
+        "target": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "action": "reply",
+        "selected": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "model": true
+      },
+      {
+        "text": "云小栈那份只要中文版",
+        "expected": "followup",
+        "target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "action": "reply",
+        "selected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "model": true
+      },
+      {
+        "text": "季度回归那个再补一列复现概率",
+        "expected": "followup",
+        "target": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "action": "clarify",
+        "selected": "",
+        "model": false
+      },
+      {
+        "text": "接口说明查得咋样了",
+        "expected": "status",
+        "target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "action": "error",
+        "selected": "",
+        "model": true
+      }
+    ],
+    "model": "deepseek-flash"
+  },
+  "work-challenge-repeat": {
+    "total": 40,
+    "correct": 40,
+    "model_needed": 35,
+    "false_new": 0,
+    "missed_new": 0,
+    "wrong_target": 0,
+    "expected": {
+      "chat": 12,
+      "new_task": 8,
+      "work_question": 8,
+      "followup": 4,
+      "status": 4,
+      "clarify": 4
+    },
+    "errors": [],
+    "model": "deepseek-flash"
+  }
+}

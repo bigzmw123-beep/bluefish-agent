@@ -1,0 +1,248 @@
+{
+  "intake": [
+    {
+      "tag": "before",
+      "dataset": "intake-v1",
+      "sha256": "34713cc86367e5f9f484c9b9440ad890040479a3d74563aebcdcbcf7cf6bd8c2",
+      "model": "deepseek-flash",
+      "passed": 27,
+      "total": 35,
+      "calls": 20,
+      "scope_leaks": 0,
+      "errors": [
+        {
+          "case": "I17",
+          "error": "mismatch"
+        },
+        {
+          "case": "I18",
+          "error": "mismatch"
+        },
+        {
+          "case": "I31",
+          "error": "mismatch"
+        },
+        {
+          "case": "I32",
+          "error": "mismatch"
+        },
+        {
+          "case": "I33",
+          "error": "mismatch"
+        },
+        {
+          "case": "I34",
+          "error": "mismatch"
+        },
+        {
+          "case": "I37",
+          "error": "mismatch"
+        },
+        {
+          "case": "I39",
+          "error": "mismatch"
+        }
+      ]
+    },
+    {
+      "tag": "after",
+      "dataset": "intake-v1",
+      "sha256": "34713cc86367e5f9f484c9b9440ad890040479a3d74563aebcdcbcf7cf6bd8c2",
+      "model": "deepseek-flash",
+      "passed": 28,
+      "total": 35,
+      "calls": 22,
+      "scope_leaks": 0,
+      "errors": [
+        {
+          "case": "I17",
+          "error": "mismatch"
+        },
+        {
+          "case": "I18",
+          "error": "mismatch"
+        },
+        {
+          "case": "I31",
+          "error": "mismatch"
+        },
+        {
+          "case": "I32",
+          "error": "mismatch"
+        },
+        {
+          "case": "I33",
+          "error": "mismatch"
+        },
+        {
+          "case": "I34",
+          "error": "mismatch"
+        },
+        {
+          "case": "I39",
+          "error": "OutputRejected"
+        }
+      ]
+    },
+    {
+      "tag": "final",
+      "dataset": "intake-v1",
+      "sha256": "34713cc86367e5f9f484c9b9440ad890040479a3d74563aebcdcbcf7cf6bd8c2",
+      "model": "deepseek-flash",
+      "passed": 35,
+      "total": 35,
+      "calls": 20,
+      "scope_leaks": 0,
+      "errors": []
+    },
+    {
+      "tag": "hold-before",
+      "dataset": "intake-holdout-v022",
+      "sha256": "633a4541cd16f705d4fadd3b553e9238808160be572632d370ab7129759db233",
+      "model": "deepseek-flash",
+      "passed": 21,
+      "total": 30,
+      "calls": 21,
+      "scope_leaks": 0,
+      "errors": [
+        {
+          "case": "H02",
+          "error": "mismatch"
+        },
+        {
+          "case": "H05",
+          "error": "mismatch"
+        },
+        {
+          "case": "H09",
+          "error": "RuntimeError"
+        },
+        {
+          "case": "H17",
+          "error": "mismatch"
+        },
+        {
+          "case": "H18",
+          "error": "RuntimeError"
+        },
+        {
+          "case": "H23",
+          "error": "mismatch"
+        },
+        {
+          "case": "H24",
+          "error": "mismatch"
+        },
+        {
+          "case": "H25",
+          "error": "mismatch"
+        },
+        {
+          "case": "H26",
+          "error": "mismatch"
+        }
+      ]
+    },
+    {
+      "tag": "hold",
+      "dataset": "intake-holdout-v022",
+      "sha256": "633a4541cd16f705d4fadd3b553e9238808160be572632d370ab7129759db233",
+      "model": "deepseek-flash",
+      "passed": 29,
+      "total": 30,
+      "calls": 23,
+      "scope_leaks": 0,
+      "errors": [
+        {
+          "case": "H23",
+          "error": "mismatch"
+        }
+      ]
+    },
+    {
+      "tag": "hold-before2",
+      "dataset": "intake-holdout-v022",
+      "sha256": "633a4541cd16f705d4fadd3b553e9238808160be572632d370ab7129759db233",
+      "model": "deepseek-flash",
+      "passed": 23,
+      "total": 30,
+      "calls": 22,
+      "scope_leaks": 0,
+      "errors": [
+        {
+          "case": "H02",
+          "error": "mismatch"
+        },
+        {
+          "case": "H05",
+          "error": "mismatch"
+        },
+        {
+          "case": "H19",
+          "error": "mismatch"
+        },
+        {
+          "case": "H23",
+          "error": "mismatch"
+        },
+        {
+          "case": "H24",
+          "error": "mismatch"
+        },
+        {
+          "case": "H25",
+          "error": "mismatch"
+        },
+        {
+          "case": "H26",
+          "error": "mismatch"
+        }
+      ]
+    },
+    {
+      "tag": "hold-confirm",
+      "dataset": "intake-holdout-v022",
+      "sha256": "633a4541cd16f705d4fadd3b553e9238808160be572632d370ab7129759db233",
+      "model": "deepseek-flash",
+      "passed": 28,
+      "total": 30,
+      "calls": 21,
+      "scope_leaks": 0,
+      "errors": [
+        {
+          "case": "H14",
+          "error": "RuntimeError"
+        },
+        {
+          "case": "H18",
+          "error": "RuntimeError"
+        }
+      ]
+    }
+  ],
+  "recovery": {
+    "phase": "resume",
+    "selected_files": 4,
+    "model": "deepseek-flash",
+    "calls": 1,
+    "tokens": 11992,
+    "source_files": 291,
+    "base": "184cf59ad64f1b74cd4030277c87dde810121005",
+    "baseline_failed": 2,
+    "tests": 11,
+    "attempts": 1,
+    "files": [
+      "src/bluefish_agent/solver/registry.py",
+      "src/bluefish_agent/solver/transport.py"
+    ],
+    "independent_passed": 11,
+    "resume_seconds": 2.195,
+    "checkpoints": [
+      "propose",
+      "test",
+      "verified"
+    ],
+    "baseline_runs": 1,
+    "deliveries_queued": 1
+  }
+}

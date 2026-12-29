@@ -1,0 +1,314 @@
+{
+  "fixture_sha256": "b24671f938f15f04b41ea8cb4b9e75349367dc6b1979d973f4f19f18ec8c26b7",
+  "model": "deepseek-flash",
+  "rounds": 3,
+  "concurrency": 1,
+  "results": {
+    "dsh": {
+      "totals": {
+        "seconds": 118.572,
+        "total_tokens": 470727,
+        "cache_read": 436864,
+        "requests": 58,
+        "passed": 9,
+        "median_seconds": 12.972
+      },
+      "samples": [
+        {
+          "round": 1,
+          "name": "scores",
+          "seconds": 12.972,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 6,
+          "total_tokens": 48920,
+          "cache_read": 45056
+        },
+        {
+          "round": 1,
+          "name": "notice",
+          "seconds": 10.401,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 7,
+          "total_tokens": 54505,
+          "cache_read": 51200
+        },
+        {
+          "round": 1,
+          "name": "orders",
+          "seconds": 11.614,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 6,
+          "total_tokens": 47009,
+          "cache_read": 43520
+        },
+        {
+          "round": 2,
+          "name": "scores",
+          "seconds": 16.067,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 7,
+          "total_tokens": 62339,
+          "cache_read": 57216
+        },
+        {
+          "round": 2,
+          "name": "notice",
+          "seconds": 14.502,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 6,
+          "total_tokens": 49233,
+          "cache_read": 45696
+        },
+        {
+          "round": 2,
+          "name": "orders",
+          "seconds": 14.11,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 6,
+          "total_tokens": 48052,
+          "cache_read": 44672
+        },
+        {
+          "round": 3,
+          "name": "scores",
+          "seconds": 19.645,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 8,
+          "total_tokens": 67585,
+          "cache_read": 62464
+        },
+        {
+          "round": 3,
+          "name": "notice",
+          "seconds": 9.195,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 6,
+          "total_tokens": 45778,
+          "cache_read": 42880
+        },
+        {
+          "round": 3,
+          "name": "orders",
+          "seconds": 10.066,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 6,
+          "total_tokens": 47306,
+          "cache_read": 44160
+        }
+      ]
+    },
+    "solver_before": {
+      "totals": {
+        "seconds": 34.283,
+        "total_tokens": 61646,
+        "cache_read": 50176,
+        "requests": 39,
+        "passed": 8,
+        "median_seconds": 3.844
+      },
+      "samples": [
+        {
+          "round": 1,
+          "name": "scores",
+          "seconds": 3.844,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 5,
+          "total_tokens": 7873,
+          "cache_read": 6272
+        },
+        {
+          "round": 1,
+          "name": "notice",
+          "seconds": 3.016,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 4,
+          "total_tokens": 6216,
+          "cache_read": 5120
+        },
+        {
+          "round": 1,
+          "name": "orders",
+          "seconds": 4.287,
+          "state": "failed",
+          "validation": "worker_not_complete",
+          "requests": 4,
+          "total_tokens": 6602,
+          "cache_read": 4992
+        },
+        {
+          "round": 2,
+          "name": "scores",
+          "seconds": 4.274,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 5,
+          "total_tokens": 7889,
+          "cache_read": 6528
+        },
+        {
+          "round": 2,
+          "name": "notice",
+          "seconds": 3.491,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 4,
+          "total_tokens": 6216,
+          "cache_read": 5120
+        },
+        {
+          "round": 2,
+          "name": "orders",
+          "seconds": 3.881,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 4,
+          "total_tokens": 6373,
+          "cache_read": 5248
+        },
+        {
+          "round": 3,
+          "name": "scores",
+          "seconds": 4.384,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 5,
+          "total_tokens": 7888,
+          "cache_read": 6528
+        },
+        {
+          "round": 3,
+          "name": "notice",
+          "seconds": 3.761,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 4,
+          "total_tokens": 6216,
+          "cache_read": 5120
+        },
+        {
+          "round": 3,
+          "name": "orders",
+          "seconds": 3.345,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 4,
+          "total_tokens": 6373,
+          "cache_read": 5248
+        }
+      ]
+    },
+    "solver": {
+      "totals": {
+        "seconds": 33.699,
+        "total_tokens": 65890,
+        "cache_read": 51950,
+        "requests": 39,
+        "passed": 9,
+        "median_seconds": 3.47
+      },
+      "samples": [
+        {
+          "round": 1,
+          "name": "scores",
+          "seconds": 5.068,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 5,
+          "total_tokens": 9687,
+          "cache_read": 6656
+        },
+        {
+          "round": 1,
+          "name": "notice",
+          "seconds": 3.193,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 4,
+          "total_tokens": 5756,
+          "cache_read": 3712
+        },
+        {
+          "round": 1,
+          "name": "orders",
+          "seconds": 3.46,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 4,
+          "total_tokens": 6506,
+          "cache_read": 4480
+        },
+        {
+          "round": 2,
+          "name": "scores",
+          "seconds": 4.154,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 5,
+          "total_tokens": 9691,
+          "cache_read": 8448
+        },
+        {
+          "round": 2,
+          "name": "notice",
+          "seconds": 3.47,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 4,
+          "total_tokens": 5756,
+          "cache_read": 4731
+        },
+        {
+          "round": 2,
+          "name": "orders",
+          "seconds": 3.398,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 4,
+          "total_tokens": 6522,
+          "cache_read": 5372
+        },
+        {
+          "round": 3,
+          "name": "scores",
+          "seconds": 4.098,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 5,
+          "total_tokens": 9691,
+          "cache_read": 8448
+        },
+        {
+          "round": 3,
+          "name": "notice",
+          "seconds": 3.321,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 4,
+          "total_tokens": 5756,
+          "cache_read": 4731
+        },
+        {
+          "round": 3,
+          "name": "orders",
+          "seconds": 3.537,
+          "state": "completed",
+          "validation": "passed",
+          "requests": 4,
+          "total_tokens": 6525,
+          "cache_read": 5372
+        }
+      ]
+    }
+  }
+}

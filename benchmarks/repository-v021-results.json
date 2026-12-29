@@ -1,0 +1,17 @@
+{
+  "selected_files": 4,
+  "model": "deepseek-flash",
+  "seconds": 5.367,
+  "calls": 1,
+  "tokens": 11992,
+  "source_files": 291,
+  "base": "184cf59ad64f1b74cd4030277c87dde810121005",
+  "baseline_failed": 2,
+  "tests": 11,
+  "attempts": 1,
+  "files": [
+    "src/bluefish_agent/solver/registry.py",
+    "src/bluefish_agent/solver/transport.py"
+  ],
+  "independent_passed": 11
+}

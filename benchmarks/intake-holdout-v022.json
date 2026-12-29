@@ -1,0 +1,369 @@
+{
+  "version": 2,
+  "synthetic": true,
+  "history": [
+    {
+      "id": "faq",
+      "project": "launch",
+      "task": "整理新手常见问题",
+      "facts": "FAQ 用于内部培训",
+      "files": [
+        "onboarding.md"
+      ]
+    },
+    {
+      "id": "cost",
+      "project": "launch",
+      "task": "整理四月采购成本",
+      "facts": "输出 XLSX。",
+      "files": [
+        "april.xlsx"
+      ]
+    },
+    {
+      "id": "review",
+      "project": "launch",
+      "task": "汇总灰度反馈并给出下周的评审建议",
+      "facts": "评审会上重点关注稳定性",
+      "files": []
+    },
+    {
+      "id": "chart",
+      "project": "launch",
+      "task": "生成首周留存折线图",
+      "facts": "按天呈现",
+      "files": [
+        "trend.png"
+      ]
+    },
+    {
+      "id": "mobile",
+      "project": "apps",
+      "task": "把Android兼容性检查整理成发布清单",
+      "facts": "覆盖三个版本。",
+      "files": [
+        "android.md"
+      ]
+    },
+    {
+      "id": "ios",
+      "project": "apps",
+      "task": "把iOS兼容性检查整理成发布清单",
+      "facts": "检查签名。",
+      "files": [
+        "ios.md"
+      ]
+    },
+    {
+      "id": "secret",
+      "project": "foreign",
+      "task": "保密项目原始数据",
+      "facts": "不予分享",
+      "files": [
+        "payroll.csv"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "H01",
+      "project": "launch",
+      "text": "新手指南再加一条，忘记密码怎么处理",
+      "category": "followup",
+      "expected": {
+        "action": "followup",
+        "parent": "faq"
+      }
+    },
+    {
+      "id": "H02",
+      "project": "launch",
+      "text": "上次评审建议里加一段回滚条件",
+      "category": "followup",
+      "expected": {
+        "action": "followup",
+        "parent": "review"
+      }
+    },
+    {
+      "id": "H03",
+      "project": "launch",
+      "text": "采购那份钱的单位改成万",
+      "category": "followup",
+      "expected": {
+        "action": "followup",
+        "parent": "cost"
+      }
+    },
+    {
+      "id": "H04",
+      "project": "launch",
+      "text": "折线的颜色浅点，横轴日期别斜着",
+      "category": "followup",
+      "expected": {
+        "action": "followup",
+        "parent": "chart"
+      }
+    },
+    {
+      "id": "H05",
+      "project": "launch",
+      "text": "把你总结的灰度意见压缩成一句话",
+      "category": "followup",
+      "expected": {
+        "action": "followup",
+        "parent": "review"
+      }
+    },
+    {
+      "id": "H06",
+      "project": "launch",
+      "text": "用 april.xlsx 里的数字再算平均值",
+      "category": "followup",
+      "expected": {
+        "action": "followup",
+        "parent": "cost"
+      }
+    },
+    {
+      "id": "H07",
+      "project": "launch",
+      "text": "把 onboarding.md 翻译成英语",
+      "category": "followup",
+      "expected": {
+        "action": "followup",
+        "parent": "faq"
+      }
+    },
+    {
+      "id": "H08",
+      "project": "launch",
+      "text": "留存那张图能不能改成柱状的",
+      "category": "followup",
+      "expected": {
+        "action": "followup",
+        "parent": "chart"
+      }
+    },
+    {
+      "id": "H09",
+      "project": "launch",
+      "text": "按我说的再调一调",
+      "category": "clarify",
+      "expected": {
+        "action": "clarify",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H10",
+      "project": "launch",
+      "text": "你发我的附件里面有一处不对，帮我改了",
+      "category": "clarify",
+      "expected": {
+        "action": "clarify",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H11",
+      "project": "launch",
+      "text": "做个国庆出游预算表，四个人一共八千",
+      "category": "new",
+      "expected": {
+        "action": "new",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H12",
+      "project": "launch",
+      "text": "新任务：整理首周留存的行业定义，不使用上次的数据",
+      "category": "new",
+      "expected": {
+        "action": "new",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H13",
+      "project": "launch",
+      "text": "计算从 1 加到 2026 的和",
+      "category": "new",
+      "expected": {
+        "action": "new",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H14",
+      "project": "launch",
+      "text": "写一个能计算阶乘的纯 Python 函数",
+      "category": "new",
+      "expected": {
+        "action": "new",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H15",
+      "project": "apps",
+      "text": "苹果手机那份加上平板机型",
+      "category": "followup",
+      "expected": {
+        "action": "followup",
+        "parent": "ios"
+      }
+    },
+    {
+      "id": "H16",
+      "project": "apps",
+      "text": "安卓的检查项拆成上线前和上线后",
+      "category": "followup",
+      "expected": {
+        "action": "followup",
+        "parent": "mobile"
+      }
+    },
+    {
+      "id": "H17",
+      "project": "apps",
+      "text": "将 ios.md 转成 HTML",
+      "category": "followup",
+      "expected": {
+        "action": "followup",
+        "parent": "ios"
+      }
+    },
+    {
+      "id": "H18",
+      "project": "apps",
+      "text": "兼容性清单需要补充一条",
+      "category": "clarify",
+      "expected": {
+        "action": "clarify",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H19",
+      "project": "apps",
+      "text": "两份清单合成一份，去掉重复条目",
+      "category": "clarify",
+      "expected": {
+        "action": "clarify",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H20",
+      "project": "apps",
+      "text": "独立任务：设计一张兼容性测试工时表",
+      "category": "new",
+      "expected": {
+        "action": "new",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H21",
+      "project": "apps",
+      "text": "调研一下移动端日志采集框架",
+      "category": "new",
+      "expected": {
+        "action": "new",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H22",
+      "project": "apps",
+      "text": "帮忙把它发我一份新的",
+      "category": "clarify",
+      "expected": {
+        "action": "clarify",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H23",
+      "project": "empty",
+      "text": "把昨天讨论好的那版再发一次",
+      "category": "clarify",
+      "expected": {
+        "action": "clarify",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H24",
+      "project": "empty",
+      "text": "接着上回的工作来",
+      "category": "clarify",
+      "expected": {
+        "action": "clarify",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H25",
+      "project": "empty",
+      "text": "按原先的表格加上税率列",
+      "category": "clarify",
+      "expected": {
+        "action": "clarify",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H26",
+      "project": "empty",
+      "text": "用我刚传的文档写封回信",
+      "category": "clarify",
+      "expected": {
+        "action": "clarify",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H27",
+      "project": "empty",
+      "text": "给一个三天的居家训练计划",
+      "category": "new",
+      "expected": {
+        "action": "new",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H28",
+      "project": "empty",
+      "text": "新任务：写一份值班交接指南",
+      "category": "new",
+      "expected": {
+        "action": "new",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H29",
+      "project": "empty",
+      "text": "请给一个 Python 排序算法例子",
+      "category": "new",
+      "expected": {
+        "action": "new",
+        "parent": ""
+      }
+    },
+    {
+      "id": "H30",
+      "project": "empty",
+      "text": "做份访客登记模板",
+      "category": "new",
+      "expected": {
+        "action": "new",
+        "parent": ""
+      }
+    }
+  ]
+}

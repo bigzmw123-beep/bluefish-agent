@@ -3,16 +3,24 @@ requires = ["hatchling>=1.26,<2"]
 build-backend = "hatchling.build"
 [project]
 name = "bluefish-agent"
-version = "0.12.0"
+version = "0.23.0"
 description = "Reproducible agent memory, durable tasks and software capability controls"
 requires-python = ">=3.11"
 dependencies = []
 [project.optional-dependencies]
-desktop = ["aiohttp>=3.10,<4", "qrcode>=8,<9", "psutil>=6,<8"]
+solver = ["jsonschema>=4.18,<5", "openpyxl>=3.1,<4", "python-docx>=1.1,<2", "pypdf>=5,<7", "defusedxml>=0.7,<1"]
+desktop = ["pywebview>=5,<7", "aiohttp>=3.10,<4", "qrcode>=8,<9", "psutil>=6,<8"]
 wecom = ["wecom-aibot-python-sdk==1.0.1"]
 rag = ["fastembed==0.9.1", "sqlite-vec==0.1.9"]
 observability = ["opentelemetry-sdk>=1.30,<2", "opentelemetry-exporter-otlp-proto-http>=1.30,<2"]
 [project.scripts]
 bluefish-demo = "bluefish_agent.demo:main"
+[project.gui-scripts]
+bluefish-monitor = "bluefish_agent.monitor.__main__:main"
+bluefish-feishu-reader = "bluefish_agent.feishu_reader_ui:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/bluefish_agent"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
