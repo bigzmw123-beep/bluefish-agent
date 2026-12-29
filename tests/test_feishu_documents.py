@@ -68,11 +68,14 @@ class DocumentsTests(unittest.TestCase):
         self.assertFalse(self.docs.root.exists())
 
     def test_deep_runtime_path_snapshot_round_trip(self):
-        deep=Path(self.tmp.name)/('runtime-'+'a'*50)/('profile-'+'b'*50)/('channel-'+'c'*50)
-        docs=FeishuDocuments(self.cli,deep)
-        plain=str(docs.root).removeprefix('\\\\?\\')
-        self.assertTrue(Path(plain).is_relative_to(Path(self.tmp.name)))
-        self.addCleanup(shutil.rmtree,docs.root)
-        result=docs.fetch('https://example.feishu.cn/docx/LongPath123')
-        self.assertTrue(Path(result['path']).is_file())
-        self.assertEqual(json.loads(Path(result['path']).read_text(encoding='utf-8'))['source_url'],'https://example.feishu.cn/docx/LongPath123')
+        deep = (Path(self.tmp.name) / ("runtime-" + "a" * 50)
+                / ("profile-" + "b" * 50) / ("channel-" + "c" * 50))
+        docs = FeishuDocuments(self.cli, deep)
+        url = "https://example.feishu.cn/docx/LongPath123"
+        snapshot = Path(docs.fetch(url)["path"])
+        # A Windows runner may expose its temp directory via an alias.
+        # Compare the actual directories, including the account boundary.
+        self.assertTrue(snapshot.parent.samefile(deep / "documents" / self.cli.user))
+        self.addCleanup(shutil.rmtree, docs.root)
+        self.assertTrue(snapshot.is_file())
+        self.assertEqual(json.loads(snapshot.read_text(encoding="utf-8"))["source_url"], url)
