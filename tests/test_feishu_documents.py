@@ -73,9 +73,12 @@ class DocumentsTests(unittest.TestCase):
         docs = FeishuDocuments(self.cli, deep)
         url = "https://example.feishu.cn/docx/LongPath123"
         snapshot = Path(docs.fetch(url)["path"])
-        # A Windows runner may expose its temp directory via an alias.
-        # Compare the actual directories, including the account boundary.
-        self.assertTrue(snapshot.parent.samefile(deep / "documents" / self.cli.user))
-        self.addCleanup(shutil.rmtree, docs.root)
+        # Compare only the short temp roots by identity. Reopening the full
+        # unprefixed path through a Windows alias can exceed MAX_PATH.
+        expected = deep.relative_to(self.tmp.name) / "documents" / self.cli.user
+        actual_root = snapshot.parents[len(expected.parts)]
+        self.assertTrue(actual_root.samefile(self.tmp.name))
+        self.assertEqual(snapshot.parent.relative_to(actual_root), expected)
+        self.addCleanup(shutil.rmtree, actual_root / expected.parts[0])
         self.assertTrue(snapshot.is_file())
         self.assertEqual(json.loads(snapshot.read_text(encoding="utf-8"))["source_url"], url)
